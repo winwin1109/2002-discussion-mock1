@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>普通話小組討論補充練習（一）：選擇義工活動</title>
+  <!-- 引入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入 Google Fonts: Noto Sans TC 與 Inter (確保拼音聲調符號與繁體中文字形清晰美觀) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', 'Inter', 'sans-serif'],
+            pinyin: ['Inter', '"Segoe UI"', 'Arial', 'sans-serif']
+          },
+          colors: {
+            cream: '#FFFBF5',
+            coral: {
+              50: '#FFF1F2',
+              100: '#FFE4E6',
+              500: '#F43F5E',
+              600: '#E11D48',
+              700: '#BE123C'
+            },
+            sun: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309'
+            },
+            lake: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              500: '#14B8A6',
+              600: '#0D9488',
+              700: '#0F766E'
+            },
+            gem: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              500: '#3B82F6',
+              600: '#2563EB',
+              700: '#1D4ED8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 柔和米白背景與細緻節慶網格紋理 */
+    body {
+      background-color: #FFFBF5;
+      background-image: radial-gradient(#FDE68A 0.75px, transparent 0.75px), radial-gradient(#FECDD3 0.75px, #FFFBF5 0.75px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: #1E293B;
+      scroll-behavior: smooth;
+    }
+
+    /* 課堂投影大字模式 */
+    body.large-font-mode {
+      font-size: 112%;
+    }
+    body.large-font-mode .speech-text {
+      font-size: 1.25rem;
+      line-height: 2rem;
+    }
+    body.large-font-mode .pinyin-text {
+      font-size: 1.12rem;
+    }
+
+    /* 隱藏滾動條但保留滑動功能（導覽列） */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 聲波跳動動畫 */
+    @keyframes soundWave {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .wave-bar {
+      display: inline-block;
+      width: 3px;
+      height: 16px;
+      margin: 0 1.5px;
+      border-radius: 999px;
+      background-color: currentColor;
+      animation: soundWave 0.75s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+
+    /* 正在朗讀區塊高亮動畫 */
+    .speaking-highlight {
+      box-shadow: 0 0 0 3px #F59E0B, 0 12px 28px -6px rgba(245, 158, 11, 0.28) !important;
+      background-color: #FFFBEB !important;
+      transition: all 0.25s ease;
+    }
+
+    /* 頁面切換淡入動畫 */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .view-animate {
+      animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 拼音自測模糊效果（滑鼠移過或點擊可偷看） */
+    .pinyin-masked {
+      filter: blur(6px);
+      user-select: none;
+      opacity: 0.55;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+    .pinyin-masked:hover {
+      filter: blur(0px);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-coral-100 selection:text-coral-700">
+
+  <!-- ==================== 頂部固定導覽列與普通話語音控制中心 ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <!-- 第一列：快速空間導覽列 + 課堂字級切換 -->
+      <div class="flex items-center justify-between gap-2 py-2.5 border-b border-slate-100">
+        <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5" aria-label="教學空間導覽">
+          <button onclick="switchSpace('home')" data-nav="home" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 bg-coral-600 text-white shadow-sm">
+            <span>🏠</span><span>首頁：選擇義工活動</span>
+          </button>
+          <button onclick="switchSpace('space1')" data-nav="space1" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all text-slate-700 hover:bg-coral-50 hover:text-coral-700">
+            首輪發言技巧與示範
+          </button>
+          <button onclick="switchSpace('space2')" data-nav="space2" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all text-slate-700 hover:bg-sun-50 hover:text-sun-700">
+            自由討論技巧與示範
+          </button>
+          <button onclick="switchSpace('space3')" data-nav="space3" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all text-slate-700 hover:bg-lake-50 hover:text-lake-700">
+            深入解釋技巧與示範
+          </button>
+          <button onclick="switchSpace('space4')" data-nav="space4" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all text-slate-700 hover:bg-gem-50 hover:text-gem-700">
+            討論互動短語
+          </button>
+        </nav>
+
+        <!-- 課堂大字切換按鈕 -->
+        <button id="fontToggleBtn" onclick="toggleLargeFont()" class="shrink-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs sm:text-sm font-bold text-slate-700 transition flex items-center gap-1" title="切換課堂投影大字模式">
+          <span>🔍</span><span class="hidden md:inline">課堂大字</span>
+        </button>
+      </div>
+
+      <!-- 第二列：普通話語音朗讀工具列 -->
+      <div class="py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 font-bold text-coral-700 bg-coral-50 px-2.5 py-1 rounded-lg border border-coral-200">
+            <span>🎙️</span><span>普通話發音設定</span>
+          </span>
+
+          <!-- 語速選擇 -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200" role="group" aria-label="語速調整">
+            <button onclick="setSpeechRate(0.8)" data-rate="0.8" class="rate-btn px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+              0.8x 慢速跟讀
+            </button>
+            <button onclick="setSpeechRate(0.95)" data-rate="0.95" class="rate-btn px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-coral-700 shadow-sm">
+              0.95x 清晰教學
+            </button>
+            <button onclick="setSpeechRate(1.05)" data-rate="1.05" class="rate-btn px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+              1.05x 自然語速
+            </button>
+          </div>
+
+          <!-- 普通話語音引擎下拉選單 -->
+          <div class="flex items-center gap-1">
+            <label for="voiceSelect" class="sr-only">選擇普通話語音</label>
+            <select id="voiceSelect" onchange="handleVoiceChange(this.value)" class="max-w-[190px] sm:max-w-[240px] px-2.5 py-1 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-coral-500">
+              <option value="">正在載入普通話語音...</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 播放狀態與停止按鈕 -->
+        <div id="ttsStatusBox" class="hidden items-center gap-2.5 bg-amber-50 border border-amber-300 text-amber-900 px-3 py-1 rounded-xl shadow-sm">
+          <div class="flex items-center text-coral-600 h-4" aria-hidden="true">
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+          </div>
+          <span id="ttsStatusLabel" class="text-xs font-bold truncate max-w-[160px] sm:max-w-[260px]">正在朗讀普通話...</span>
+          <button onclick="stopSpeech()" class="px-2.5 py-0.5 rounded-lg bg-coral-600 hover:bg-coral-700 text-white text-xs font-bold transition shadow-sm">
+            ⏹ 停止播放
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主內容區域 ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+    <!-- ===================================================================
+         【首頁（討論題目：選擇義工活動）】
+         =================================================================== -->
+    <section id="view-home" class="space-view view-animate space-y-8">
+
+      <!-- 頂部精美農曆新年喜慶標題橫幅 -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-coral-600 via-rose-500 to-amber-500 text-white p-6 sm:p-10 shadow-xl border border-rose-300/40">
+        <!-- 裝飾背景圖案 (新年燈籠與祥雲幾何圓弧) -->
+        <svg class="absolute -right-8 -top-8 w-56 h-56 text-white/10 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+          <circle cx="100" cy="100" r="85" />
+          <circle cx="100" cy="100" r="55" fill="none" stroke="currentColor" stroke-width="8" />
+        </svg>
+        <svg class="absolute right-8 bottom-3 w-20 h-20 text-amber-200/25 pointer-events-none hidden sm:block" viewBox="0 0 64 64" fill="currentColor">
+          <rect x="26" y="4" width="12" height="6" rx="2"/>
+          <ellipse cx="32" cy="30" rx="22" ry="18"/>
+          <rect x="24" y="47" width="16" height="5" rx="2"/>
+          <line x1="28" y1="52" x2="28" y2="62" stroke="currentColor" stroke-width="3"/>
+          <line x1="32" y1="52" x2="32" y2="64" stroke="currentColor" stroke-width="3"/>
+          <line x1="36" y1="52" x2="36" y2="62" stroke="currentColor" stroke-width="3"/>
+        </svg>
+
+        <div class="relative z-10 max-w-4xl space-y-3">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-sm text-amber-50 text-xs sm:text-sm font-bold tracking-wide">
+            <span>🧧 農曆新年社區關懷企劃</span>
+            <span>•</span>
+            <span>普通話口語溝通互動教材</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl lg:text-[2.5rem] font-black tracking-tight leading-tight drop-shadow-sm">
+            普通話小組討論補充練習（一）：選擇義工活動
+          </h1>
+          <p class="text-base sm:text-xl text-amber-50 font-semibold tracking-wide">
+            首輪發言技巧 ‧ 自由討論策略 ‧「過程導向」深度對話示範
+          </p>
+        </div>
+      </div>
+
+      <!-- 【討論情景與任務】卡片 -->
+      <div id="scenario-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-amber-200/80 relative overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-amber-100">
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-coral-500 to-amber-500 text-white flex items-center justify-center text-xl shadow-sm">📋</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-black text-slate-800">【討論情景與任務】</h2>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">將軍澳綜合家庭服務中心義工隊幹事會議</p>
+            </div>
+          </div>
+          <button onclick="speakScenario()" class="px-4 py-2 rounded-xl bg-coral-50 hover:bg-coral-100 text-coral-700 border border-coral-200 text-sm font-bold transition flex items-center gap-2 shadow-sm">
+            <span>🔊</span><span>普通話朗讀情景與任務</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- 情景描述 -->
+          <div class="lg:col-span-7 bg-gradient-to-br from-amber-50/90 to-rose-50/60 rounded-2xl p-5 border border-amber-200/70 flex flex-col justify-center">
+            <div class="inline-flex items-center gap-1.5 text-coral-700 font-extrabold text-base mb-2">
+              <span>🏢</span><span>討論情景</span>
+            </div>
+            <p class="speech-text text-slate-800 leading-relaxed text-base sm:text-lg font-medium">
+              你是將軍澳綜合家庭服務中心義工隊的幹事。農曆新年將至，中心計劃在新年前一個星期六舉辦一項義工活動，以服務區內居民，送上關心。現在，中心主任要求你和其他幹事一起商討，並選擇最合適的義工活動，然後向他報告。
+            </p>
+          </div>
+
+          <!-- 四項任務清單 -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+            <div class="inline-flex items-center gap-1.5 text-gem-700 font-extrabold text-base mb-3">
+              <span>🎯</span><span>討論任務</span>
+            </div>
+            <ul class="space-y-2.5 text-sm sm:text-base font-medium text-slate-700">
+              <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200/70 shadow-sm">
+                <span class="shrink-0 px-2 py-0.5 rounded-lg bg-coral-100 text-coral-700 font-extrabold text-xs mt-0.5">(1)</span>
+                <span>選擇最合適的義工活動並解釋原因；</span>
+              </li>
+              <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200/70 shadow-sm">
+                <span class="shrink-0 px-2 py-0.5 rounded-lg bg-sun-100 text-sun-700 font-extrabold text-xs mt-0.5">(2)</span>
+                <span>說明活動如何達到「服務區內居民，送上關心」的目的；</span>
+              </li>
+              <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200/70 shadow-sm">
+                <span class="shrink-0 px-2 py-0.5 rounded-lg bg-lake-100 text-lake-700 font-extrabold text-xs mt-0.5">(3)</span>
+                <span>回應與會者的發言；</span>
+              </li>
+              <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200/70 shadow-sm">
+                <span class="shrink-0 px-2 py-0.5 rounded-lg bg-gem-100 text-gem-700 font-extrabold text-xs mt-0.5">(4)</span>
+                <span>嘗試與其他組員達成共識。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 【三項候選義工活動卡片（嚴格於名稱正下方放入 P1.jpg、P2.jpg、P3.jpg）】 -->
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">🏮</span>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-800">三項候選義工活動資料</h2>
+          </div>
+
+          <!-- 展開／收起完整對照表切換按鈕 -->
+          <button id="toggleTableBtn" onclick="toggleComparisonTable()" class="px-4 py-2.5 rounded-2xl bg-gem-600 hover:bg-gem-700 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+            <span>📊</span><span id="toggleTableBtnText">展開／收起三項活動完整對照表</span>
+          </button>
+        </div>
+
+        <!-- 三欄候選活動卡片 -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+          <!-- ==================== 選項一：義務理髮 ==================== -->
+          <article class="bg-white rounded-3xl shadow-md hover:shadow-xl transition-all border-2 border-coral-200 flex flex-col overflow-hidden">
+            <div class="bg-gradient-to-r from-coral-600 to-rose-500 px-6 py-4 text-white">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">候選活動 01</span>
+                <span class="text-xs font-bold bg-amber-300 text-coral-900 px-2.5 py-0.5 rounded-full">名額最多：50 人</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-black mt-1.5">選項一：義務理髮</h3>
+            </div>
+
+            <!-- 嚴格遵守要求：「選項一：義務理髮」名稱正下方放入 P1.jpg -->
+            <div class="p-5 pb-2">
+              <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-coral-50 border-2 border-dashed border-coral-300 shadow-inner group">
+                <img
+                  id="img-p1"
+                  src="P1.jpg"
+                  alt="選項一：義務理髮"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  onload="handleImgLoad('p1')"
+                  onerror="handleImgError('p1')"
+                />
+                <!-- 本地圖片未找到時的活潑插畫佔位與即時預覽按鈕 -->
+                <div id="fallback-p1" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-rose-50 via-orange-50 to-amber-50">
+                  <svg class="w-16 h-16 mb-1.5 text-coral-500 drop-shadow-sm" viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="40" r="36" fill="#FFE4E6" />
+                    <circle cx="28" cy="52" r="8" stroke="#E11D48" stroke-width="4" fill="white"/>
+                    <circle cx="52" cy="52" r="8" stroke="#E11D48" stroke-width="4" fill="white"/>
+                    <path d="M33 46L54 18M47 46L26 18" stroke="#E11D48" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="40" cy="35" r="3" fill="#B45309"/>
+                  </svg>
+                  <p class="font-black text-coral-700 text-sm sm:text-base">圖片位置：P1.jpg</p>
+                  <p class="text-xs text-slate-500 mt-0.5 mb-2">將 P1.jpg 放於同資料夾即可自動顯示</p>
+                  <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white hover:bg-coral-600 hover:text-white text-coral-700 border border-coral-300 text-xs font-bold shadow-sm transition">
+                    📂 點擊預覽本地圖片
+                    <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'p1')" />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- 選項一活動資料 -->
+            <div class="p-5 pt-3 flex-1 flex flex-col justify-between space-y-3 text-sm sm:text-base">
+              <dl class="space-y-2.5 divide-y divide-slate-100">
+                <div class="pt-1 flex justify-between gap-2">
+                  <dt class="font-bold text-slate-500 shrink-0">⏰ 時間</dt>
+                  <dd class="font-semibold text-slate-800 text-right">上午 10:00 – 下午 1:00</dd>
+                </div>
+                <div class="pt-2 flex justify-between gap-2">
+                  <dt class="font-bold text-slate-500 shrink-0">👥 對象</dt>
+                  <dd class="font-semibold text-slate-800 text-right">本區居民</dd>
+                </div>
+                <div class="pt-2 flex justify-between gap-2">
+                  <dt class="font-bold text-slate-500 shrink-0">🔢 服務人數</dt>
+                  <dd class="font-extrabold text-coral-600 text-right">50 人</dd>
+                </div>
+                <div class="pt-2 flex justify-between gap-2">
+                  <dt class="font-bold text-slate-500 shrink-0">📍 地點</dt>
+                  <dd class="font-semibold text-slate-800 text-right">本中心活動室</dd>
+                </div>
+                <div class="pt-2">
+                  <dt class="font-bold text-slate-500 mb-1">📝 活動詳情</dt>
+                  <dd class="text-slate-700 bg-coral-50/60 p-2.5 rounded-xl border border-coral-100 leading-relaxed text-sm">
+                    免費剪髮服務（不包括洗吹）；當天上午 9:30 開始登記，先到先得，額滿即止
+                  </dd>
+                </div>
+                <div class="pt-2 flex justify-between gap-2">
+                  <dt class="font-bold text-slate-500 shrink-0">💰 預算開支</dt>
+                  <dd class="font-semibold text-slate-800 text-right">2,000 元（理髮工具和用品）</dd>
+                </div>
+                <div class="pt-2 flex justify-between gap-2">
+                  <dt class="font-bold text-slate-500 shrink-0">🙋 人手安排</dt>
+                  <dd class="font-semibold text-slate-800 text-right">義務髮型師：8 人</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- ==================== 選項二：探訪復康人士 ==================== -->
+          <article class="bg-white rounded-3xl shadow-md hover:shadow-xl transition-all border-2 border-sun-200 flex flex-col overflow-hidden">
+            <div class="bg-gradient-to-r from-amber-500 to-orange-500 px-6 py-4 text-white">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">候選活動 02</span>
+                <span class="text-xs font-bold bg-white text-amber-800 px-2.5 py-0.5 rounded-full">義工最少：6 人</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-black mt-1.5">選項二：探訪復康人士</h3>
+            </div>
+
+            <!-- 嚴格遵守要求：「選項二：探訪復康人士」名稱正下方放入 P2.jpg -->
+            <div class="p-5 pb-2">
+              <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-sun-50 border-2 border-dashed border-amber-300 shadow-inner group">
+                <img
+                  id="img-p2"
+                  src="P2.jpg"
+                  alt="選項二：探訪復康人士"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  onload="handleImgLoad('p2')"
+                  onerror="handleImgError('p2')"
+                />
+                <!-- 本地圖片未找到時的活潑插畫佔位與即時預覽按鈕 -->
+                <div id="fallback-p2" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50">
+                  <svg class="w-16 h-16 mb-1.5 text-amber-500 drop-shadow-sm" viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="40" r="36" fill="#FEF3C7" />
+                    <rect x="33" y="14" width="14" height="5" rx="2" fill="#D97706"/>
+                    <ellipse cx="40" cy="36" rx="20" ry="16" fill="#F43F5E"/>
+                    <path d="M32 22C28 30 28 42 32 50M48 22C52 30 52 42 48 50" stroke="#FDE68A" stroke-width="2.5"/>
+                    <rect x="33" y="51" width="14" height="4" rx="2" fill="#D97706"/>
+                    <path d="M36 55V64M40 55V66M44 55V64" stroke="#E11D48" stroke-width="2.5" stroke-linecap="round"/>
+                  </svg>
+                  <p class="font-black text-amber-800 text-sm sm:text-base">圖片位置：P2.jpg</p>
+                  <p class="text-xs text-slate-500 mt-0.5 mb-2">將 P2.jpg 放於同資料夾即可自動顯示</p>
+                  <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white hover:bg-amber-500 hover:text-white text-amber-800 border border-amber-300 text-xs font-bold shadow-sm transition">
+                    📂 點擊預覽本地圖片
+                    <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'p2')" />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- 選項二活動資料 -->
+            <div class="p-5 pt-3 flex-1 flex flex-col justify-between space-y-3 text-sm sm:text-base">
+              <dl class="space-y-2.5 divide-y divide-slate-100">
+                <div class="pt-1 flex justify-between gap-2">
+                  <dt class="font-bold text-slate-500 shrink-0">⏰ 時間</dt>
+                  <dd class="font-semibold text-slate-800 text-right">上午 9:30 – 下午 12:30</dd>
+                </div>
+                <div class="pt-2 flex justify-between gap-2">
+                  <dt class="font-bold text-slate-500 shrink-0">👥 對象</dt>
+                  <dd class="font-semibold text-slate-800 text-right">本區復康中心的輕度弱能院友</dd>
+                </div>
+                <div class="pt-2 flex justify-between gap-2">
+                  <dt class="font-bold text-slate-500 shrink-0">🔢 服務人數</dt>
+                  <dd class="font-extrabold text-amber-600 text-right">40 人</dd>
+                </div>
+                <div class="pt-2 flex justify-between gap-2">
+                  <dt class="font-bold text-slate-500 shrink-0">📍 地點</dt>
+                  <dd class="font-semibold text-slate-800 text-right">將軍澳綜合復康服務中心</dd>
+                </div>
+                <div class="pt-2">
+                  <dt class="font-bold text-slate-500 mb-1">📝 活動詳情</dt>
+                  <dd class="text-slate-700 bg-amber-50/70 p-2.5 rounded-xl border border-amber-100 leading-relaxed text-sm">
+                    製作賀年掛飾、唱賀年歌曲、品嚐賀年糕點、大合照
+                  </dd>
+                </div>
+                <div class="pt-2 flex justify-between gap-2">
+                  <dt class="font-bold text-slate-500 shrink-0">💰 預算開支</dt>
+                  <dd class="font-semibold text-slate-800 text-right">2,500 元（掛飾材料和賀年食品）</dd>
+                </div>
+                <div class="pt-2 flex justify-between gap-2">
+                  <dt class="font-bold text-slate-500 shrink-0">🙋 人手安排</dt>
+                  <dd class="font-semibold text-slate-800 text-right">義工：6 人</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- ==================== 選項三：長者家居探訪 ==================== -->
+          <article class="bg-white rounded-3xl shadow-md hover:shadow-xl transition-all border-2 border-lake-200 flex flex-col overflow-hidden">
+            <div class="bg-gradient-to-r from-lake-600 to-teal-500 px-6 py-4 text-white">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">候選活動 03</span>
+                <span class="text-xs font-bold bg-emerald-100 text-teal-900 px-2.5 py-0.5 rounded-full">開支最低：1,500 元</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-black mt-1.5">選項三：長者家居探訪</h3>
+            </div>
+
+            <!-- 嚴格遵守要求：「選項三：長者家居探訪」名稱正下方放入 P3.jpg -->
+            <div class="p-5 pb-2">
+              <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-lake-50 border-2 border-dashed border-teal-300 shadow-inner group">
+                <img
+                  id="img-p3"
+                  src="P3.jpg"
+                  alt="選項三：長者家居探訪"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  onload="handleImgLoad('p3')"
+                  onerror="handleImgError('p3')"
+                />
+                <!-- 本地圖片未找到時的活潑插畫佔位與即時預覽按鈕 -->
+                <div id="fallback-p3" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-teal-50 via-emerald-50 to-amber-50">
+                  <svg class="w-16 h-16 mb-1.5 text-lake-600 drop-shadow-sm" viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="40" r="36" fill="#CCFBF1" />
+                    <path d="M18 38L40 20L62 38" stroke="#0D9488" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="24" y="36" width="32" height="26" rx="3" fill="white" stroke="#0D9488" stroke-width="3.5"/>
+                    <rect x="34" y="42" width="12" height="12" transform="rotate(45 40 48)" fill="#E11D48"/>
+                    <circle cx="40" cy="48" r="2.2" fill="#FDE68A"/>
+                  </svg>
+                  <p class="font-black text-lake-700 text-sm sm:text-base">圖片位置：P3.jpg</p>
+                  <p class="text-xs text-slate-500 mt-0.5 mb-2">將 P3.jpg 放於同資料夾即可自動顯示</p>
+                  <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white hover:bg-lake-600 hover:text-white text-lake-700 border border-teal-300 text-xs font-bold shadow-sm transition">
+                    📂 點擊預覽本地圖片
+                    <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'p3')" />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- 選項三活動資料 -->
+            <div class="p-5 pt-3 flex-1 flex flex-col justify-between space-y-3 text-sm sm:text-base">
+              <dl class="space-y-2.5 divide-y divide-slate-100">
+                <div class="pt-1 flex justify-between gap-2">
+                  <dt class="font-bold text-slate-500 shrink-0">⏰ 時間</dt>
+                  <dd class="font-semibold text-slate-800 text-right">上午 9:30 – 下午 1:30</dd>
+                </div>
+                <div class="pt-2 flex justify-between gap-2">
+                  <dt class="font-bold text-slate-500 shrink-0">👥 對象</dt>
+                  <dd class="font-semibold text-slate-800 text-right">本區 65 歲或以上獨居長者</dd>
+                </div>
+                <div class="pt-2 flex justify-between gap-2">
+                  <dt class="font-bold text-slate-500 shrink-0">🔢 服務人數</dt>
+                  <dd class="font-extrabold text-lake-600 text-right">20 人</dd>
+                </div>
+                <div class="pt-2 flex justify-between gap-2">
+                  <dt class="font-bold text-slate-500 shrink-0">📍 地點</dt>
+                  <dd class="font-semibold text-slate-800 text-right">將軍澳厚德邨</dd>
+                </div>
+                <div class="pt-2">
+                  <dt class="font-bold text-slate-500 mb-1">📝 活動詳情</dt>
+                  <dd class="text-slate-700 bg-lake-50/70 p-2.5 rounded-xl border border-teal-100 leading-relaxed text-sm">
+                    兩人一組；貼春聯、量血壓、送 1 公斤裝「福米」一袋（由米商贊助）
+                  </dd>
+                </div>
+                <div class="pt-2 flex justify-between gap-2">
+                  <dt class="font-bold text-slate-500 shrink-0">💰 預算開支</dt>
+                  <dd class="font-semibold text-slate-800 text-right">1,500 元（春聯和膠帶）</dd>
+                </div>
+                <div class="pt-2 flex justify-between gap-2">
+                  <dt class="font-bold text-slate-500 shrink-0">🙋 人手安排</dt>
+                  <dd class="font-semibold text-slate-800 text-right">義工：10 人</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </div>
+
+        <!-- 【三項候選義工活動資料完整橫向對照表】（可展開／收起） -->
+        <div id="comparisonTableWrapper" class="hidden bg-white rounded-3xl shadow-lg border-2 border-gem-200 overflow-hidden view-animate">
+          <div class="bg-gradient-to-r from-gem-600 to-indigo-600 px-6 py-4 text-white flex items-center justify-between">
+            <h3 class="text-lg sm:text-xl font-black flex items-center gap-2">
+              <span>📊</span><span>【三項候選義工活動資料對照】完整比較表</span>
+            </h3>
+            <button onclick="toggleComparisonTable()" class="px-3 py-1 rounded-xl bg-white/20 hover:bg-white/30 text-xs sm:text-sm font-bold transition">
+              收起表格 ✕
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm sm:text-base">
+              <thead>
+                <tr class="bg-slate-50 border-b-2 border-slate-200">
+                  <th class="p-4 font-black text-slate-700 w-28 sm:w-36">項目</th>
+                  <th class="p-4 font-black text-coral-700 bg-coral-50/60 min-w-[220px]">選項一：義務理髮</th>
+                  <th class="p-4 font-black text-amber-800 bg-amber-50/60 min-w-[220px]">選項二：探訪復康人士</th>
+                  <th class="p-4 font-black text-lake-700 bg-lake-50/60 min-w-[220px]">選項三：長者家居探訪</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50/80">
+                  <td class="p-4 font-bold text-slate-600 bg-slate-50/50">時間</td>
+                  <td class="p-4">上午 10:00 – 下午 1:00</td>
+                  <td class="p-4">上午 9:30 – 下午 12:30</td>
+                  <td class="p-4">上午 9:30 – 下午 1:30</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80">
+                  <td class="p-4 font-bold text-slate-600 bg-slate-50/50">對象</td>
+                  <td class="p-4">本區居民</td>
+                  <td class="p-4">本區復康中心的輕度弱能院友</td>
+                  <td class="p-4">本區 65 歲或以上獨居長者</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80">
+                  <td class="p-4 font-bold text-slate-600 bg-slate-50/50">服務人數</td>
+                  <td class="p-4 font-bold text-coral-700">50 人</td>
+                  <td class="p-4 font-bold text-amber-700">40 人</td>
+                  <td class="p-4 font-bold text-lake-700">20 人</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80">
+                  <td class="p-4 font-bold text-slate-600 bg-slate-50/50">地點</td>
+                  <td class="p-4">本中心活動室</td>
+                  <td class="p-4">將軍澳綜合復康服務中心</td>
+                  <td class="p-4">將軍澳厚德邨</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80">
+                  <td class="p-4 font-bold text-slate-600 bg-slate-50/50">活動詳情</td>
+                  <td class="p-4 leading-relaxed">免費剪髮服務（不包括洗吹）；當天上午 9:30 開始登記，先到先得，額滿即止</td>
+                  <td class="p-4 leading-relaxed">製作賀年掛飾、唱賀年歌曲、品嚐賀年糕點、大合照</td>
+                  <td class="p-4 leading-relaxed">兩人一組；貼春聯、量血壓、送 1 公斤裝「福米」一袋（由米商贊助）</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80">
+                  <td class="p-4 font-bold text-slate-600 bg-slate-50/50">預算開支</td>
+                  <td class="p-4">2,000 元（理髮工具和用品）</td>
+                  <td class="p-4">2,500 元（掛飾材料和賀年食品）</td>
+                  <td class="p-4 font-bold text-lake-700">1,500 元（春聯和膠帶）</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80">
+                  <td class="p-4 font-bold text-slate-600 bg-slate-50/50">人手安排</td>
+                  <td class="p-4">義務髮型師：8 人</td>
+                  <td class="p-4 font-bold text-amber-700">義工：6 人</td>
+                  <td class="p-4">義工：10 人</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 四大教學空間入口按鈕（名稱完全一致） ==================== -->
+      <div class="pt-4 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🚀</span>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-800">點擊進入四大口語學習與示範空間</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- 空間按鈕 1 -->
+          <button onclick="switchSpace('space1')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-coral-500 to-rose-600 text-white shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px] border-2 border-rose-300/40">
+            <div class="flex items-center justify-between w-full">
+              <span class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-2xl">🎤</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/20">第一部分</span>
+            </div>
+            <div class="mt-5">
+              <h3 class="text-xl font-black tracking-tight group-hover:underline">首輪發言技巧與示範</h3>
+              <p class="text-xs sm:text-sm text-rose-100 mt-1.5 font-medium">三段式結構拆解、四大核心技巧與三項活動完整發言示例</p>
+            </div>
+            <div class="mt-4 text-xs font-bold flex items-center gap-1 text-amber-200">
+              <span>點擊進入學習</span><span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </button>
+
+          <!-- 空間按鈕 2 -->
+          <button onclick="switchSpace('space2')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px] border-2 border-amber-300/40">
+            <div class="flex items-center justify-between w-full">
+              <span class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-2xl">💬</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/20">第二部分</span>
+            </div>
+            <div class="mt-5">
+              <h3 class="text-xl font-black tracking-tight group-hover:underline">自由討論技巧與示範</h3>
+              <p class="text-xs sm:text-sm text-amber-100 mt-1.5 font-medium">中段小結、靈活回應、能言善道與歸納總結策略公式</p>
+            </div>
+            <div class="mt-4 text-xs font-bold flex items-center gap-1 text-yellow-100">
+              <span>點擊進入學習</span><span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </button>
+
+          <!-- 空間按鈕 3 -->
+          <button onclick="switchSpace('space3')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-lake-600 to-teal-700 text-white shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px] border-2 border-teal-300/40">
+            <div class="flex items-center justify-between w-full">
+              <span class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-2xl">🔍</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/20">第三部分</span>
+            </div>
+            <div class="mt-5">
+              <h3 class="text-xl font-black tracking-tight group-hover:underline">深入解釋技巧與示範</h3>
+              <p class="text-xs sm:text-sm text-teal-100 mt-1.5 font-medium">「過程導向」三步公式、45秒計時器與5輪角色深度對話</p>
+            </div>
+            <div class="mt-4 text-xs font-bold flex items-center gap-1 text-emerald-200">
+              <span>點擊進入學習</span><span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </button>
+
+          <!-- 空間按鈕 4 -->
+          <button onclick="switchSpace('space4')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-gem-600 to-indigo-700 text-white shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px] border-2 border-blue-300/40">
+            <div class="flex items-center justify-between w-full">
+              <span class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-2xl">🗣️</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/20">實用錦囊</span>
+            </div>
+            <div class="mt-5">
+              <h3 class="text-xl font-black tracking-tight group-hover:underline">討論互動短語</h3>
+              <p class="text-xs sm:text-sm text-blue-100 mt-1.5 font-medium">19句常用互動短語、標準普通話拼音、真人感發音與抽卡練習</p>
+            </div>
+            <div class="mt-4 text-xs font-bold flex items-center gap-1 text-sky-200">
+              <span>點擊進入學習</span><span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         【空間一：首輪發言技巧與示範】
+         =================================================================== -->
+    <section id="view-space1" class="space-view hidden space-y-6">
+      <!-- 空間頂部標題與返回按鈕 -->
+      <div class="bg-gradient-to-r from-coral-600 to-rose-500 rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-xs sm:text-sm font-bold bg-white/20 px-3 py-1 rounded-full">第一部分｜小組討論技巧：首輪發言與示例</span>
+          <h2 class="text-2xl sm:text-3xl font-black mt-2">🎤 首輪發言技巧與示範</h2>
+        </div>
+        <button onclick="switchSpace('home')" class="px-4 py-2.5 rounded-2xl bg-white text-coral-700 hover:bg-rose-50 font-extrabold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+          <span>🏠</span><span>返回首頁</span>
+        </button>
+      </div>
+
+      <!-- 四大核心技巧徽章 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-coral-100">
+        <h3 class="text-sm font-extrabold text-slate-500 uppercase tracking-wider mb-3">✨ 首輪發言四大核心技巧</h3>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-coral-50 border border-coral-200">
+            <span class="w-9 h-9 rounded-xl bg-coral-600 text-white flex items-center justify-center font-black shrink-0">1</span>
+            <div>
+              <div class="font-black text-coral-800 text-base">緊扣主題</div>
+              <div class="text-xs text-slate-600">回應「服務居民、送上關心」</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+            <span class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center font-black shrink-0">2</span>
+            <div>
+              <div class="font-black text-amber-900 text-base">拓展核心內容</div>
+              <div class="text-xs text-slate-600">結合時間、人數、詳情展開</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-lake-50 border border-teal-200">
+            <span class="w-9 h-9 rounded-xl bg-lake-600 text-white flex items-center justify-center font-black shrink-0">3</span>
+            <div>
+              <div class="font-black text-lake-800 text-base">多角度分析</div>
+              <div class="text-xs text-slate-600">兼顧氣氛、安全、人手與資源</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-gem-50 border border-blue-200">
+            <span class="w-9 h-9 rounded-xl bg-gem-600 text-white flex items-center justify-center font-black shrink-0">4</span>
+            <div>
+              <div class="font-black text-gem-800 text-base">善於舉例</div>
+              <div class="text-xs text-slate-600">引用生活常識或新聞實況佐證</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 三個示例分頁切換器 -->
+      <div class="flex flex-wrap gap-2.5" id="space1Tabs" role="tablist"></div>
+
+      <!-- 示例內容渲染容器 -->
+      <div id="space1Content" class="space-y-4"></div>
+    </section>
+
+    <!-- ===================================================================
+         【空間二：自由討論技巧與示範】
+         =================================================================== -->
+    <section id="view-space2" class="space-view hidden space-y-6">
+      <!-- 空間頂部標題與返回按鈕 -->
+      <div class="bg-gradient-to-r from-amber-500 to-orange-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-xs sm:text-sm font-bold bg-white/20 px-3 py-1 rounded-full">第二部分｜小組討論技巧：自由討論策略與示例</span>
+          <h2 class="text-2xl sm:text-3xl font-black mt-2">💬 自由討論技巧與示範</h2>
+        </div>
+        <button onclick="switchSpace('home')" class="px-4 py-2.5 rounded-2xl bg-white text-amber-800 hover:bg-amber-50 font-extrabold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+          <span>🏠</span><span>返回首頁</span>
+        </button>
+      </div>
+
+      <!-- 子分類標籤與「顯示／隱藏技巧批註與策略公式」開關 -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border border-amber-200 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2" id="space2Tabs" role="tablist"></div>
+
+        <button id="toggleAnnotationBtn" onclick="toggleAnnotations()" class="px-4 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-extrabold text-xs sm:text-sm transition flex items-center gap-2 shadow-sm">
+          <span>✨</span><span id="toggleAnnotationText">隱藏技巧批註與策略公式</span>
+        </button>
+      </div>
+
+      <!-- 自由討論技巧內容容器 -->
+      <div id="space2Content" class="space-y-5"></div>
+    </section>
+
+    <!-- ===================================================================
+         【空間三：深入解釋技巧與示範】
+         =================================================================== -->
+    <section id="view-space3" class="space-view hidden space-y-6">
+      <!-- 空間頂部標題與返回按鈕 -->
+      <div class="bg-gradient-to-r from-lake-600 to-teal-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-xs sm:text-sm font-bold bg-white/20 px-3 py-1 rounded-full">第三部分｜「過程導向」深度討論解析與 40–50 秒互動對話示範</span>
+          <h2 class="text-2xl sm:text-3xl font-black mt-2">🔍 深入解釋技巧與示範</h2>
+        </div>
+        <button onclick="switchSpace('home')" class="px-4 py-2.5 rounded-2xl bg-white text-lake-700 hover:bg-teal-50 font-extrabold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+          <span>🏠</span><span>返回首頁</span>
+        </button>
+      </div>
+
+      <!-- 💡 課堂引導口訣 ＋ 45秒計時器雙欄區 -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <!-- 左側：課堂引導口訣卡片 -->
+        <div class="xl:col-span-8 bg-white rounded-3xl p-6 shadow-md border-2 border-teal-200 space-y-5">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">💡</span>
+            <h3 class="text-lg sm:text-xl font-black text-slate-800">課堂引導口訣：如何把「空泛概念」轉化為「具體過程」？</h3>
+          </div>
+
+          <!-- 發言三步公式 -->
+          <div class="bg-gradient-to-r from-teal-50 via-emerald-50 to-amber-50 rounded-2xl p-4 border border-teal-200">
+            <div class="text-xs font-extrabold text-lake-700 uppercase tracking-wider mb-2">📐 發言三步公式</div>
+            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-bold">
+              <span class="px-3 py-1.5 rounded-xl bg-white text-coral-700 border border-coral-200 shadow-sm">「點出活動細節」</span>
+              <span class="text-lake-700 font-black text-lg">＋</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white text-amber-800 border border-amber-200 shadow-sm">「描述具體動作／現場畫面（義工做什麼、居民有什麼反應）」</span>
+              <span class="text-lake-700 font-black text-lg">＋</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white text-lake-700 border border-teal-200 shadow-sm">「扣緊題目目標（這樣就服務了居民、送上了新年關心）」</span>
+            </div>
+          </div>
+
+          <!-- 空泛 vs 深度 左右對比卡片 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div id="compare-vague" class="rounded-2xl p-4 bg-rose-50/70 border border-rose-200 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-200/80 text-rose-900 text-xs font-extrabold">❌ 空泛說法</span>
+                  <button onclick="speakText('長者家居探訪可以關心獨居老人。', 'compare-vague')" class="text-xs font-bold text-rose-700 hover:underline flex items-center gap-1">🔊 試聽</button>
+                </div>
+                <p class="speech-text text-slate-700 font-medium leading-relaxed">
+                  「長者家居探訪可以關心獨居老人。」
+                </p>
+              </div>
+              <p class="text-xs text-rose-700 font-semibold">⚠️ 只有結論，缺乏畫面與細節支撐，說服力較弱。</p>
+            </div>
+
+            <div id="compare-deep" class="rounded-2xl p-4 bg-emerald-50/80 border-2 border-emerald-300 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold">✅ 深度說法</span>
+                  <button onclick="speakText('探訪時，義工兩人一組上門，一人踩穩椅子幫行動不便的老人家把春聯貼正，另一人替他量血壓並叮囑天冷添衣，這種面對面的貼心照料，正正把新年關心送到了老人心坎裡。', 'compare-deep')" class="text-xs font-bold text-emerald-800 hover:underline flex items-center gap-1">🔊 朗讀示範</button>
+                </div>
+                <p class="speech-text text-slate-800 font-semibold leading-relaxed">
+                  「探訪時，義工兩人一組上門，一人踩穩椅子幫行動不便的老人家把春聯貼正，另一人替他量血壓並叮囑天冷添衣，這種面對面的貼心照料，正正把新年關心送到了老人心坎裡。」
+                </p>
+              </div>
+              <p class="text-xs text-emerald-800 font-semibold">🌟 具體描繪分工動作與互動溫度，自然扣緊中心目標！</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：⏱️ 45秒深度發言練習計時器 -->
+        <div class="xl:col-span-4 bg-white rounded-3xl p-6 shadow-md border-2 border-amber-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-lg font-black text-slate-800 flex items-center gap-2">
+                <span>⏱️</span><span>45秒深度發言練習計時器</span>
+              </h3>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">黃金區間 40–50秒</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600">課堂練習時點擊開始，嘗試運用「三步公式」完成一段 40–50 秒的具體過程發言！</p>
+          </div>
+
+          <div class="my-5 text-center space-y-3">
+            <div id="timerDisplay" class="text-5xl font-black font-pinyin tracking-tight text-slate-800">00.0<span class="text-xl font-bold text-slate-400 ml-1">秒</span></div>
+            <!-- 進度條（標示 40–50 秒黃金區間） -->
+            <div class="relative w-full h-4 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+              <!-- 40s-50s 黃金區標記 (66.6% - 83.3% of 60s) -->
+              <div class="absolute top-0 bottom-0 left-[66.6%] width-[16.7%] w-[16.7%] bg-emerald-200/70 border-x border-emerald-400" title="40–50秒黃金目標區"></div>
+              <div id="timerBar" class="h-full bg-gradient-to-r from-amber-400 to-coral-500 transition-all duration-100 rounded-full" style="width: 0%"></div>
+            </div>
+            <div id="timerFeedback" class="text-xs sm:text-sm font-bold text-slate-500 min-h-[1.25rem]">準備就緒：目標發言時間為 40 至 50 秒</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="timerStartBtn" onclick="togglePracticeTimer()" class="py-2.5 px-4 rounded-2xl bg-lake-600 hover:bg-lake-700 text-white font-extrabold text-sm shadow-sm transition">
+              ▶️ 開始計時
+            </button>
+            <button onclick="resetPracticeTimer()" class="py-2.5 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm transition">
+              🔄 重設
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 三個活動深度對話分頁切換 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-3xl shadow-md border border-teal-100">
+        <div class="flex flex-wrap gap-2" id="space3Tabs" role="tablist"></div>
+        <button id="playAllDialogueBtn" onclick="playCurrentDialogueSequence()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-lake-600 to-gem-600 hover:opacity-95 text-white font-extrabold text-sm shadow-md transition flex items-center gap-2">
+          <span>▶️</span><span>連續播放整組對話 (5輪)</span>
+        </button>
+      </div>
+
+      <!-- 深度對話示範渲染容器 -->
+      <div id="space3Content" class="space-y-5"></div>
+    </section>
+
+    <!-- ===================================================================
+         【空間四：討論互動短語】
+         =================================================================== -->
+    <section id="view-space4" class="space-view hidden space-y-6">
+      <!-- 空間頂部標題與返回按鈕 -->
+      <div class="bg-gradient-to-r from-gem-600 to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <p class="font-pinyin text-xs sm:text-sm font-semibold text-sky-200 tracking-wide">Pǔ tōng huà xiǎo zǔ tǎo lùn: hù dòng duǎn yǔ</p>
+          <h2 class="text-2xl sm:text-3xl font-black">🗣️ 普通話小組討論：互動短語</h2>
+        </div>
+        <button onclick="switchSpace('home')" class="px-4 py-2.5 rounded-2xl bg-white text-gem-700 hover:bg-blue-50 font-extrabold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+          <span>🏠</span><span>返回首頁</span>
+        </button>
+      </div>
+
+      <!-- 篩選與互動工具列 -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border border-gem-100 flex flex-wrap items-center justify-between gap-3">
+        <!-- 分類篩選按鈕 -->
+        <div class="flex flex-wrap gap-2" id="phraseFilterBtns">
+          <button onclick="filterPhrases('all')" data-filter="all" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gem-600 text-white shadow-sm transition">
+            全部短語 (19)
+          </button>
+          <button onclick="filterPhrases('cat1')" data-filter="cat1" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
+            一、贊成與認同 (8)
+          </button>
+          <button onclick="filterPhrases('cat2')" data-filter="cat2" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-800 transition">
+            二、婉轉不同意或反對 (8)
+          </button>
+          <button onclick="filterPhrases('cat3')" data-filter="cat3" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition">
+            三、補充與深化 (3)
+          </button>
+        </div>
+
+        <!-- 拼音自測開關 ＆ 隨機抽卡口語練習 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="togglePinyinBtn" onclick="togglePinyinVisibility()" class="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-gem-700 border border-sky-200 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5">
+            <span>👁️</span><span id="togglePinyinText">隱藏拼音（自測模式）</span>
+          </button>
+          <button onclick="openFlashcardModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-coral-500 to-amber-500 hover:opacity-95 text-white text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-1.5">
+            <span>🎲</span><span>隨機抽卡口語練習</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 隨機抽卡練習互動面板（預設收起，點擊展開） -->
+      <div id="flashcardPanel" class="hidden bg-gradient-to-br from-indigo-900 via-gem-700 to-sky-700 text-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-sky-300/40 view-animate">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🎲</span>
+            <h3 class="text-lg sm:text-xl font-black">隨機抽卡口語挑戰</h3>
+            <span id="flashcardCatBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/20">分類</span>
+          </div>
+          <button onclick="closeFlashcardModal()" class="px-3 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-bold">關閉 ✕</button>
+        </div>
+
+        <div id="flashcardBox" class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-inner text-center space-y-4">
+          <p class="text-xs font-bold text-slate-400">請先嘗試自己讀出以下短語，再點擊聽取標準普通話發音：</p>
+          <p id="flashcardPinyin" class="font-pinyin text-base sm:text-xl font-semibold text-gem-600 tracking-wide transition"></p>
+          <p id="flashcardZh" class="text-xl sm:text-3xl font-black text-slate-800 leading-snug"></p>
+
+          <div class="pt-3 flex flex-wrap items-center justify-center gap-3">
+            <button onclick="toggleFlashcardPinyinPeek()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+              👁️ 顯示／遮蓋拼音
+            </button>
+            <button onclick="speakFlashcard(false)" class="px-5 py-2.5 rounded-xl bg-gem-600 hover:bg-gem-700 text-white text-sm font-extrabold shadow-md transition flex items-center gap-1.5">
+              🔊 聽標準普通話發音
+            </button>
+            <button onclick="speakFlashcard(true)" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-sm font-bold transition">
+              🐢 慢速跟讀 (0.75x)
+            </button>
+            <button onclick="drawRandomPhrase()" class="px-5 py-2.5 rounded-xl bg-coral-600 hover:bg-coral-700 text-white text-sm font-extrabold shadow-md transition">
+              🎲 抽下一張
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 19 條互動短語卡片列表容器 -->
+      <div id="phrasesContainer" class="space-y-8"></div>
+    </section>
+
+  </main>
+
+  <!-- 底部版權與教學提示列 -->
+  <footer class="mt-12 border-t border-amber-200/70 bg-white/80 py-5 px-4 text-center text-xs sm:text-sm text-slate-500">
+    <p class="font-semibold text-slate-600">普通話小組討論補充練習（一）：選擇義工活動 ‧ 互動口語教學平台</p>
+    <p class="mt-1">💡 課堂小貼士：將 <code class="px-1.5 py-0.5 bg-amber-50 text-coral-700 rounded font-mono">P1.jpg</code>、<code class="px-1.5 py-0.5 bg-amber-50 text-coral-700 rounded font-mono">P2.jpg</code>、<code class="px-1.5 py-0.5 bg-amber-50 text-coral-700 rounded font-mono">P3.jpg</code> 與本網頁檔案放於同一資料夾即可自動載入活動圖片。</p>
+  </footer>
+
+  <!-- 輕量提示訊息框（取代原生 alert） -->
+  <div id="toastMsg" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-xl border border-slate-700 items-center gap-2">
+    <span id="toastIcon">✅</span>
+    <span id="toastText">提示訊息</span>
+  </div>
+
+  <!-- ==================== 完整教材資料庫與互動邏輯腳本 ==================== -->
+  <script>
+    /* =========================================================================
+       1. 圖片載入與本地圖片即時預覽處理 (P1.jpg / P2.jpg / P3.jpg)
+       ========================================================================= */
+    function handleImgLoad(key) {
+      const img = document.getElementById('img-' + key);
+      const fb = document.getElementById('fallback-' + key);
+      if (img) img.classList.remove('hidden');
+      if (fb) fb.classList.add('hidden');
+    }
+
+    function handleImgError(key) {
+      const img = document.getElementById('img-' + key);
+      const fb = document.getElementById('fallback-' + key);
+      if (img) img.classList.add('hidden');
+      if (fb) fb.classList.remove('hidden');
+    }
+
+    function previewLocalImage(event, key) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('img-' + key);
+        if (img) {
+          img.src = e.target.result;
+          handleImgLoad(key);
+          showToast('🖼️', `已載入本地圖片預覽（${file.name}）`);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* =========================================================================
+       2. 完整教材內容資料庫（一字不漏完整收錄）
+       ========================================================================= */
+
+    // 空間一：首輪發言技巧與示範
+    const space1Data = [
+      {
+        id: 's1-ex1',
+        tabTitle: '示例一：義務理髮',
+        color: 'coral',
+        skills: ['緊扣主題', '拓展核心內容'],
+        skillsLabel: '運用技巧：緊扣主題、拓展核心內容',
+        p1: '關於農曆新年前舉辦的義工活動，我選擇義務理髮。',
+        p2Points: [
+          '因為這項活動的服務人數最多，也最切合居民迎接新年的實際需要。',
+          '首先，義務理髮的服務對象是本區居民，名額多達50人，是三個活動中服務人數最多的，能讓更多社區居民受惠。',
+          '其次，民間傳統習慣在農曆新年前理髮，寓意「辭舊迎新、煥然一新」，但新年前夕理髮店往往大排長龍，而且收費昂貴。我們邀請8位專業的義務髮型師在中心活動室提供免費剪髮服務，既能直接減輕基層家庭的經濟負擔，又能讓居民精神抖擻地迎接新年，充分達到服務居民、送上關心的目的。'
+        ],
+        p3: '整體來說，義務理髮受惠面廣、實用性強，所以我建議舉辦義務理髮。'
+      },
+      {
+        id: 's1-ex2',
+        tabTitle: '示例二：探訪復康人士',
+        color: 'sun',
+        skills: ['拓展核心內容', '多角度分析'],
+        skillsLabel: '運用技巧：拓展核心內容、多角度分析',
+        p1: '關於農曆新年前舉辦的義工活動，我建議舉辦探訪復康人士。',
+        p2Points: [
+          '因為這項活動最具節日氣氛，也能為弱勢群體帶來歡樂與溫暖。',
+          '首先，活動內容豐富且互動性強，我們會前往將軍澳綜合復康服務中心，與40位輕度弱能院友一起製作精美的賀年掛飾、合唱賀年歌曲、品嚐美味的賀年糕點，最後一起拍大合照留念。這些環節既能鍛煉院友的動手能力，又能讓平日生活較為單調的他們感受到濃厚的過年氣氛與社會關愛。',
+          '另外，活動於星期六上午在中心室內進行，既安全又便於管理，而且只需6位義工就能照顧40位院友，人手安排最為理想。'
+        ],
+        p3: '綜上所述，這項活動氣氛熱鬧、關愛弱勢群體且人手安排恰當，所以我建議選擇探訪復康人士。'
+      },
+      {
+        id: 's1-ex3',
+        tabTitle: '示例三：長者家居探訪',
+        color: 'lake',
+        skills: ['拓展核心內容', '善於舉例'],
+        skillsLabel: '運用技巧：拓展核心內容、善於舉例',
+        p1: '關於農曆新年前舉辦的義工活動，我認為長者家居探訪是不錯的選擇。',
+        p2Points: [
+          '因為這項活動最能體現貼心的關懷，預算開支也最低。',
+          '首先，我們以兩人一組的形式，走進將軍澳厚德邨探訪20位65歲或以上的獨居長者，幫他們貼春聯、量血壓，並送上一袋由米商贊助的1公斤裝「福米」。就像許多新聞報導所提到的，獨居老人平時缺乏家人陪伴，行動也可能不太方便，過年時面對冷清的屋子更容易感到孤單。我們上門探望問候，不僅能幫他們解決貼春聯等實際困難，還能傳遞實實在在的人情味。',
+          '再者，這項活動只需1,500元購買春聯和膠帶，開支是三個活動中最低的，非常符合中心善用資源的原則。'
+        ],
+        p3: '總的來說，長者家居探訪關懷深入、開支最低，所以我選擇長者家居探訪。'
+      }
+    ];
+
+    // 空間二：自由討論技巧與示範
+    const space2Data = [
+      {
+        id: 'skill1',
+        tabName: '技巧一：中段小結',
+        fullTitle: '技巧一：中段小結 — 自由討論第一個發言或討論中途小結要怎麼說？',
+        subHint: '根據首輪發言組員選擇活動的實際情況決定發言內容',
+        items: [
+          {
+            id: 's2-1-1',
+            situation: '當有一個活動沒有人選擇時',
+            badgeColor: 'bg-coral-100 text-coral-800 border-coral-200',
+            rawText: '雖然我們選擇的活動各不相同，但大家在捨棄項目上已經達成共識，就是我們都認為探訪復康人士不是最佳選擇。因此，我建議接下來的時間，集中討論義務理髮和長者家居探訪哪個更好。我認為3號幹事選擇的長者家居探訪雖然貼心，但服務人數只有20人，受惠範圍較窄（指出別項不足之處）；但義務理髮能服務多達50位本區居民，能讓更多居民受惠，影響面更廣（指出同一選擇原則下的自己所選項目的優點）。',
+            strategy: '策略：歸納達成的共識(捨棄項目) ＋ 引導討論方向 ＋ 解釋(指出別項不足＋突出己項優點)'
+          },
+          {
+            id: 's2-1-2',
+            situation: '當每個活動都有組員選擇時',
+            badgeColor: 'bg-amber-100 text-amber-900 border-amber-200',
+            rawText: '雖然各位幹事選擇的活動各不相同，有兩位幹事選擇義務理髮，一位幹事選擇探訪復康人士，我和5號幹事則選擇了長者家居探訪，但我認為大家都能在選擇原則上初步達成共識，也就是所選活動都能切實關懷居民、送上新年祝福。接下來，我們再就服務深度和資源運用進一步討論，好嗎？我認為3號幹事選擇的探訪復康人士開支高達2,500元，而且服務對象只限中心院友（指出別項不足之處），受惠層面比較局限；但長者家居探訪開支只需1,500元，又能走進社區照顧最缺乏支援的獨居老人，關懷更為深入（指出同一選擇原則下的自己所選項目的優點）。',
+            strategy: '策略：歸納達成的共識(選擇原則) ＋ 引導討論方向 ＋ 解釋(指出別項不足＋突出己項優點)'
+          },
+          {
+            id: 's2-1-3',
+            situation: '當全部組員選擇活動一致時',
+            badgeColor: 'bg-lake-100 text-lake-800 border-teal-200',
+            rawText: '根據剛才的意見，我們都不謀而合地選擇了長者家居探訪，基本達成共識。接下來，我們也討論一下義務理髮和探訪復康人士不適合的原因吧！我認為義務理髮需要聯繫8位義務髮型師，而且採取先到先得的方式，居民排隊等候不太方便（指出棄選項目的不足之處）；但長者家居探訪只需10位義工，兩人一組上門量血壓、貼春聯和送福米，既安全又貼心，最適合作為這次的新年義工活動（指出所選項目的優點）。',
+            strategy: '策略：歸納共識 ＋ 引導討論方向 ＋ 解釋(突出己項優點)'
+          }
+        ]
+      },
+      {
+        id: 'skill2',
+        tabName: '技巧二：靈活回應',
+        fullTitle: '技巧二：靈活回應 — 當小組討論激烈時，如何找機會爭取發言呢？',
+        subHint: '根據立場的情況給予靈活回應',
+        items: [
+          {
+            id: 's2-2-1',
+            situation: '同意',
+            badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+            rawText: '你說得很有道理，長者家居探訪不但開支最低、關懷直接，而且活動還有米商贊助「福米」，在新年前夕有著「豐衣足食」的好兆頭，老人家收到一定特別高興。加上義工上門為他們量血壓、關心身體狀況，氣氛溫馨親切，能切實達到為居民送上新年關心的目的。',
+            strategy: '策略：複述相同觀點 ＋ 解釋(補充說明＋提出己項新觀點)'
+          },
+          {
+            id: 's2-2-2',
+            situation: '不同意',
+            badgeColor: 'bg-rose-100 text-rose-800 border-rose-200',
+            rawText: '我對你的看法有所保留。你提到義務理髮能服務50人，受惠人數最多，但活動採取「先到先得、額滿即止」的方式，當天上午9點半就要開始登記。冬天早上天氣寒冷，如果讓體弱的老人家一大早在中心外排隊等候，萬一拿不到名額，反而會讓他們失望甚至著涼，這就與我們送上關心的初衷背道而馳了（指出對方意見中考慮不周的地方）。反觀探訪復康人士不用排隊，大家在室內一起唱賀年歌、做掛飾，既溫馨又安全，關懷效果更理想（提出己項新觀點）。',
+            strategy: '策略：表明不贊成 ＋ 解釋(指出不足之處＋提出己項新觀點)'
+          },
+          {
+            id: 's2-2-3',
+            situation: '改變立場',
+            badgeColor: 'bg-sky-100 text-sky-800 border-sky-200',
+            rawText: '雖然我選擇的探訪復康人士氣氛很熱鬧，但聽了大家的意見後，我發現照顧社區裡最缺乏支援的群體可能更為重要，因為復康中心平時已經有專人照顧院友，而獨居老人過年時家裡冷清，就像大家所說，他們更需要義工上門貼春聯、量血壓和送福米。因此，我願意配合大家，改選長者家居探訪。',
+            strategy: '策略：改變原因 ＋ 解釋(歸納活動優點)'
+          }
+        ]
+      },
+      {
+        id: 'skill3',
+        tabName: '技巧三：能言善道',
+        fullTitle: '技巧三：能言善道 — 當討論內容不斷重複時，如何突圍而出加強內容的說服力？',
+        subHint: '運用多種方法加強說服力',
+        items: [
+          {
+            id: 's2-3-1',
+            situation: '舉例說明',
+            badgeColor: 'bg-amber-100 text-amber-900 border-amber-200',
+            rawText: '基於大家都重視的「切實解決居民困難」這個原則，我非常認同，因為這最能體現社區關懷的價值。就像新聞裡經常報導，不少獨居老人因為行動不便，過年時連登高貼春聯都容易發生危險；很多長者平時缺乏健康意識，家裡也沒有血壓計可以定期檢查；還有一些基層老人平時生活十分節儉，很少添置年貨。所以長者家居探訪包含了貼春聯、量血壓和送福米等貼心服務，是最適合的新年義工活動。',
+            strategy: '策略：歸納討論重點(選擇原則) ＋ 解釋(舉例)'
+          },
+          {
+            id: 's2-3-2',
+            situation: '比較說明',
+            badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+            rawText: '我發現大家在選擇活動時，都以「把關心送到居民心坎裡」作為考慮依據。在這個選擇原則下，我認為長者家居探訪可能更為恰當，因為我們是兩人一組主動走進獨居老人家中，面對面關心他們的健康與生活起居，非常切合這次舉辦義工活動的目的。相對而言，義務理髮連洗頭和吹乾都不包括，交流時間比較短暫；而探訪復康人士屬於集體活動，在深入照顧個人需要方面也遜色不少。不知道大家是否認同我的看法？',
+            strategy: '策略：歸納討論重點(選擇原則) ＋ 解釋(比較優劣)'
+          }
+        ]
+      },
+      {
+        id: 'skill4',
+        tabName: '技巧四：歸納總結',
+        fullTitle: '技巧四：歸納總結 — 討論接近尾聲，如何進行總結？',
+        subHint: '根據是否達成共識及剩餘討論時間靈活調整篇幅',
+        items: [
+          {
+            id: 's2-4-1',
+            situation: '當選擇活動達成共識時 ｜ 剩餘討論時間：充足（30秒 – 1分）',
+            badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+            rawText: '大家的意見都很不錯，現在讓我來總結一下。剛才我們都認為長者家居探訪有貼心的上門量血壓、貼春聯服務，還有米商贊助的福米，因此是三個活動中最能讓獨居老人感受到節日溫暖的活動。加上長者家居探訪預算只需1,500元，是三個項目中開支最低的活動，所以最能達到善用資源、為居民送上關心的活動目的。',
+            strategy: '策略：總結句 ＋ 歸納優點'
+          },
+          {
+            id: 's2-4-2',
+            situation: '當選擇活動達成共識時 ｜ 剩餘討論時間：所剩無幾（少於15秒）',
+            badgeColor: 'bg-teal-100 text-teal-800 border-teal-200',
+            rawText: '總而言之，長者家居探訪關懷深入、開支最低，我們就舉辦這個活動吧！',
+            strategy: '策略：總結句 ＋ 歸納優點'
+          },
+          {
+            id: 's2-4-3',
+            situation: '當選擇活動未能達成共識時 ｜ 剩餘討論時間：充足（30秒 – 1分）',
+            badgeColor: 'bg-amber-100 text-amber-900 border-amber-200',
+            rawText: '總結來說，雖然我們還沒決定應該舉辦哪個活動，但我們都重視「為區內居民送上新年關懷」這個原則。就像剛才大家所說的，義務理髮能免費幫50位居民剪髮迎新、探訪復康人士能陪院友熱鬧過節，以及長者家居探訪能深入社區照顧獨居老人，三項活動都能切實溫暖社區居民，因而讓我們難以抉擇。那我們就下次開會再討論吧！',
+            strategy: '策略：總結句 ＋ 歸納重點'
+          },
+          {
+            id: 's2-4-4',
+            situation: '當選擇活動未能達成共識時 ｜ 剩餘討論時間：所剩無幾（少於15秒）',
+            badgeColor: 'bg-rose-100 text-rose-800 border-rose-200',
+            rawText: '總結來說，每項活動都能為不同群體送上新年關懷，各有獨特之處，那我們還是下次開會再討論吧！',
+            strategy: '策略：總結句 ＋ 歸納重點'
+          }
+        ]
+      }
+    ];
+
+    // 空間三：深入解釋技巧與示範（粗體藍字為常用互動短語）
+    const space3Data = [
+      {
+        id: 'deep-opt1',
+        tabName: '一、選項一：義務理髮',
+        fullTitle: '一、選項一：義務理髮（本中心活動室）',
+        basicInfo: '時間：上午 10:00–下午 1:00 ｜ 對象：本區居民 ｜ 名額：50 人 ｜ 預算開支：$2,000（理髮工具和用品） ｜ 人手：義務髮型師 8 人',
+        details: '免費剪髮服務（不包括洗吹），當天上午 9:30 開始登記，先到先得，額滿即止。',
+        keyTip: '不要只說「免費剪髮能幫居民省錢」，要具體描繪「髮型師細心詢問想要的髮型、邊剪邊聊家常」，以及針對「早上排隊登記、不包洗吹」提出具體的現場安排畫面。',
+        turns: [
+          {
+            id: 'd1-t1',
+            speaker: '幹事 A',
+            roleCode: 'A',
+            moveDesc: '提出主張＋具體拆解「剪髮互動與迎新習俗」過程',
+            bluePhrase: '各位好，我同意你的看法，我也覺得這個方案最合適。',
+            restText: '我推薦『義務理髮』，因為它最切合居民過年的實際需要。農曆新年前理髮店不僅大排長龍，而且紛紛漲價；我們邀請八位義務髮型師來到中心活動室，為街坊提供免費剪髮。在理髮過程中，髮型師會先細心詢問居民喜歡什麼長度和髮型，一邊修剪頭髮，一邊親切地跟他們聊家常、說吉祥話。看著街坊剪完頭髮後照鏡子時精神抖擻的笑容，這種實實在在的服務最能讓他們感受到社區的新年關懷。'
+          },
+          {
+            id: 'd1-t2',
+            speaker: '幹事 B',
+            roleCode: 'B',
+            moveDesc: '補充「50 人受惠規模」與「時間效率」的運作畫面',
+            bluePhrase: '我同意你的意見，不過我想補充一點，就是',
+            restText: '這項活動的服務人數多達五十人，是三個選項中受惠面最廣的。因為活動從上午十點進行到下午一點，共三個小時，由八位專業髮型師同時動手，平均每位髮型師只需為六到七位居民剪髮，時間非常充裕，不會因為趕時間而馬虎了事。加上服務對象不限年齡，無論是基層家庭的小朋友還是老人家都能一起受惠，能把我們中心的關心傳遞給最多區內居民。'
+          },
+          {
+            id: 'd1-t3',
+            speaker: '幹事 C',
+            roleCode: 'C',
+            moveDesc: '婉轉反對＋點出「排隊登記」與「不包洗吹」的執行風險',
+            bluePhrase: '你的說法很有代表性，但從另一角度來看，',
+            restText: '義務理髮雖然受惠人數多，不過執行細節上可能會引起街坊不便。首先，活動在上午九點半開始登記，採取『先到先得、額滿即止』的方式，新年前天氣寒冷，萬一很多老人家一大早在門口吹風排隊，最後卻拿不到籌號，反而會讓他們失望甚至著涼；其次，服務不包括洗頭和吹乾，居民剪完頭髮後滿脖子都是碎髮，大冬天頂著碎髮回家也很不舒服，可能會影響服務體驗。'
+          },
+          {
+            id: 'd1-t4',
+            speaker: '幹事 A',
+            roleCode: 'A',
+            moveDesc: '針對過程提出化解方案＋強化室內接待細節',
+            bluePhrase: '你提出的問題固然重要，不過我覺得',
+            restText: '這些現場細節是完全可以透過安排來化解的。登記當天，我們幹事可以提早開放中心大堂，擺放椅子讓排隊的居民坐在室內避寒，派完五十個籌號後，也在門口貼出溫馨提示並向晚到的街坊派發小春聯致意。至於不包洗吹的問題，我們用兩千元預算購買工具時，可以多買幾把柔軟的專用掃髮刷、即棄圍巾和濕紙巾，剪完後幫居民仔細掃清脖子上的碎髮，同樣能做到乾爽貼心。'
+          },
+          {
+            id: 'd1-t5',
+            speaker: '幹事 B',
+            roleCode: 'B',
+            moveDesc: '結合預算效益與場地優勢，鞏固立場',
+            bluePhrase: '這確實是一個兩全其美的好辦法，我完全支持。',
+            restText: '只要做好室內派籌和清理碎髮的步驟，街坊就能舒舒服服地換個新髮型過年。而且從資源運用來看，活動就在我們中心自己的活動室舉辦，省去了搬運物資和交通往返的麻煩；兩千元購買的理髮工具日後還能留在中心重複使用，長遠來看非常划算，完全符合服務居民、送上關心的目標。'
+          }
+        ]
+      },
+      {
+        id: 'deep-opt2',
+        tabName: '二、選項二：探訪復康人士',
+        fullTitle: '二、選項二：探訪復康人士（將軍澳綜合復康服務中心）',
+        basicInfo: '時間：上午 9:30–下午 12:30 ｜ 對象：本區復康中心的輕度弱能院友 ｜ 名額：40 人 ｜ 預算開支：$2,500（掛飾材料和賀年食品） ｜ 人手：義工 6 人',
+        details: '製作賀年掛飾、唱賀年歌曲、品嚐賀年糕點、大合照。',
+        keyTip: '不要只說「做手工和唱歌很有節日氣氛」，要具體描繪「義工如何手把手協助院友摺紙串繩、拍手領唱賀年歌、分切小塊糕點防噎」，展現互動的溫度。',
+        turns: [
+          {
+            id: 'd2-t1',
+            speaker: '幹事 A',
+            roleCode: 'A',
+            moveDesc: '提出主張＋具體拆解「製作賀年掛飾」的手把手互動過程',
+            bluePhrase: '我的看法跟你一樣，',
+            restText: '我認為『探訪復康人士』最能營造濃厚的過年氣氛，把溫暖帶給弱勢群體。其中最具互動性的就是『製作賀年掛飾』環節，面對四十位輕度弱能院友，六位義工可以分成六桌，手把手地教他們把紅紙摺成小燈籠或金魚，再幫手指不太靈活的院友穿繩打結。當院友看到自己親手做好的掛飾掛在中心牆上時，那種成就感和喜悅，比單純送禮物給他們更加深刻，真正做到了用心陪伴。'
+          },
+          {
+            id: 'd2-t2',
+            speaker: '幹事 B',
+            roleCode: 'B',
+            moveDesc: '補充「唱賀年歌、品嚐糕點與大合照」的溫馨畫面',
+            bluePhrase: '你的分析非常全面，把我想說的重點都概括出來了。我還想補充',
+            restText: '後面的『唱賀年歌曲』和『品嚐賀年糕點』環節。做完手工後，義工可以帶著院友一邊拍手打拍子，一邊合唱喜慶的賀年歌，把現場氣氛推向高潮；接著大家圍坐在一起品嚐蘿蔔糕、年糕等賀年食品，義工在旁幫忙倒茶、話家常，最後四十位院友舉起自己做的掛飾跟義工拍一張熱鬧的『大合照』。這整整三個小時的陪伴，能讓平日生活單調的院友感受到大家庭般的團圓溫暖。'
+          },
+          {
+            id: 'd2-t3',
+            speaker: '幹事 C',
+            roleCode: 'C',
+            moveDesc: '婉轉反對＋質疑「預算最高」與「義工人手比例」的實際困難',
+            bluePhrase: '這個方案確實有它的優點，但如果從預算和實際執行的角度來考慮，我擔心',
+            restText: '兩千五百元的開支是三個選項中最貴的，佔用了中心不少經費。更重要的是人手比例問題，現場有四十位輕度弱能院友，但只安排了六位義工，平均一位義工要同時照顧六到七位院友；在做手工使用剪刀，或者吃黏性較高的賀年年糕時，萬一義工看顧不及發生意外或噎到，可能會帶來安全隱患。'
+          },
+          {
+            id: 'd2-t4',
+            speaker: '幹事 A',
+            roleCode: 'A',
+            moveDesc: '反駁安全顧慮＋拆解「免剪裁材料與安全飲食」的細節安排',
+            bluePhrase: '你的想法挺新鮮的，不過我們可能也要評估一下，',
+            restText: '實際操作是不是真的那麼危險？其實服務對象是『輕度弱能』院友，具備一定的自理能力，而且復康中心本身也有當值職員在場協助。為了安全起見，我們採購掛飾材料時，可以挑選已經預先裁好形狀、只需黏貼和扣合的安全手工包，完全不用動剪刀；在品嚐糕點時，則選擇鬆軟的馬蹄糕或切成小丁塊的蘿蔔糕，這樣一位義工帶領一桌六七位院友就綽綽有餘了。'
+          },
+          {
+            id: 'd2-t5',
+            speaker: '幹事 B',
+            roleCode: 'B',
+            moveDesc: '深化「人均成本合理性」與「室內集中服務」的優勢',
+            bluePhrase: '你說得對，另外我們還要考慮',
+            restText: '經費的實際效益。雖然總預算兩千五百元看似最高，但除以四十位受惠院友，平均每人只需六十多元，就能同時包辦精美掛飾材料和應節糕點，其實相當實惠。而且將軍澳綜合復康服務中心場地寬敞、設施無障礙，四十人集中在室內一起慶祝，既不受寒冷天氣影響，又能營造出最熱鬧的新年氣氛。'
+          }
+        ]
+      },
+      {
+        id: 'deep-opt3',
+        tabName: '三、選項三：長者家居探訪',
+        fullTitle: '三、選項三：長者家居探訪（將軍澳厚德邨）',
+        basicInfo: '時間：上午 9:30–下午 1:30 ｜ 對象：本區 65 歲或以上獨居長者 ｜ 名額：20 人 ｜ 預算開支：$1,500（春聯和膠帶） ｜ 人手：義工 10 人',
+        details: '兩人一組，貼春聯、量血壓，送 1 公斤裝「福米」一袋（由米商贊助）。',
+        keyTip: '不要只說「上門探訪很貼心」，要具體描繪「兩人一組分工：一人幫長者量血壓問候健康、一人幫忙擦門框貼春聯，再雙手奉上贊助福米」的入戶關懷過程。',
+        turns: [
+          {
+            id: 'd3-t1',
+            speaker: '幹事 A',
+            roleCode: 'A',
+            moveDesc: '提出主張＋具體拆解「兩人一組上門貼春聯與量血壓」過程',
+            bluePhrase: '這個建議真的很棒，完全切中了我們這次活動的核心要求。',
+            restText: '我推薦『長者家居探訪』，因為六十五歲以上的獨居老人在過年前最容易感到孤單無助。我們安排十位義工分成五小隊、兩人一組走進厚德邨老人家中，分工非常明確：一位義工負責替長者把大門和牆壁擦乾淨、把喜慶的春聯貼得端端正正，避免老人家自己爬高發生危險；另一位義工則替長者量血壓、記錄讀數，並叮囑他們天冷注意保暖。這種走進家門的貼身服務，最能體現真摯的新年關懷。'
+          },
+          {
+            id: 'd3-t2',
+            speaker: '幹事 B',
+            roleCode: 'B',
+            moveDesc: '補充「派送贊助福米」的實用價值與「預算最低」優勢',
+            bluePhrase: '我同意你的意見，不過我想補充一點，就是',
+            restText: '這次活動有米商贊助一公斤裝的『福米』，這對獨居長者來說既實用又有『豐衣足食』的好兆頭。老人家年紀大、力氣小，平時去超市買米提回家很吃力，現在由義工親自把福米送到家裡，能直接解決他們的生活所需。而且正因為有米商贊助，中心只需要花一千五百元購買春聯和膠帶，是三個方案中開支最低的，真正做到了花小錢、辦大事。'
+          },
+          {
+            id: 'd3-t3',
+            speaker: '幹事 C',
+            roleCode: 'C',
+            moveDesc: '婉轉反對＋質疑「服務人數僅 20 人」與「逐戶奔波時間緊迫」的局限',
+            bluePhrase: '你的想法挺新鮮的，不過我們可能也要評估一下，這樣會不會超出我們原本的預期效果？',
+            restText: '首先，這次探訪的名額只有二十人，跟義務理髮的五十人、復康中心的四十人相比，受惠人數明顯最少，影響力有限。其次，十位義工兩人一組，總共只有五組人，要在四個小時內走訪二十戶長者，等於每組要跑四戶人家；扣除在厚德邨不同樓宇之間等電梯、找路和搬運福米的時間，每戶停留不到半小時就要匆匆離開，恐怕很難深入聊天。'
+          },
+          {
+            id: 'd3-t4',
+            speaker: '幹事 A',
+            roleCode: 'A',
+            moveDesc: '反駁時間與人數顧慮＋拆解「同邨路線規劃」的效率',
+            bluePhrase: '你提出的問題固然重要，不過我覺得',
+            restText: '關懷社區不能只看人數多寡，更要看受助對象是不是最迫切需要幫助的人。復康中心院友平時有專人照顧，普通街坊也有家人陪伴，唯獨獨居長者過年時面對空蕩蕩的屋子最冷清。至於時間安排，因為二十戶長者全都集中在同一個屋邨——厚德邨，我們事前可以把住同一棟樓或相鄰樓層的長者編給同一組義工，省去跨區交通時間，這樣每戶就能穩穩當當地陪伴四十五分鐘以上，絕對不會走馬看花。'
+          },
+          {
+            id: 'd3-t5',
+            speaker: '幹事 B',
+            roleCode: 'B',
+            moveDesc: '強調「義工安全配合」與「後續跟進價值」的深遠意義',
+            bluePhrase: '你說得對，另外我們還要考慮',
+            restText: '家居探訪帶來的長遠社區效益。兩人一組上門不僅能互相照應、保障義工與長者的安全，義工在幫長者量血壓和聊天時，還能順便觀察他們家裡的居住環境有沒有安全隱患，例如電線老化或照明不足，回來後可以向中心主任和社工報告以便日後跟進。這種把節日祝福與健康安全檢查結合起來的做法，最符合我們綜合家庭服務中心的使命。'
+          }
+        ]
+      }
+    ];
+
+    // 空間四：討論互動短語（完整 19 條短語與拼音）
+    const phraseCategories = [
+      {
+        key: 'cat1',
+        titleZh: '一、表示贊成與認同的短語',
+        titlePy: 'Biǎo shì zàn chéng yǔ rèn tóng de duǎn yǔ',
+        accent: 'emerald',
+        items: [
+          {
+            num: 1,
+            pinyin: 'Wǒ tóng yì nǐ de kàn fǎ / Wǒ zàn chéng nǐ de yì jiàn',
+            zh: '我同意你的看法 / 我贊成你的意見',
+            splitParts: ['我同意你的看法', '我贊成你的意見']
+          },
+          {
+            num: 2,
+            pinyin: 'Wǒ de kàn fǎ gēn nǐ yí yàng',
+            zh: '我的看法跟你一樣'
+          },
+          {
+            num: 3,
+            pinyin: 'Nǐ shuō de wǒ yě hěn rèn tóng',
+            zh: '你說的我也很認同'
+          },
+          {
+            num: 4,
+            pinyin: 'Wǒ men de xiǎng fǎ zhēn shì bù móu ér hé, wǒ yě jué de zhè ge fāng àn zuì hé shì.',
+            zh: '我們的想法真是不謀而合，我也覺得這個方案最合適。'
+          },
+          {
+            num: 5,
+            pinyin: 'Wǒ yě jué de zhè ge xiǎng fǎ fēi cháng hé shì, tè bié shì……',
+            zh: '我也覺得這個想法非常合適，特別是……'
+          },
+          {
+            num: 6,
+            pinyin: 'Zhè ge jiàn yì zhēn de hěn bàng, wán quán qiè zhòng le wǒ men zhè cì huó dòng de hé xīn yāo qiú.',
+            zh: '這個建議真的很棒，完全切中了我們這次活動的核心要求。'
+          },
+          {
+            num: 7,
+            pinyin: 'Nǐ de fēn xī fēi cháng quán miàn, bǎ wǒ xiǎng shuō de zhòng diǎn dōu gài kuò chū lái le.',
+            zh: '你的分析非常全面，把我想說的重點都概括出來了。'
+          },
+          {
+            num: 8,
+            pinyin: 'Zhè què shí shì yí ge liǎng quán qí měi de hǎo bàn fǎ, wǒ wán quán zhī chí.',
+            zh: '這確實是一個兩全其美的好辦法，我完全支持。'
+          }
+        ]
+      },
+      {
+        key: 'cat2',
+        titleZh: '二、婉轉表達不同意或反對的短語',
+        titlePy: 'Wǎn zhuǎn biǎo dá bù tóng yì huò fǎn duì de duǎn yǔ',
+        accent: 'amber',
+        items: [
+          {
+            num: 9,
+            pinyin: 'Wǒ duì nǐ de kàn fǎ yǒu suǒ bǎo liú, yīn wèi……',
+            zh: '我對你的看法有所保留，因為……'
+          },
+          {
+            num: 10,
+            pinyin: 'Nǐ de shuō fǎ hěn yǒu dài biǎo xìng, dàn cóng lìng yì jiǎo dù lái kàn……',
+            zh: '你的說法很有代表性，但從另一角度來看……'
+          },
+          {
+            num: 11,
+            pinyin: 'Nǐ tí chū de wèn tí gù rán zhòng yào, bú guò wǒ jué de……',
+            zh: '你提出的問題固然重要，不過我覺得……'
+          },
+          {
+            num: 12,
+            pinyin: 'Nǐ de shuō fǎ yě bú cuò, bú guò kǎo lǜ dào……',
+            zh: '你的說法也不錯，不過考慮到……'
+          },
+          {
+            num: 13,
+            pinyin: 'Zhè ge fāng àn què shí yǒu tā de yōu diǎn, dàn rú guǒ cóng yù suàn hé shí jì zhí xíng de jiǎo dù lái kǎo lǜ, wǒ dān xīn……',
+            zh: '這個方案確實有它的優點，但如果從預算和實際執行的角度來考慮，我擔心……'
+          },
+          {
+            num: 14,
+            pinyin: 'Nǐ de xiǎng fǎ tǐng xīn xiān de, bú guò wǒ men kě néng yě yào píng gū yí xià, zhè yàng huì bú huì chāo chū wǒ men yuán běn de yù qī xiào guǒ?',
+            zh: '你的想法挺新鮮的，不過我們可能也要評估一下，這樣會不會超出我們原本的預期效果？'
+          },
+          {
+            num: 15,
+            pinyin: 'Zhè ge diǎn zi tīng qǐ lái hěn yǒu chuàng yì, dàn zài shí jì cāo zuò shàng kě néng huì yù dào bù shǎo kùn nan.',
+            zh: '這個點子聽起來很有創意，但在實際操作上可能會遇到不少困難。'
+          },
+          {
+            num: 16,
+            pinyin: 'Suī rán zhè ge xuǎn zé yǒu tā de xī yǐn lì, dàn zōng hé gè fāng miàn de tiáo jiàn lái kǎo lǜ, wǒ rèn wéi hái yǒu gèng wěn tuǒ de fāng àn.',
+            zh: '雖然這個選擇有它的吸引力，但綜合各方面的條件來看，我認為還有更穩妥的方案。'
+          }
+        ]
+      },
+      {
+        key: 'cat3',
+        titleZh: '三、補充與深化說話的短語',
+        titlePy: 'Bǔ chōng yǔ shēn huà shuō huà de duǎn yǔ',
+        accent: 'gem',
+        items: [
+          {
+            num: 17,
+            pinyin: 'Nǐ shuō de duì, lìng wài wǒ men hái yào kǎo lǜ……',
+            zh: '你說得對，另外我們還要考慮……'
+          },
+          {
+            num: 18,
+            pinyin: 'Wǒ tóng yì nǐ de yì jiàn, bú guò wǒ xiǎng bǔ chōng yì diǎn, jiù shì……',
+            zh: '我同意你的意見，不過我想補充一點，就是……'
+          },
+          {
+            num: 19,
+            pinyin: 'Gāng cái ___ hào tóng xué tí dào de……, wǒ yě hěn gǎn xìng qù, nǐ kě yǐ shuō de zài xiáng xì diǎnr ma?',
+            zh: '剛才___號同學提到的……，我也很感興趣，你可以說得再詳細點兒嗎？（引導對方深入說明）',
+            isNumberCustomizable: true
+          }
+        ]
+      }
+    ];
+
+    // 第 19 條短語的號數對應表
+    const studentNumberMap = {
+      1: { digit: '1', zhWord: '一', py: 'yī' },
+      2: { digit: '2', zhWord: '二', py: 'èr' },
+      3: { digit: '3', zhWord: '三', py: 'sān' },
+      4: { digit: '4', zhWord: '四', py: 'sì' },
+      5: { digit: '5', zhWord: '五', py: 'wǔ' }
+    };
+
+    /* =========================================================================
+       3. 應用程式狀態管理
+       ========================================================================= */
+    const appState = {
+      currentSpace: 'home',
+      space1Index: 0,
+      space2Index: 0,
+      showAnnotations: true,
+      space3Index: 0,
+      phraseFilter: 'all',
+      showPinyin: true,
+      selectedStudentNum: 3, // 第19條預設填入 3 / sān
+      speechRate: 0.95,
+      selectedVoiceURI: '',
+      availableMandarinVoices: [],
+      activeHighlightId: null,
+      speechSessionId: 0, // 用於中斷佇列播放
+      currentFlashcard: null,
+      flashcardHidePinyin: false
+    };
+
+    /* =========================================================================
+       4. 高品質普通話語音控制器（Web Speech API，嚴格排除粵語 zh-HK）
+       ========================================================================= */
+    function initVoices() {
+      if (!('speechSynthesis' in window)) {
+        const sel = document.getElementById('voiceSelect');
+        if (sel) sel.innerHTML = '<option value="">此瀏覽器不支援語音合成</option>';
+        return;
+      }
+
+      const rawVoices = window.speechSynthesis.getVoices() || [];
+      if (rawVoices.length === 0) return;
+
+      // 過濾出普通話／國語語音，嚴格排除粵語 (zh-HK / yue / Cantonese / Sin-ji / HiuGaai / WanLung / Tracy / Danny)
+      const mandarinVoices = rawVoices.filter(v => {
+        const lang = (v.lang || '').toLowerCase();
+        const name = (v.name || '').toLowerCase();
+        const isChinese = lang.startsWith('zh') || lang.startsWith('cmn');
+        if (!isChinese) return false;
+        const isCantonese =
+          lang.includes('hk') ||
+          lang.includes('yue') ||
+          lang.includes('mo') ||
+          name.includes('cantonese') ||
+          name.includes('hong kong') ||
+          name.includes('粵') ||
+          name.includes('粤') ||
+          name.includes('sin-ji') ||
+          name.includes('sinji') ||
+          name.includes('hiugaai') ||
+          name.includes('hiumaan') ||
+          name.includes('wanlung') ||
+          name.includes('tracy') ||
+          name.includes('danny');
+        return !isCantonese;
+      });
+
+      // 排序：優先選取 zh-CN / cmn-Hans 自然高品質普通話語音
+      mandarinVoices.sort((a, b) => {
+        const score = (v) => {
+          let s = 0;
+          const lang = (v.lang || '').toLowerCase();
+          const name = (v.name || '').toLowerCase();
+          if (lang.includes('cn') || lang.includes('hans')) s += 50;
+          if (name.includes('natural') || name.includes('xiaoxiao') || name.includes('yunxi')) s += 30;
+          if (name.includes('google') || name.includes('普通話') || name.includes('普通话') || name.includes('tingting') || name.includes('ting-ting')) s += 20;
+          if (v.localService === false) s += 5;
+          return s;
+        };
+        return score(b) - score(a);
+      });
+
+      appState.availableMandarinVoices = mandarinVoices;
+      const sel = document.getElementById('voiceSelect');
+      if (!sel) return;
+
+      if (mandarinVoices.length === 0) {
+        sel.innerHTML = '<option value="">預設普通話 (zh-CN)</option>';
+        return;
+      }
+
+      // 保持已選語音或選取最佳普通話語音
+      if (!appState.selectedVoiceURI || !mandarinVoices.some(v => v.voiceURI === appState.selectedVoiceURI)) {
+        appState.selectedVoiceURI = mandarinVoices[0].voiceURI;
+      }
+
+      sel.innerHTML = mandarinVoices.map(v => {
+        const cleanName = v.name.replace(/Microsoft |Online \(Natural\) - /g, '');
+        const selected = v.voiceURI === appState.selectedVoiceURI ? 'selected' : '';
+        return `<option value="${escapeHtml(v.voiceURI)}" ${selected}>${escapeHtml(cleanName)} (${escapeHtml(v.lang)})</option>`;
+      }).join('');
+    }
+
+    function handleVoiceChange(uri) {
+      appState.selectedVoiceURI = uri;
+      showToast('🎙️', '已切換普通話發音引擎');
+    }
+
+    function setSpeechRate(rate) {
+      appState.speechRate = rate;
+      document.querySelectorAll('.rate-btn').forEach(btn => {
+        const btnRate = parseFloat(btn.getAttribute('data-rate'));
+        if (Math.abs(btnRate - rate) < 0.01) {
+          btn.className = 'rate-btn px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-coral-700 shadow-sm';
+        } else {
+          btn.className = 'rate-btn px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+        }
+      });
+    }
+
+    // 清理朗讀文本（移除括號內教學提示、策略標記、轉換省略號與號數）
+    function sanitizeForSpeech(rawText) {
+      if (!rawText) return '';
+      const numInfo = studentNumberMap[appState.selectedStudentNum] || studentNumberMap[3];
+      let cleaned = rawText
+        // 移除 [策略：...]
+        .replace(/\[策略：[^\]]*\]/g, '')
+        // 移除教學括號批註與引導提示
+        .replace(/（引導對方深入說明）/g, '')
+        .replace(/（指出[^）]*）/g, '')
+        .replace(/（提出[^）]*）/g, '')
+        .replace(/（不包括洗吹）/g, '，不包括洗吹，')
+        .replace(/（由米商贊助）/g, '，由米商贊助，')
+        // 替換 ___號 為已選中文號數
+        .replace(/___號/g, numInfo.zhWord + '號')
+        // 斜線轉為自然停頓
+        .replace(/\s*\/\s*/g, '。或者：')
+        // 省略號轉為自然逗號停頓
+        .replace(/……+/g, '，')
+        .replace(/\.{3,}/g, '，')
+        // 移除書名引號避免部分引擎讀出符號名
+        .replace(/[「」『』]/g, '');
+
+      return cleaned.trim();
+    }
+
+    // 將長段落切分為自然短句佇列，避免瀏覽器長句中斷問題並提升停頓自然度
+    function splitIntoChunks(text) {
+      const cleaned = sanitizeForSpeech(text);
+      if (!cleaned) return [];
+      const parts = cleaned.match(/[^。！？；]+[。！？；]?/g) || [cleaned];
+      return parts.map(s => s.trim()).filter(Boolean);
+    }
+
+    function clearHighlight() {
+      if (appState.activeHighlightId) {
+        const prev = document.getElementById(appState.activeHighlightId);
+        if (prev) prev.classList.remove('speaking-highlight');
+        appState.activeHighlightId = null;
+      }
+    }
+
+    function setHighlight(elementId) {
+      clearHighlight();
+      if (!elementId) return;
+      const el = document.getElementById(elementId);
+      if (el) {
+        el.classList.add('speaking-highlight');
+        appState.activeHighlightId = elementId;
+      }
+    }
+
+    function updateTtsStatusUI(isPlaying, labelText = '') {
+      const box = document.getElementById('ttsStatusBox');
+      const label = document.getElementById('ttsStatusLabel');
+      if (!box || !label) return;
+      if (isPlaying) {
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+        label.textContent = labelText || '正在朗讀普通話...';
+      } else {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }
+    }
+
+    function stopSpeech() {
+      appState.speechSessionId++;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      clearHighlight();
+      updateTtsStatusUI(false);
+    }
+
+    // 播放佇列：支援單段或多段連續播放（含個別高亮與自訂語速）
+    function playSpeechQueue(queueItems, customRate = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('⚠️', '您的瀏覽器暫不支援語音朗讀功能');
+        return;
+      }
+
+      stopSpeech();
+      const sessionId = appState.speechSessionId;
+
+      // 展開每個項目為短句步驟
+      const steps = [];
+      queueItems.forEach(item => {
+        const chunks = splitIntoChunks(item.text);
+        chunks.forEach((chunk, idx) => {
+          steps.push({
+            chunk,
+            highlightId: item.highlightId || null,
+            label: item.label || chunk,
+            scrollOnStart: idx === 0 && item.autoScroll
+          });
+        });
+      });
+
+      if (steps.length === 0) return;
+
+      const selectedVoice = appState.availableMandarinVoices.find(
+        v => v.voiceURI === appState.selectedVoiceURI
+      ) || appState.availableMandarinVoices[0] || null;
+
+      let stepIdx = 0;
+
+      function speakNextStep() {
+        if (sessionId !== appState.speechSessionId) return;
+        if (stepIdx >= steps.length) {
+          clearHighlight();
+          updateTtsStatusUI(false);
+          return;
+        }
+
+        const current = steps[stepIdx];
+        setHighlight(current.highlightId);
+        if (current.scrollOnStart && current.highlightId) {
+          const targetEl = document.getElementById(current.highlightId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+        updateTtsStatusUI(true, current.label);
+
+        const utter = new SpeechSynthesisUtterance(current.chunk);
+        if (selectedVoice) {
+          utter.voice = selectedVoice;
+          utter.lang = selectedVoice.lang || 'zh-CN';
+        } else {
+          utter.lang = 'zh-CN';
+        }
+        utter.rate = customRate || appState.speechRate;
+        utter.pitch = 1.0;
+
+        utter.onend = () => {
+          if (sessionId !== appState.speechSessionId) return;
+          stepIdx++;
+          speakNextStep();
+        };
+
+        utter.onerror = (err) => {
+          if (err && (err.error === 'interrupted' || err.error === 'canceled')) return;
+          if (sessionId !== appState.speechSessionId) return;
+          stepIdx++;
+          speakNextStep();
+        };
+
+        window.speechSynthesis.speak(utter);
+      }
+
+      speakNextStep();
+    }
+
+    function speakText(text, highlightId = null, customRate = null, label = '') {
+      playSpeechQueue([{
+        text,
+        highlightId,
+        label: label || sanitizeForSpeech(text).slice(0, 24) + '...'
+      }], customRate);
+    }
+
+    function speakScenario() {
+      const text = '討論情景：你是將軍澳綜合家庭服務中心義工隊的幹事。農曆新年將至，中心計劃在新年前一個星期六舉辦一項義工活動，以服務區內居民，送上關心。現在，中心主任要求你和其他幹事一起商討，並選擇最合適的義工活動，然後向他報告。討論任務包括：第一，選擇最合適的義工活動並解釋原因；第二，說明活動如何達到服務區內居民，送上關心的目的；第三，回應與會者的發言；第四，嘗試與其他組員達成共識。';
+      speakText(text, 'scenario-card', null, '正在朗讀：討論情景與任務');
+    }
+
+    /* =========================================================================
+       5. 空間導覽與首頁互動控制
+       ========================================================================= */
+    function switchSpace(spaceId) {
+      stopSpeech();
+      appState.currentSpace = spaceId;
+
+      // 切換視圖顯示
+      document.querySelectorAll('.space-view').forEach(sec => {
+        sec.classList.add('hidden');
+        sec.classList.remove('view-animate');
+      });
+      const activeSec = document.getElementById('view-' + spaceId);
+      if (activeSec) {
+        activeSec.classList.remove('hidden');
+        void activeSec.offsetWidth; // 觸發動畫重播
+        activeSec.classList.add('view-animate');
+      }
+
+      // 更新頂部導覽按鈕樣式
+      const activeStyles = {
+        home: 'bg-coral-600 text-white shadow-sm',
+        space1: 'bg-coral-600 text-white shadow-sm',
+        space2: 'bg-amber-500 text-white shadow-sm',
+        space3: 'bg-lake-600 text-white shadow-sm',
+        space4: 'bg-gem-600 text-white shadow-sm'
+      };
+
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const nav = btn.getAttribute('data-nav');
+        if (nav === spaceId) {
+          btn.className = `nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 ${activeStyles[spaceId]}`;
+        } else {
+          btn.className = 'nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all text-slate-700 hover:bg-amber-50 hover:text-coral-700 flex items-center gap-1.5';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleComparisonTable() {
+      const wrapper = document.getElementById('comparisonTableWrapper');
+      if (!wrapper) return;
+      const isHidden = wrapper.classList.contains('hidden');
+      if (isHidden) {
+        wrapper.classList.remove('hidden');
+        wrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        wrapper.classList.add('hidden');
+      }
+    }
+
+    function toggleLargeFont() {
+      document.body.classList.toggle('large-font-mode');
+      const isLarge = document.body.classList.contains('large-font-mode');
+      const btn = document.getElementById('fontToggleBtn');
+      if (btn) {
+        btn.className = isLarge
+          ? 'shrink-0 px-3 py-1.5 rounded-xl border border-coral-300 bg-coral-600 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1 shadow-sm'
+          : 'shrink-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs sm:text-sm font-bold text-slate-700 transition flex items-center gap-1';
+      }
+      showToast('🔍', isLarge ? '已開啟「課堂投影大字模式」' : '已切換回「標準字體模式」');
+    }
+
+    /* =========================================================================
+       6. 空間一渲染邏輯（首輪發言技巧與示範）
+       ========================================================================= */
+    function renderSpace1() {
+      const tabsContainer = document.getElementById('space1Tabs');
+      const contentContainer = document.getElementById('space1Content');
+      if (!tabsContainer || !contentContainer) return;
+
+      const tabColors = {
+        coral: 'bg-coral-600 text-white shadow-md',
+        sun: 'bg-amber-500 text-white shadow-md',
+        lake: 'bg-lake-600 text-white shadow-md'
+      };
+
+      tabsContainer.innerHTML = space1Data.map((item, idx) => {
+        const isActive = idx === appState.space1Index;
+        const cls = isActive
+          ? tabColors[item.color]
+          : 'bg-white text-slate-700 border border-slate-200 hover:bg-rose-50';
+        return `
+          <button onclick="selectSpace1Tab(${idx})" class="px-5 py-3 rounded-2xl font-black text-sm sm:text-base transition flex items-center gap-2 ${cls}">
+            <span>${idx === 0 ? '✂️' : idx === 1 ? '🏮' : '🏡'}</span>
+            <span>${escapeHtml(item.tabTitle)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const ex = space1Data[appState.space1Index];
+      const fullSpeech = `${ex.p1} ${ex.p2Points.join(' ')} ${ex.p3}`;
+
+      contentContainer.innerHTML = `
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-slate-200/90 space-y-6 view-animate">
+          <!-- 頂部技巧標籤與全篇朗讀 -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3.5 py-1.5 rounded-xl bg-coral-50 text-coral-700 border border-coral-200 font-extrabold text-sm">
+                🎯 ${escapeHtml(ex.skillsLabel)}
+              </span>
+            </div>
+            <button onclick="speakSpace1Full(${appState.space1Index})" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-coral-600 to-amber-500 hover:opacity-95 text-white font-extrabold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+              <span>🔊</span><span>普通話朗讀全篇</span>
+            </button>
+          </div>
+
+          <!-- 三段式結構卡片 -->
+          <div class="space-y-4">
+            <!-- 第一段表明立場 -->
+            <div id="${ex.id}-p1" class="rounded-2xl p-5 bg-rose-50/60 border border-rose-200 transition">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-coral-600 text-white text-xs sm:text-sm font-extrabold">
+                  第一段表明立場
+                </span>
+                <button onclick="speakSpace1Part(${appState.space1Index}, 'p1')" class="px-3 py-1 rounded-xl bg-white hover:bg-coral-600 hover:text-white text-coral-700 border border-coral-200 text-xs sm:text-sm font-bold transition shadow-sm">
+                  🔊 分段朗讀
+                </button>
+              </div>
+              <p class="speech-text text-slate-800 font-bold text-base sm:text-lg leading-relaxed">${escapeHtml(ex.p1)}</p>
+            </div>
+
+            <!-- 第二段解釋理由（兩個觀點＋解釋） -->
+            <div id="${ex.id}-p2" class="rounded-2xl p-5 bg-amber-50/60 border border-amber-200 transition">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-500 text-white text-xs sm:text-sm font-extrabold">
+                  第二段解釋理由（兩個觀點＋解釋）
+                </span>
+                <button onclick="speakSpace1Part(${appState.space1Index}, 'p2')" class="px-3 py-1 rounded-xl bg-white hover:bg-amber-500 hover:text-white text-amber-800 border border-amber-300 text-xs sm:text-sm font-bold transition shadow-sm">
+                  🔊 分段朗讀
+                </button>
+              </div>
+              <div class="space-y-3 speech-text text-slate-800 font-medium text-base sm:text-lg leading-relaxed">
+                ${ex.p2Points.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+              </div>
+            </div>
+
+            <!-- 第三段總結歸納 -->
+            <div id="${ex.id}-p3" class="rounded-2xl p-5 bg-lake-50/60 border border-teal-200 transition">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-lake-600 text-white text-xs sm:text-sm font-extrabold">
+                  第三段總結歸納
+                </span>
+                <button onclick="speakSpace1Part(${appState.space1Index}, 'p3')" class="px-3 py-1 rounded-xl bg-white hover:bg-lake-600 hover:text-white text-lake-700 border border-teal-200 text-xs sm:text-sm font-bold transition shadow-sm">
+                  🔊 分段朗讀
+                </button>
+              </div>
+              <p class="speech-text text-slate-800 font-bold text-base sm:text-lg leading-relaxed">${escapeHtml(ex.p3)}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectSpace1Tab(idx) {
+      stopSpeech();
+      appState.space1Index = idx;
+      renderSpace1();
+    }
+
+    function speakSpace1Part(idx, part) {
+      const ex = space1Data[idx];
+      if (!ex) return;
+      if (part === 'p1') speakText(ex.p1, `${ex.id}-p1`, null, `${ex.tabTitle}｜第一段`);
+      if (part === 'p2') speakText(ex.p2Points.join(' '), `${ex.id}-p2`, null, `${ex.tabTitle}｜第二段`);
+      if (part === 'p3') speakText(ex.p3, `${ex.id}-p3`, null, `${ex.tabTitle}｜第三段`);
+    }
+
+    function speakSpace1Full(idx) {
+      const ex = space1Data[idx];
+      if (!ex) return;
+      playSpeechQueue([
+        { text: ex.p1, highlightId: `${ex.id}-p1`, label: `${ex.tabTitle}｜第一段表明立場`, autoScroll: true },
+        { text: ex.p2Points.join(' '), highlightId: `${ex.id}-p2`, label: `${ex.tabTitle}｜第二段解釋理由`, autoScroll: true },
+        { text: ex.p3, highlightId: `${ex.id}-p3`, label: `${ex.tabTitle}｜第三段總結歸納`, autoScroll: true }
+      ]);
+    }
+
+    /* =========================================================================
+       7. 空間二渲染邏輯（自由討論技巧與示範，支援括號批註與策略公式開關）
+       ========================================================================= */
+    function formatAnnotatedText(rawText, showAnnotations) {
+      const escaped = escapeHtml(rawText);
+      // 將括號內批註（指出... / 提出...）轉為彩色醒目標籤或隱藏
+      return escaped.replace(/（(指出[^）]+|提出[^）]+)）/g, (match, inner) => {
+        if (!showAnnotations) return '';
+        return `<span class="inline-flex items-center mx-1 px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-extrabold bg-amber-100 text-amber-900 border border-amber-300 align-middle shadow-sm">💡 ${inner}</span>`;
+      });
+    }
+
+    function renderSpace2() {
+      const tabsContainer = document.getElementById('space2Tabs');
+      const contentContainer = document.getElementById('space2Content');
+      if (!tabsContainer || !contentContainer) return;
+
+      tabsContainer.innerHTML = space2Data.map((cat, idx) => {
+        const isActive = idx === appState.space2Index;
+        const cls = isActive
+          ? 'bg-amber-500 text-white shadow-md'
+          : 'bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-800';
+        return `
+          <button onclick="selectSpace2Tab(${idx})" class="px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition ${cls}">
+            ${escapeHtml(cat.tabName)}
+          </button>
+        `;
+      }).join('');
+
+      const currentSkill = space2Data[appState.space2Index];
+
+      contentContainer.innerHTML = `
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-amber-200/80 space-y-6 view-animate">
+          <div class="border-b border-amber-100 pb-4">
+            <h3 class="text-xl sm:text-2xl font-black text-slate-800">${escapeHtml(currentSkill.fullTitle)}</h3>
+            <p class="text-sm text-slate-500 font-semibold mt-1">📌 ${escapeHtml(currentSkill.subHint)}</p>
+          </div>
+
+          <div class="space-y-5">
+            ${currentSkill.items.map(item => `
+              <div id="${item.id}" class="rounded-2xl p-5 sm:p-6 bg-cream border border-slate-200 hover:border-amber-300 transition space-y-4 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-3.5 py-1 rounded-xl border text-sm font-black ${item.badgeColor}">
+                    ${escapeHtml(item.situation)}
+                  </span>
+                  <button onclick="speakSpace2Item('${currentSkill.id}', '${item.id}')" class="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-1.5">
+                    <span>🔊</span><span>普通話朗讀示範</span>
+                  </button>
+                </div>
+
+                <p class="speech-text text-slate-800 text-base sm:text-lg leading-relaxed font-medium">
+                  ${formatAnnotatedText(item.rawText, appState.showAnnotations)}
+                </p>
+
+                ${appState.showAnnotations ? `
+                  <div class="pt-2 border-t border-amber-200/60 flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-gem-50 to-indigo-50 text-gem-800 border border-gem-200 text-xs sm:text-sm font-extrabold">
+                      🧭 [${escapeHtml(item.strategy)}]
+                    </span>
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectSpace2Tab(idx) {
+      stopSpeech();
+      appState.space2Index = idx;
+      renderSpace2();
+    }
+
+    function toggleAnnotations() {
+      appState.showAnnotations = !appState.showAnnotations;
+      const textEl = document.getElementById('toggleAnnotationText');
+      if (textEl) {
+        textEl.textContent = appState.showAnnotations
+          ? '隱藏技巧批註與策略公式'
+          : '顯示技巧批註與策略公式';
+      }
+      renderSpace2();
+    }
+
+    function speakSpace2Item(skillId, itemId) {
+      const skill = space2Data.find(s => s.id === skillId);
+      if (!skill) return;
+      const item = skill.items.find(i => i.id === itemId);
+      if (!item) return;
+      speakText(item.rawText, item.id, null, `${skill.tabName}｜${item.situation}`);
+    }
+
+    /* =========================================================================
+       8. 空間三渲染邏輯（深入解釋技巧與示範 ＋ 45秒練習計時器）
+       ========================================================================= */
+    function renderSpace3() {
+      const tabsContainer = document.getElementById('space3Tabs');
+      const contentContainer = document.getElementById('space3Content');
+      if (!tabsContainer || !contentContainer) return;
+
+      tabsContainer.innerHTML = space3Data.map((opt, idx) => {
+        const isActive = idx === appState.space3Index;
+        const cls = isActive
+          ? 'bg-lake-600 text-white shadow-md'
+          : 'bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-lake-700';
+        return `
+          <button onclick="selectSpace3Tab(${idx})" class="px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition ${cls}">
+            ${escapeHtml(opt.tabName)}
+          </button>
+        `;
+      }).join('');
+
+      const opt = space3Data[appState.space3Index];
+
+      // 角色視覺配色
+      const roleTheme = {
+        A: {
+          avatarBg: 'bg-gradient-to-br from-coral-500 to-rose-600',
+          badge: 'bg-coral-100 text-coral-800 border-coral-200',
+          cardBorder: 'border-coral-200',
+          icon: '🧑‍💼'
+        },
+        B: {
+          avatarBg: 'bg-gradient-to-br from-lake-500 to-teal-600',
+          badge: 'bg-lake-100 text-lake-800 border-teal-200',
+          cardBorder: 'border-teal-200',
+          icon: '👩‍💼'
+        },
+        C: {
+          avatarBg: 'bg-gradient-to-br from-amber-500 to-orange-600',
+          badge: 'bg-amber-100 text-amber-900 border-amber-200',
+          cardBorder: 'border-amber-200',
+          icon: '🧑‍🏫'
+        }
+      };
+
+      contentContainer.innerHTML = `
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-teal-200 space-y-6 view-animate">
+          <!-- 選項基本資料、活動詳情與重點提示 -->
+          <div class="space-y-3 bg-gradient-to-br from-teal-50/80 to-amber-50/50 p-5 rounded-2xl border border-teal-200">
+            <h3 class="text-xl sm:text-2xl font-black text-slate-800">${escapeHtml(opt.fullTitle)}</h3>
+            <div class="text-sm sm:text-base space-y-1.5 text-slate-700">
+              <p><span class="font-extrabold text-lake-700">【基本資料】</span>${escapeHtml(opt.basicInfo)}</p>
+              <p><span class="font-extrabold text-lake-700">【活動詳情】</span>${escapeHtml(opt.details)}</p>
+              <p class="pt-1 text-coral-700 font-bold bg-white/90 p-3 rounded-xl border border-coral-200">
+                🎯 <span class="font-black">【重點提示】</span>${escapeHtml(opt.keyTip)}
+              </p>
+            </div>
+          </div>
+
+          <!-- 對話標題說明 -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-lg sm:text-xl font-black text-slate-800">
+              🗣️ 深度討論對話示範（每段發言約 40–50 秒，<span class="font-bold text-gem-700 underline decoration-2">粗體藍字</span>為常用互動短語）
+            </h4>
+          </div>
+
+          <!-- 5 輪角色對話氣泡 -->
+          <div class="space-y-5">
+            ${opt.turns.map((turn, tIdx) => {
+              const theme = roleTheme[turn.roleCode] || roleTheme.A;
+              return `
+                <div id="${turn.id}" class="flex flex-col sm:flex-row items-start gap-4 p-5 rounded-3xl bg-white border-2 ${theme.cardBorder} shadow-sm hover:shadow-md transition">
+                  <!-- 角色頭像 -->
+                  <div class="flex sm:flex-col items-center gap-2 shrink-0">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl ${theme.avatarBg} text-white flex items-center justify-center text-2xl shadow-md">
+                      ${theme.icon}
+                    </div>
+                    <span class="font-black text-sm text-slate-800">${tIdx + 1}. ${escapeHtml(turn.speaker)}</span>
+                  </div>
+
+                  <!-- 氣泡內容 -->
+                  <div class="flex-1 space-y-3 w-full">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="px-3 py-1 rounded-xl border text-xs sm:text-sm font-extrabold ${theme.badge}">
+                        ${escapeHtml(turn.moveDesc)}
+                      </span>
+                      <button onclick="speakDialogueTurn(${appState.space3Index}, ${tIdx})" class="px-3.5 py-1.5 rounded-xl bg-gem-50 hover:bg-gem-600 hover:text-white text-gem-700 border border-gem-200 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5">
+                        <span>🔊</span><span>朗讀此段</span>
+                      </button>
+                    </div>
+
+                    <p class="speech-text text-slate-800 text-base sm:text-lg leading-relaxed font-medium">
+                      「<strong class="font-extrabold text-gem-700 bg-gem-50 px-1 py-0.5 rounded">${escapeHtml(turn.bluePhrase)}</strong>${escapeHtml(turn.restText)}」
+                    </p>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectSpace3Tab(idx) {
+      stopSpeech();
+      appState.space3Index = idx;
+      renderSpace3();
+    }
+
+    function speakDialogueTurn(optIdx, turnIdx) {
+      const opt = space3Data[optIdx];
+      if (!opt || !opt.turns[turnIdx]) return;
+      const turn = opt.turns[turnIdx];
+      speakText(
+        turn.bluePhrase + turn.restText,
+        turn.id,
+        null,
+        `${opt.tabName}｜${turn.speaker}`
+      );
+    }
+
+    function playCurrentDialogueSequence() {
+      const opt = space3Data[appState.space3Index];
+      if (!opt) return;
+      const queue = opt.turns.map((turn, idx) => ({
+        text: turn.bluePhrase + turn.restText,
+        highlightId: turn.id,
+        label: `第 ${idx + 1} 輪｜${turn.speaker}`,
+        autoScroll: true
+      }));
+      playSpeechQueue(queue);
+    }
+
+    // 45秒深度發言練習計時器邏輯
+    let practiceTimerInterval = null;
+    let practiceElapsed = 0;
+
+    function togglePracticeTimer() {
+      const btn = document.getElementById('timerStartBtn');
+      if (practiceTimerInterval) {
+        clearInterval(practiceTimerInterval);
+        practiceTimerInterval = null;
+        if (btn) btn.innerHTML = '▶️ 繼續計時';
+      } else {
+        const startTime = Date.now() - practiceElapsed * 1000;
+        practiceTimerInterval = setInterval(() => {
+          practiceElapsed = (Date.now() - startTime) / 1000;
+          updateTimerUI();
+        }, 100);
+        if (btn) btn.innerHTML = '⏸️ 暫停計時';
+      }
+    }
+
+    function resetPracticeTimer() {
+      if (practiceTimerInterval) {
+        clearInterval(practiceTimerInterval);
+        practiceTimerInterval = null;
+      }
+      practiceElapsed = 0;
+      const btn = document.getElementById('timerStartBtn');
+      if (btn) btn.innerHTML = '▶️ 開始計時';
+      updateTimerUI();
+    }
+
+    function updateTimerUI() {
+      const disp = document.getElementById('timerDisplay');
+      const bar = document.getElementById('timerBar');
+      const fb = document.getElementById('timerFeedback');
+      if (!disp || !bar || !fb) return;
+
+      disp.innerHTML = `${practiceElapsed.toFixed(1).padStart(4, '0')}<span class="text-xl font-bold text-slate-400 ml-1">秒</span>`;
+      const pct = Math.min(100, (practiceElapsed / 60) * 100);
+      bar.style.width = pct + '%';
+
+      if (practiceElapsed === 0) {
+        fb.textContent = '準備就緒：目標發言時間為 40 至 50 秒';
+        fb.className = 'text-xs sm:text-sm font-bold text-slate-500';
+      } else if (practiceElapsed < 40) {
+        fb.textContent = '🗣️ 請繼續展開細節與現場動作畫面...';
+        fb.className = 'text-xs sm:text-sm font-bold text-amber-700';
+      } else if (practiceElapsed <= 50) {
+        fb.textContent = '🌟 太棒了！正處於 40–50 秒黃金深度發言區間，可準備總結扣題！';
+        fb.className = 'text-xs sm:text-sm font-extrabold text-emerald-700';
+      } else {
+        fb.textContent = '⏰ 已超過 50 秒，請簡潔收結並把發言權交給組員！';
+        fb.className = 'text-xs sm:text-sm font-extrabold text-coral-600';
+      }
+    }
+
+    /* =========================================================================
+       9. 空間四渲染邏輯（討論互動短語：19句完整拼音、發音、號數填入與抽卡練習）
+       ========================================================================= */
+    function getDynamicPhrase19() {
+      const info = studentNumberMap[appState.selectedStudentNum] || studentNumberMap[3];
+      return {
+        pinyinDisplay: `Gāng cái ${info.py} hào tóng xué tí dào de……, wǒ yě hěn gǎn xìng qù, nǐ kě yǐ shuō de zài xiáng xì diǎnr ma?`,
+        zhSpeak: `剛才${info.zhWord}號同學提到的，我也很感興趣，你可以說得再詳細點兒嗎？`
+      };
+    }
+
+    function renderSpace4() {
+      const container = document.getElementById('phrasesContainer');
+      if (!container) return;
+
+      const filteredCats = phraseCategories.filter(
+        cat => appState.phraseFilter === 'all' || cat.key === appState.phraseFilter
+      );
+
+      const accentStyles = {
+        emerald: {
+          headerBg: 'bg-gradient-to-r from-emerald-600 to-teal-600',
+          border: 'border-emerald-200 hover:border-emerald-400',
+          numBadge: 'bg-emerald-100 text-emerald-800',
+          playBtn: 'bg-emerald-600 hover:bg-emerald-700 text-white'
+        },
+        amber: {
+          headerBg: 'bg-gradient-to-r from-amber-500 to-orange-600',
+          border: 'border-amber-200 hover:border-amber-400',
+          numBadge: 'bg-amber-100 text-amber-900',
+          playBtn: 'bg-amber-500 hover:bg-amber-600 text-white'
+        },
+        gem: {
+          headerBg: 'bg-gradient-to-r from-gem-600 to-indigo-600',
+          border: 'border-gem-200 hover:border-gem-400',
+          numBadge: 'bg-gem-100 text-gem-800',
+          playBtn: 'bg-gem-600 hover:bg-gem-700 text-white'
+        }
+      };
+
+      const pinyinClass = appState.showPinyin ? '' : 'pinyin-masked';
+
+      container.innerHTML = filteredCats.map(cat => {
+        const st = accentStyles[cat.accent] || accentStyles.gem;
+        return `
+          <div class="space-y-4 view-animate">
+            <!-- 分類標題橫條 -->
+            <div class="${st.headerBg} text-white rounded-2xl px-5 py-3.5 shadow-sm flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-lg sm:text-xl font-black">${escapeHtml(cat.titleZh)}</h3>
+              <span class="font-pinyin text-xs sm:text-sm font-medium text-white/90">(${escapeHtml(cat.titlePy)})</span>
+            </div>
+
+            <!-- 短語卡片網格 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${cat.items.map(item => {
+                const cardId = `phrase-card-${item.num}`;
+                let displayPinyin = item.pinyin;
+                let speakTarget = item.zh;
+
+                if (item.isNumberCustomizable) {
+                  const dyn = getDynamicPhrase19();
+                  displayPinyin = dyn.pinyinDisplay;
+                  speakTarget = dyn.zhSpeak;
+                }
+
+                return `
+                  <div
+                    id="${cardId}"
+                    onclick="speakPhraseByNum(${item.num}, false)"
+                    class="cursor-pointer bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border-2 ${st.border} transition flex flex-col justify-between gap-4"
+                  >
+                    <div class="space-y-2">
+                      <div class="flex items-start justify-between gap-2">
+                        <span class="px-2.5 py-0.5 rounded-lg text-xs font-black ${st.numBadge}">#${item.num}</span>
+                        <button
+                          onclick="event.stopPropagation(); copyPhraseText(${item.num})"
+                          class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition"
+                          title="複製短語"
+                        >
+                          📋 複製
+                        </button>
+                      </div>
+
+                      <!-- 標準聲調普通話拼音 -->
+                      <p class="pinyin-text font-pinyin text-sm sm:text-base font-semibold text-gem-700 leading-relaxed tracking-wide ${pinyinClass}">
+                        ${escapeHtml(displayPinyin)}
+                      </p>
+
+                      <!-- 繁體中文短語 -->
+                      <p class="speech-text text-lg sm:text-xl font-black text-slate-800 leading-snug">
+                        ${item.isNumberCustomizable
+                          ? `剛才<span class="inline-block px-2 py-0.5 mx-0.5 rounded-lg bg-amber-100 text-coral-700 border border-amber-300">${appState.selectedStudentNum}</span>號同學提到的……，我也很感興趣，你可以說得再詳細點兒嗎？<span class="text-sm font-bold text-slate-500">（引導對方深入說明）</span>`
+                          : escapeHtml(item.zh)
+                        }
+                      </p>
+
+                      <!-- 第 1 條專屬：分開點擊兩句朗讀 -->
+                      ${item.splitParts ? `
+                        <div class="pt-1 flex flex-wrap gap-2" onclick="event.stopPropagation()">
+                          <button onclick="speakText('${item.splitParts[0]}', '${cardId}', null, '#1 上半句')" class="px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">
+                            🔊 讀「${item.splitParts[0]}」
+                          </button>
+                          <button onclick="speakText('${item.splitParts[1]}', '${cardId}', null, '#1 下半句')" class="px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">
+                            🔊 讀「${item.splitParts[1]}」
+                          </button>
+                        </div>
+                      ` : ''}
+
+                      <!-- 第 19 條專屬：選擇 1–5 號同學填入 ___ -->
+                      ${item.isNumberCustomizable ? `
+                        <div class="pt-2 flex flex-wrap items-center gap-1.5" onclick="event.stopPropagation()">
+                          <span class="text-xs font-extrabold text-slate-500">填入同學號數：</span>
+                          ${[1, 2, 3, 4, 5].map(n => `
+                            <button
+                              onclick="setStudentNumber(${n})"
+                              class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${
+                                appState.selectedStudentNum === n
+                                  ? 'bg-coral-600 text-white shadow-sm'
+                                  : 'bg-slate-100 hover:bg-amber-100 text-slate-700'
+                              }"
+                            >
+                              ${n}號 (${studentNumberMap[n].py})
+                            </button>
+                          `).join('')}
+                        </div>
+                      ` : ''}
+                    </div>
+
+                    <!-- 底部發音控制列 -->
+                    <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2" onclick="event.stopPropagation()">
+                      <button
+                        onclick="speakPhraseByNum(${item.num}, false)"
+                        class="px-4 py-2 rounded-xl ${st.playBtn} text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-1.5"
+                      >
+                        <span>🔊</span><span>普通話發音</span>
+                      </button>
+                      <button
+                        onclick="speakPhraseByNum(${item.num}, true)"
+                        class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition"
+                      >
+                        🐢 慢速跟讀 0.75x
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function findPhraseByNum(num) {
+      for (const cat of phraseCategories) {
+        const found = cat.items.find(i => i.num === num);
+        if (found) return { item: found, cat };
+      }
+      return null;
+    }
+
+    function speakPhraseByNum(num, isSlow = false) {
+      const res = findPhraseByNum(num);
+      if (!res) return;
+      const { item } = res;
+      const cardId = `phrase-card-${item.num}`;
+      const textToRead = item.isNumberCustomizable ? getDynamicPhrase19().zhSpeak : item.zh;
+      speakText(textToRead, cardId, isSlow ? 0.75 : null, `互動短語 #${item.num}`);
+    }
+
+    function setStudentNumber(num) {
+      appState.selectedStudentNum = num;
+      renderSpace4();
+      speakPhraseByNum(19, false);
+    }
+
+    function filterPhrases(filterKey) {
+      appState.phraseFilter = filterKey;
+      document.querySelectorAll('.phrase-filter-btn').forEach(btn => {
+        const k = btn.getAttribute('data-filter');
+        if (k === filterKey) {
+          btn.className = 'phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gem-600 text-white shadow-sm transition';
+        } else {
+          btn.className = 'phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-sky-50 hover:text-gem-700 transition';
+        }
+      });
+      renderSpace4();
+    }
+
+    function togglePinyinVisibility() {
+      appState.showPinyin = !appState.showPinyin;
+      const txt = document.getElementById('togglePinyinText');
+      if (txt) {
+        txt.textContent = appState.showPinyin ? '隱藏拼音（自測模式）' : '顯示全部拼音';
+      }
+      renderSpace4();
+    }
+
+    // 隨機抽卡口語練習模式
+    function openFlashcardModal() {
+      const panel = document.getElementById('flashcardPanel');
+      if (panel) {
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      drawRandomPhrase();
+    }
+
+    function closeFlashcardModal() {
+      const panel = document.getElementById('flashcardPanel');
+      if (panel) panel.classList.add('hidden');
+    }
+
+    function drawRandomPhrase() {
+      stopSpeech();
+      const allPool = [];
+      phraseCategories.forEach(cat => {
+        cat.items.forEach(item => {
+          allPool.push({ item, catTitle: cat.titleZh });
+        });
+      });
+      const pick = allPool[Math.floor(Math.random() * allPool.length)];
+      appState.currentFlashcard = pick;
+      appState.flashcardHidePinyin = true; // 預設先遮蓋拼音鼓勵學生自測
+      updateFlashcardUI();
+    }
+
+    function updateFlashcardUI() {
+      if (!appState.currentFlashcard) return;
+      const { item, catTitle } = appState.currentFlashcard;
+      const catEl = document.getElementById('flashcardCatBadge');
+      const pyEl = document.getElementById('flashcardPinyin');
+      const zhEl = document.getElementById('flashcardZh');
+
+      if (catEl) catEl.textContent = `${catTitle} (#${item.num})`;
+
+      if (item.isNumberCustomizable) {
+        const dyn = getDynamicPhrase19();
+        if (pyEl) pyEl.textContent = dyn.pinyinDisplay;
+        if (zhEl) zhEl.textContent = `剛才 ${appState.selectedStudentNum} 號同學提到的……，我也很感興趣，你可以說得再詳細點兒嗎？`;
+      } else {
+        if (pyEl) pyEl.textContent = item.pinyin;
+        if (zhEl) zhEl.textContent = item.zh;
+      }
+
+      if (pyEl) {
+        pyEl.classList.toggle('pinyin-masked', appState.flashcardHidePinyin);
+      }
+    }
+
+    function toggleFlashcardPinyinPeek() {
+      appState.flashcardHidePinyin = !appState.flashcardHidePinyin;
+      updateFlashcardUI();
+    }
+
+    function speakFlashcard(isSlow) {
+      if (!appState.currentFlashcard) return;
+      const { item } = appState.currentFlashcard;
+      const textToRead = item.isNumberCustomizable ? getDynamicPhrase19().zhSpeak : item.zh;
+      speakText(textToRead, 'flashcardBox', isSlow ? 0.75 : null, `抽卡練習 #${item.num}`);
+    }
+
+    /* =========================================================================
+       10. 工具函式：剪貼簿複製 (execCommand 相容 iframe) 與 Toast 提示框
+       ========================================================================= */
+    function copyPhraseText(num) {
+      const res = findPhraseByNum(num);
+      if (!res) return;
+      const { item } = res;
+      const cleanZh = item.isNumberCustomizable
+        ? getDynamicPhrase19().zhSpeak
+        : item.zh.replace('（引導對方深入說明）', '');
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = cleanZh;
+      tempArea.style.position = 'fixed';
+      tempArea.style.left = '-9999px';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋', `已複製短語：「${cleanZh.slice(0, 18)}...」`);
+      } catch (e) {
+        showToast('⚠️', '複製失敗，請手動選取文字');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    let toastTimer = null;
+    function showToast(icon, text) {
+      const box = document.getElementById('toastMsg');
+      const ic = document.getElementById('toastIcon');
+      const tx = document.getElementById('toastText');
+      if (!box || !ic || !tx) return;
+      ic.textContent = icon;
+      tx.textContent = text;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      if (typeof str !== 'string') return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* =========================================================================
+       11. 啟動初始化
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      // 檢查 P1.jpg / P2.jpg / P3.jpg 初始載入狀態
+      ['p1', 'p2', 'p3'].forEach(key => {
+        const img = document.getElementById('img-' + key);
+        if (img && img.complete) {
+          if (img.naturalWidth > 0) {
+            handleImgLoad(key);
+          } else {
+            handleImgError(key);
+          }
+        }
+      });
+
+      // 渲染四大空間內容
+      renderSpace1();
+      renderSpace2();
+      renderSpace3();
+      renderSpace4();
+
+      // 初始化普通話語音清單
+      initVoices();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = initVoices;
+      }
+    });
+  </script>
+</body>
+</html>
