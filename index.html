@@ -20,34 +20,62 @@
             pinyin: ['Inter', '"Segoe UI"', 'Arial', 'sans-serif']
           },
           colors: {
-            cream: '#FFFBF5',
-            coral: {
-              50: '#FFF1F2',
-              100: '#FFE4E6',
-              500: '#F43F5E',
-              600: '#E11D48',
-              700: '#BE123C'
+            /* 日式淡粉彩多色系（和風パステル） */
+            ivory: '#FFFDF9',
+            ink: {
+              DEFAULT: '#332E38',
+              muted: '#6E6470',
+              light: '#948996'
             },
-            sun: {
-              50: '#FFFBEB',
-              100: '#FEF3C7',
-              500: '#F59E0B',
-              600: '#D97706',
-              700: '#B45309'
+            /* 1. 櫻花粉（Sakura Pink） */
+            sakura: {
+              50: '#FFF5F8',
+              100: '#FCE4EC',
+              200: '#F5C6D6',
+              300: '#EDA4BA',
+              500: '#D9728C',
+              700: '#7A2E46',
+              800: '#6B273D'
             },
-            lake: {
-              50: '#F0FDFA',
-              100: '#CCFBF1',
-              500: '#14B8A6',
-              600: '#0D9488',
-              700: '#0F766E'
+            /* 2. 奶杏鵝黃（Anzu / Custard Cream） */
+            anzu: {
+              50: '#FFFAF0',
+              100: '#FFF0D4',
+              200: '#F6D598',
+              300: '#EAB96A',
+              500: '#DF9A43',
+              700: '#7C4A15',
+              800: '#6E4314'
             },
-            gem: {
-              50: '#EFF6FF',
-              100: '#DBEAFE',
-              500: '#3B82F6',
-              600: '#2563EB',
-              700: '#1D4ED8'
+            /* 3. 若草抹茶粉綠（Wakakusa / Matcha Mint） */
+            wakakusa: {
+              50: '#F2FBF6',
+              100: '#E0F4EA',
+              200: '#B2E2C9',
+              300: '#8FD1B0',
+              500: '#4BA37B',
+              700: '#1F5743',
+              800: '#1D543F'
+            },
+            /* 4. 水色勿忘草粉藍（Sora Pastel Blue） */
+            sora: {
+              50: '#F2F6FE',
+              100: '#E6ECFC',
+              200: '#C5D5F8',
+              300: '#ADC4F5',
+              500: '#6482D4',
+              700: '#31437D',
+              800: '#2B3F70'
+            },
+            /* 5. 藤紫粉（Fuji Wisteria Lavender） */
+            fuji: {
+              50: '#F6F3FD',
+              100: '#EAE2FC',
+              200: '#CBBBF7',
+              300: '#B39DF2',
+              500: '#8A70D6',
+              700: '#43317A',
+              800: '#372669'
             }
           }
         }
@@ -56,13 +84,17 @@
   </script>
 
   <style>
-    /* 柔和米白背景與細緻節慶網格紋理 */
+    /* 柔和牛奶米白背景與細緻日式多色粉彩圓點紋理 */
     body {
-      background-color: #FFFBF5;
-      background-image: radial-gradient(#FDE68A 0.75px, transparent 0.75px), radial-gradient(#FECDD3 0.75px, #FFFBF5 0.75px);
-      background-size: 32px 32px;
-      background-position: 0 0, 16px 16px;
-      color: #1E293B;
+      background-color: #FFFDF9;
+      background-image:
+        radial-gradient(#F8C8D4 0.85px, transparent 0.85px),
+        radial-gradient(#C5E8D5 0.85px, transparent 0.85px),
+        radial-gradient(#C7E0F8 0.85px, transparent 0.85px),
+        radial-gradient(#FCE2B6 0.85px, #FFFDF9 0.85px);
+      background-size: 48px 48px;
+      background-position: 0 0, 24px 0, 12px 24px, 36px 24px;
+      color: #332E38;
       scroll-behavior: smooth;
     }
 
@@ -76,6 +108,11 @@
     }
     body.large-font-mode .pinyin-text {
       font-size: 1.12rem;
+    }
+    /* 活動詳情點列於課堂大字模式下進一步放大 */
+    body.large-font-mode .activity-detail-list {
+      font-size: 1.32rem;
+      line-height: 2.08rem;
     }
 
     /* 隱藏滾動條但保留滑動功能（導覽列） */
@@ -105,10 +142,10 @@
     .wave-bar:nth-child(3) { animation-delay: 0.3s; }
     .wave-bar:nth-child(4) { animation-delay: 0.45s; }
 
-    /* 正在朗讀區塊高亮動畫 */
+    /* 正在朗讀區塊高亮動畫（柔和奶杏粉彩暖光暈） */
     .speaking-highlight {
-      box-shadow: 0 0 0 3px #F59E0B, 0 12px 28px -6px rgba(245, 158, 11, 0.28) !important;
-      background-color: #FFFBEB !important;
+      box-shadow: 0 0 0 3px #F4B860, 0 12px 28px -6px rgba(244, 184, 96, 0.28) !important;
+      background-color: #FFFDF2 !important;
       transition: all 0.25s ease;
     }
 
@@ -140,33 +177,33 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-coral-100 selection:text-coral-700">
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#FCE4EC] selection:text-[#6B273D]">
 
   <!-- ==================== 頂部固定導覽列與普通話語音控制中心 ==================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-200/80 shadow-sm">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#F2DCE2] shadow-sm">
     <div class="max-w-7xl mx-auto px-3 sm:px-6">
-      <!-- 第一列：快速空間導覽列 + 課堂字級切換 -->
-      <div class="flex items-center justify-between gap-2 py-2.5 border-b border-slate-100">
+      <!-- 第一列：快速空間導覽列（多色系粉彩膠囊） + 課堂字級切換 -->
+      <div class="flex items-center justify-between gap-2 py-2.5 border-b border-[#F5ECEF]">
         <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5" aria-label="教學空間導覽">
-          <button onclick="switchSpace('home')" data-nav="home" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 bg-coral-600 text-white shadow-sm">
+          <button onclick="switchSpace('home')" data-nav="home" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 bg-[#FCE4EC] text-[#7A2E46] border border-[#F5B8CB] shadow-sm">
             <span>🏠</span><span>首頁：選擇義工活動</span>
           </button>
-          <button onclick="switchSpace('space1')" data-nav="space1" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all text-slate-700 hover:bg-coral-50 hover:text-coral-700">
+          <button onclick="switchSpace('space1')" data-nav="space1" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all text-[#332E38] border border-transparent hover:bg-[#FCE4EC] hover:text-[#7A2E46] hover:border-[#F5B8CB]">
             首輪發言技巧與示範
           </button>
-          <button onclick="switchSpace('space2')" data-nav="space2" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all text-slate-700 hover:bg-sun-50 hover:text-sun-700">
+          <button onclick="switchSpace('space2')" data-nav="space2" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all text-[#332E38] border border-transparent hover:bg-[#FFF0D4] hover:text-[#7C4A15] hover:border-[#F6CF8E]">
             自由討論技巧與示範
           </button>
-          <button onclick="switchSpace('space3')" data-nav="space3" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all text-slate-700 hover:bg-lake-50 hover:text-lake-700">
+          <button onclick="switchSpace('space3')" data-nav="space3" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all text-[#332E38] border border-transparent hover:bg-[#E0F4EA] hover:text-[#1F5743] hover:border-[#AEE0C6]">
             深入解釋技巧與示範
           </button>
-          <button onclick="switchSpace('space4')" data-nav="space4" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all text-slate-700 hover:bg-gem-50 hover:text-gem-700">
+          <button onclick="switchSpace('space4')" data-nav="space4" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all text-[#332E38] border border-transparent hover:bg-[#E6ECFC] hover:text-[#31437D] hover:border-[#BBC9F5]">
             討論互動短語
           </button>
         </nav>
 
         <!-- 課堂大字切換按鈕 -->
-        <button id="fontToggleBtn" onclick="toggleLargeFont()" class="shrink-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs sm:text-sm font-bold text-slate-700 transition flex items-center gap-1" title="切換課堂投影大字模式">
+        <button id="fontToggleBtn" onclick="toggleLargeFont()" class="shrink-0 px-3 py-1.5 rounded-xl border border-[#E5DCF2] bg-[#F6F3FD] hover:bg-[#EAE2FC] text-xs sm:text-sm font-bold text-[#43317A] transition flex items-center gap-1" title="切換課堂投影大字模式">
           <span>🔍</span><span class="hidden md:inline">課堂大字</span>
         </button>
       </div>
@@ -174,19 +211,19 @@
       <!-- 第二列：普通話語音朗讀工具列 -->
       <div class="py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 font-bold text-coral-700 bg-coral-50 px-2.5 py-1 rounded-lg border border-coral-200">
+          <span class="inline-flex items-center gap-1.5 font-bold text-[#7A2E46] bg-[#FCE4EC]/75 px-2.5 py-1 rounded-lg border border-[#F5B8CB]">
             <span>🎙️</span><span>普通話發音設定</span>
           </span>
 
           <!-- 語速選擇 -->
-          <div class="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200" role="group" aria-label="語速調整">
-            <button onclick="setSpeechRate(0.8)" data-rate="0.8" class="rate-btn px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+          <div class="inline-flex rounded-xl bg-[#F7F4F8] p-0.5 border border-[#E8DFE8]" role="group" aria-label="語速調整">
+            <button onclick="setSpeechRate(0.8)" data-rate="0.8" class="rate-btn px-2.5 py-1 rounded-lg text-xs font-bold transition text-[#6E6470] hover:text-[#332E38]">
               0.8x 慢速跟讀
             </button>
-            <button onclick="setSpeechRate(0.95)" data-rate="0.95" class="rate-btn px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-coral-700 shadow-sm">
+            <button onclick="setSpeechRate(0.95)" data-rate="0.95" class="rate-btn px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-[#7A2E46] shadow-sm">
               0.95x 清晰教學
             </button>
-            <button onclick="setSpeechRate(1.05)" data-rate="1.05" class="rate-btn px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+            <button onclick="setSpeechRate(1.05)" data-rate="1.05" class="rate-btn px-2.5 py-1 rounded-lg text-xs font-bold transition text-[#6E6470] hover:text-[#332E38]">
               1.05x 自然語速
             </button>
           </div>
@@ -194,22 +231,22 @@
           <!-- 普通話語音引擎下拉選單 -->
           <div class="flex items-center gap-1">
             <label for="voiceSelect" class="sr-only">選擇普通話語音</label>
-            <select id="voiceSelect" onchange="handleVoiceChange(this.value)" class="max-w-[190px] sm:max-w-[240px] px-2.5 py-1 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-coral-500">
+            <select id="voiceSelect" onchange="handleVoiceChange(this.value)" class="max-w-[190px] sm:max-w-[240px] px-2.5 py-1 rounded-xl border border-[#DFD6E2] bg-white text-[#332E38] text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#BBC9F5]">
               <option value="">正在載入普通話語音...</option>
             </select>
           </div>
         </div>
 
         <!-- 播放狀態與停止按鈕 -->
-        <div id="ttsStatusBox" class="hidden items-center gap-2.5 bg-amber-50 border border-amber-300 text-amber-900 px-3 py-1 rounded-xl shadow-sm">
-          <div class="flex items-center text-coral-600 h-4" aria-hidden="true">
+        <div id="ttsStatusBox" class="hidden items-center gap-2.5 bg-[#FFF8E6] border border-[#F6CF8E] text-[#7C4A15] px-3 py-1 rounded-xl shadow-sm">
+          <div class="flex items-center text-[#D9728C] h-4" aria-hidden="true">
             <span class="wave-bar"></span>
             <span class="wave-bar"></span>
             <span class="wave-bar"></span>
             <span class="wave-bar"></span>
           </div>
           <span id="ttsStatusLabel" class="text-xs font-bold truncate max-w-[160px] sm:max-w-[260px]">正在朗讀普通話...</span>
-          <button onclick="stopSpeech()" class="px-2.5 py-0.5 rounded-lg bg-coral-600 hover:bg-coral-700 text-white text-xs font-bold transition shadow-sm">
+          <button onclick="stopSpeech()" class="px-2.5 py-0.5 rounded-lg bg-[#FCE4EC] hover:bg-[#F8C8D8] text-[#7A2E46] border border-[#F5B8CB] text-xs font-bold transition shadow-sm">
             ⏹ 停止播放
           </button>
         </div>
@@ -225,14 +262,18 @@
          =================================================================== -->
     <section id="view-home" class="space-view view-animate space-y-8">
 
-      <!-- 頂部精美農曆新年喜慶標題橫幅 -->
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-coral-600 via-rose-500 to-amber-500 text-white p-6 sm:p-10 shadow-xl border border-rose-300/40">
-        <!-- 裝飾背景圖案 (新年燈籠與祥雲幾何圓弧) -->
-        <svg class="absolute -right-8 -top-8 w-56 h-56 text-white/10 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
-          <circle cx="100" cy="100" r="85" />
-          <circle cx="100" cy="100" r="55" fill="none" stroke="currentColor" stroke-width="8" />
+      <!-- 頂部和風多色粉彩（櫻粉 × 奶杏 × 若草綠）標題橫幅 -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#FDE4EC] via-[#FFF3DC] to-[#E2F3EC] text-[#3B2E35] p-6 sm:p-10 shadow-sm border-2 border-[#F3D8E1]">
+        <!-- 裝飾背景圖案 (和風花卉與新年燈籠粉彩幾何) -->
+        <svg class="absolute -right-6 -top-6 w-56 h-56 text-[#E899B1]/25 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+          <circle cx="100" cy="42" r="28" />
+          <circle cx="155" cy="82" r="28" />
+          <circle cx="134" cy="146" r="28" />
+          <circle cx="66" cy="146" r="28" />
+          <circle cx="45" cy="82" r="28" />
+          <circle cx="100" cy="98" r="18" fill="#FFFDF9" />
         </svg>
-        <svg class="absolute right-8 bottom-3 w-20 h-20 text-amber-200/25 pointer-events-none hidden sm:block" viewBox="0 0 64 64" fill="currentColor">
+        <svg class="absolute right-10 bottom-3 w-20 h-20 text-[#E6B46C]/30 pointer-events-none hidden sm:block" viewBox="0 0 64 64" fill="currentColor">
           <rect x="26" y="4" width="12" height="6" rx="2"/>
           <ellipse cx="32" cy="30" rx="22" ry="18"/>
           <rect x="24" y="47" width="16" height="5" rx="2"/>
@@ -242,66 +283,66 @@
         </svg>
 
         <div class="relative z-10 max-w-4xl space-y-3">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-sm text-amber-50 text-xs sm:text-sm font-bold tracking-wide">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1 rounded-full bg-white/80 backdrop-blur-sm text-[#7A2E46] border border-[#F5B8CB] text-xs sm:text-sm font-bold tracking-wide shadow-sm">
             <span>🧧 農曆新年社區關懷企劃</span>
             <span>•</span>
-            <span>普通話口語溝通互動教材</span>
+            <span class="text-[#1F5743]">普通話口語溝通互動教材</span>
           </div>
-          <h1 class="text-2xl sm:text-4xl lg:text-[2.5rem] font-black tracking-tight leading-tight drop-shadow-sm">
+          <h1 class="text-2xl sm:text-4xl lg:text-[2.5rem] font-black tracking-tight leading-tight text-[#3B2E35]">
             普通話小組討論補充練習（一）：選擇義工活動
           </h1>
-          <p class="text-base sm:text-xl text-amber-50 font-semibold tracking-wide">
+          <p class="text-base sm:text-xl text-[#5C4751] font-semibold tracking-wide">
             首輪發言技巧 ‧ 自由討論策略 ‧「過程導向」深度對話示範
           </p>
         </div>
       </div>
 
       <!-- 【討論情景與任務】卡片 -->
-      <div id="scenario-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-amber-200/80 relative overflow-hidden">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-amber-100">
+      <div id="scenario-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border-2 border-[#EFE2E6] relative overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-[#F5ECEF]">
           <div class="flex items-center gap-3">
-            <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-coral-500 to-amber-500 text-white flex items-center justify-center text-xl shadow-sm">📋</span>
+            <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#FCE4EC] via-[#FFF0D4] to-[#E0F4EA] border border-[#F2D5DF] flex items-center justify-center text-xl shadow-sm">📋</span>
             <div>
-              <h2 class="text-xl sm:text-2xl font-black text-slate-800">【討論情景與任務】</h2>
-              <p class="text-xs sm:text-sm text-slate-500 font-medium">將軍澳綜合家庭服務中心義工隊幹事會議</p>
+              <h2 class="text-xl sm:text-2xl font-black text-ink">【討論情景與任務】</h2>
+              <p class="text-xs sm:text-sm text-ink-muted font-medium">將軍澳綜合家庭服務中心義工隊幹事會議</p>
             </div>
           </div>
-          <button onclick="speakScenario()" class="px-4 py-2 rounded-xl bg-coral-50 hover:bg-coral-100 text-coral-700 border border-coral-200 text-sm font-bold transition flex items-center gap-2 shadow-sm">
+          <button onclick="speakScenario()" class="px-4 py-2 rounded-xl bg-[#FCE4EC]/80 hover:bg-[#F9D0DE] text-[#7A2E46] border border-[#F5B8CB] text-sm font-bold transition flex items-center gap-2 shadow-sm">
             <span>🔊</span><span>普通話朗讀情景與任務</span>
           </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <!-- 情景描述 -->
-          <div class="lg:col-span-7 bg-gradient-to-br from-amber-50/90 to-rose-50/60 rounded-2xl p-5 border border-amber-200/70 flex flex-col justify-center">
-            <div class="inline-flex items-center gap-1.5 text-coral-700 font-extrabold text-base mb-2">
+          <!-- 情景描述（柔粉奶杏漸層） -->
+          <div class="lg:col-span-7 bg-gradient-to-br from-[#FFF6F8] to-[#FFF9EE] rounded-2xl p-5 border border-[#F5DCE2] flex flex-col justify-center">
+            <div class="inline-flex items-center gap-1.5 text-[#7A2E46] font-extrabold text-base mb-2">
               <span>🏢</span><span>討論情景</span>
             </div>
-            <p class="speech-text text-slate-800 leading-relaxed text-base sm:text-lg font-medium">
+            <p class="speech-text text-ink leading-relaxed text-base sm:text-lg font-medium">
               你是將軍澳綜合家庭服務中心義工隊的幹事。農曆新年將至，中心計劃在新年前一個星期六舉辦一項義工活動，以服務區內居民，送上關心。現在，中心主任要求你和其他幹事一起商討，並選擇最合適的義工活動，然後向他報告。
             </p>
           </div>
 
-          <!-- 四項任務清單 -->
-          <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
-            <div class="inline-flex items-center gap-1.5 text-gem-700 font-extrabold text-base mb-3">
+          <!-- 四項任務清單（四色日式粉彩編號） -->
+          <div class="lg:col-span-5 bg-[#F7F9FC] rounded-2xl p-5 border border-[#E2E8F5]">
+            <div class="inline-flex items-center gap-1.5 text-[#31437D] font-extrabold text-base mb-3">
               <span>🎯</span><span>討論任務</span>
             </div>
-            <ul class="space-y-2.5 text-sm sm:text-base font-medium text-slate-700">
-              <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200/70 shadow-sm">
-                <span class="shrink-0 px-2 py-0.5 rounded-lg bg-coral-100 text-coral-700 font-extrabold text-xs mt-0.5">(1)</span>
+            <ul class="space-y-2.5 text-sm sm:text-base font-medium text-ink">
+              <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-xl border border-[#F8DCE5] shadow-sm">
+                <span class="shrink-0 px-2 py-0.5 rounded-lg bg-[#FCE4EC] text-[#7A2E46] font-extrabold text-xs mt-0.5">(1)</span>
                 <span>選擇最合適的義工活動並解釋原因；</span>
               </li>
-              <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200/70 shadow-sm">
-                <span class="shrink-0 px-2 py-0.5 rounded-lg bg-sun-100 text-sun-700 font-extrabold text-xs mt-0.5">(2)</span>
+              <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-xl border border-[#F9E6C3] shadow-sm">
+                <span class="shrink-0 px-2 py-0.5 rounded-lg bg-[#FFF0D4] text-[#7C4A15] font-extrabold text-xs mt-0.5">(2)</span>
                 <span>說明活動如何達到「服務區內居民，送上關心」的目的；</span>
               </li>
-              <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200/70 shadow-sm">
-                <span class="shrink-0 px-2 py-0.5 rounded-lg bg-lake-100 text-lake-700 font-extrabold text-xs mt-0.5">(3)</span>
+              <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-xl border border-[#CBEBD9] shadow-sm">
+                <span class="shrink-0 px-2 py-0.5 rounded-lg bg-[#E0F4EA] text-[#1F5743] font-extrabold text-xs mt-0.5">(3)</span>
                 <span>回應與會者的發言；</span>
               </li>
-              <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-xl border border-slate-200/70 shadow-sm">
-                <span class="shrink-0 px-2 py-0.5 rounded-lg bg-gem-100 text-gem-700 font-extrabold text-xs mt-0.5">(4)</span>
+              <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-xl border border-[#D5E0FA] shadow-sm">
+                <span class="shrink-0 px-2 py-0.5 rounded-lg bg-[#E6ECFC] text-[#31437D] font-extrabold text-xs mt-0.5">(4)</span>
                 <span>嘗試與其他組員達成共識。</span>
               </li>
             </ul>
@@ -309,16 +350,16 @@
         </div>
       </div>
 
-      <!-- 【三項候選義工活動卡片（嚴格於名稱正下方放入 P1.jpg、P2.jpg、P3.jpg）】 -->
+      <!-- 【三項候選義工活動卡片（櫻花粉 × 奶杏鵝黃 × 若草抹茶綠 三色系，且於名稱正下方放入 P1.jpg、P2.jpg、P3.jpg）】 -->
       <div class="space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
             <span class="text-2xl">🏮</span>
-            <h2 class="text-xl sm:text-2xl font-black text-slate-800">三項候選義工活動資料</h2>
+            <h2 class="text-xl sm:text-2xl font-black text-ink">三項候選義工活動資料</h2>
           </div>
 
           <!-- 展開／收起完整對照表切換按鈕 -->
-          <button id="toggleTableBtn" onclick="toggleComparisonTable()" class="px-4 py-2.5 rounded-2xl bg-gem-600 hover:bg-gem-700 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+          <button id="toggleTableBtn" onclick="toggleComparisonTable()" class="px-4 py-2.5 rounded-2xl bg-[#E6ECFC] hover:bg-[#D5E0FA] text-[#2B3F70] border border-[#BBC9F5] font-bold text-sm sm:text-base shadow-sm transition flex items-center gap-2">
             <span>📊</span><span id="toggleTableBtnText">展開／收起三項活動完整對照表</span>
           </button>
         </div>
@@ -326,19 +367,19 @@
         <!-- 三欄候選活動卡片 -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-          <!-- ==================== 選項一：義務理髮 ==================== -->
-          <article class="bg-white rounded-3xl shadow-md hover:shadow-xl transition-all border-2 border-coral-200 flex flex-col overflow-hidden">
-            <div class="bg-gradient-to-r from-coral-600 to-rose-500 px-6 py-4 text-white">
+          <!-- ==================== 選項一：義務理髮（櫻花粉系 Sakura Pink） ==================== -->
+          <article class="bg-white rounded-3xl shadow-sm hover:shadow-lg transition-all border-2 border-[#F5C6D6] flex flex-col overflow-hidden">
+            <div class="bg-gradient-to-r from-[#FAD4E0] to-[#FDE8EF] px-6 py-4 text-[#6B273D] border-b border-[#F5C6D6]">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">候選活動 01</span>
-                <span class="text-xs font-bold bg-amber-300 text-coral-900 px-2.5 py-0.5 rounded-full">名額最多：50 人</span>
+                <span class="text-xs font-bold uppercase tracking-wider bg-white/80 text-[#7A2E46] border border-[#F5B8CB] px-2.5 py-0.5 rounded-full">候選活動 01</span>
+                <span class="text-xs font-bold bg-[#FFF5F8] text-[#6B273D] border border-[#EDA4BA] px-2.5 py-0.5 rounded-full shadow-sm">名額最多：50 人</span>
               </div>
               <h3 class="text-xl sm:text-2xl font-black mt-1.5">選項一：義務理髮</h3>
             </div>
 
             <!-- 嚴格遵守要求：「選項一：義務理髮」名稱正下方放入 P1.jpg -->
             <div class="p-5 pb-2">
-              <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-coral-50 border-2 border-dashed border-coral-300 shadow-inner group">
+              <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-[#FFF5F8] border-2 border-dashed border-[#F2B6CA] shadow-inner group">
                 <img
                   id="img-p1"
                   src="P1.jpg"
@@ -347,18 +388,18 @@
                   onload="handleImgLoad('p1')"
                   onerror="handleImgError('p1')"
                 />
-                <!-- 本地圖片未找到時的活潑插畫佔位與即時預覽按鈕 -->
-                <div id="fallback-p1" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-rose-50 via-orange-50 to-amber-50">
-                  <svg class="w-16 h-16 mb-1.5 text-coral-500 drop-shadow-sm" viewBox="0 0 80 80" fill="none">
-                    <circle cx="40" cy="40" r="36" fill="#FFE4E6" />
-                    <circle cx="28" cy="52" r="8" stroke="#E11D48" stroke-width="4" fill="white"/>
-                    <circle cx="52" cy="52" r="8" stroke="#E11D48" stroke-width="4" fill="white"/>
-                    <path d="M33 46L54 18M47 46L26 18" stroke="#E11D48" stroke-width="4.5" stroke-linecap="round"/>
-                    <circle cx="40" cy="35" r="3" fill="#B45309"/>
+                <!-- 本地圖片未找到時的櫻花粉插畫佔位與即時預覽按鈕 -->
+                <div id="fallback-p1" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#FFF5F8] via-white to-[#FCE4EC]/60">
+                  <svg class="w-16 h-16 mb-1.5 text-[#D9728C] drop-shadow-sm" viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="40" r="36" fill="#FCE4EC" />
+                    <circle cx="28" cy="52" r="8" stroke="#D9728C" stroke-width="4" fill="white"/>
+                    <circle cx="52" cy="52" r="8" stroke="#D9728C" stroke-width="4" fill="white"/>
+                    <path d="M33 46L54 18M47 46L26 18" stroke="#D9728C" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="40" cy="35" r="3" fill="#7A2E46"/>
                   </svg>
-                  <p class="font-black text-coral-700 text-sm sm:text-base">圖片位置：P1.jpg</p>
-                  <p class="text-xs text-slate-500 mt-0.5 mb-2">將 P1.jpg 放於同資料夾即可自動顯示</p>
-                  <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white hover:bg-coral-600 hover:text-white text-coral-700 border border-coral-300 text-xs font-bold shadow-sm transition">
+                  <p class="font-black text-[#7A2E46] text-sm sm:text-base">圖片位置：P1.jpg</p>
+                  <p class="text-xs text-ink-muted mt-0.5 mb-2">將 P1.jpg 放於同資料夾即可自動顯示</p>
+                  <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white hover:bg-[#FCE4EC] text-[#7A2E46] border border-[#F2B6CA] text-xs font-bold shadow-sm transition">
                     📂 點擊預覽本地圖片
                     <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'p1')" />
                   </label>
@@ -368,54 +409,58 @@
 
             <!-- 選項一活動資料 -->
             <div class="p-5 pt-3 flex-1 flex flex-col justify-between space-y-3 text-sm sm:text-base">
-              <dl class="space-y-2.5 divide-y divide-slate-100">
+              <dl class="space-y-2.5 divide-y divide-[#F9E2EA]">
                 <div class="pt-1 flex justify-between gap-2">
-                  <dt class="font-bold text-slate-500 shrink-0">⏰ 時間</dt>
-                  <dd class="font-semibold text-slate-800 text-right">上午 10:00 – 下午 1:00</dd>
+                  <dt class="font-bold text-ink-muted shrink-0">⏰ 時間</dt>
+                  <dd class="font-semibold text-ink text-right">上午 10:00 – 下午 1:00</dd>
                 </div>
                 <div class="pt-2 flex justify-between gap-2">
-                  <dt class="font-bold text-slate-500 shrink-0">👥 對象</dt>
-                  <dd class="font-semibold text-slate-800 text-right">本區居民</dd>
+                  <dt class="font-bold text-ink-muted shrink-0">👥 對象</dt>
+                  <dd class="font-semibold text-ink text-right">本區居民</dd>
                 </div>
                 <div class="pt-2 flex justify-between gap-2">
-                  <dt class="font-bold text-slate-500 shrink-0">🔢 服務人數</dt>
-                  <dd class="font-extrabold text-coral-600 text-right">50 人</dd>
+                  <dt class="font-bold text-ink-muted shrink-0">🔢 服務人數</dt>
+                  <dd class="font-extrabold text-[#9E3556] text-right">50 人</dd>
                 </div>
                 <div class="pt-2 flex justify-between gap-2">
-                  <dt class="font-bold text-slate-500 shrink-0">📍 地點</dt>
-                  <dd class="font-semibold text-slate-800 text-right">本中心活動室</dd>
+                  <dt class="font-bold text-ink-muted shrink-0">📍 地點</dt>
+                  <dd class="font-semibold text-ink text-right">本中心活動室</dd>
                 </div>
-                <div class="pt-2">
-                  <dt class="font-bold text-slate-500 mb-1">📝 活動詳情</dt>
-                  <dd class="text-slate-700 bg-coral-50/60 p-2.5 rounded-xl border border-coral-100 leading-relaxed text-sm">
-                    免費剪髮服務（不包括洗吹）；當天上午 9:30 開始登記，先到先得，額滿即止
+                <div class="pt-2.5">
+                  <dt class="font-extrabold text-[#7A2E46] text-base sm:text-lg mb-2">📝 活動詳情</dt>
+                  <dd class="bg-[#FFF5F8] p-3.5 sm:p-4 rounded-2xl border border-[#F6CEDB]">
+                    <ul class="activity-detail-list list-disc pl-5 space-y-1.5 marker:text-[#D9728C] text-base sm:text-lg font-bold leading-relaxed text-[#3B2830]">
+                      <li>免費剪髮服務（不包括洗吹）</li>
+                      <li>當天上午 9:30 開始登記</li>
+                      <li>先到先得，額滿即止</li>
+                    </ul>
                   </dd>
                 </div>
                 <div class="pt-2 flex justify-between gap-2">
-                  <dt class="font-bold text-slate-500 shrink-0">💰 預算開支</dt>
-                  <dd class="font-semibold text-slate-800 text-right">2,000 元（理髮工具和用品）</dd>
+                  <dt class="font-bold text-ink-muted shrink-0">💰 預算開支</dt>
+                  <dd class="font-semibold text-ink text-right">2,000 元（理髮工具和用品）</dd>
                 </div>
                 <div class="pt-2 flex justify-between gap-2">
-                  <dt class="font-bold text-slate-500 shrink-0">🙋 人手安排</dt>
-                  <dd class="font-semibold text-slate-800 text-right">義務髮型師：8 人</dd>
+                  <dt class="font-bold text-ink-muted shrink-0">🙋 人手安排</dt>
+                  <dd class="font-semibold text-ink text-right">義務髮型師：8 人</dd>
                 </div>
               </dl>
             </div>
           </article>
 
-          <!-- ==================== 選項二：探訪復康人士 ==================== -->
-          <article class="bg-white rounded-3xl shadow-md hover:shadow-xl transition-all border-2 border-sun-200 flex flex-col overflow-hidden">
-            <div class="bg-gradient-to-r from-amber-500 to-orange-500 px-6 py-4 text-white">
+          <!-- ==================== 選項二：探訪復康人士（奶杏鵝黃系 Anzu / Custard Cream） ==================== -->
+          <article class="bg-white rounded-3xl shadow-sm hover:shadow-lg transition-all border-2 border-[#F6D598] flex flex-col overflow-hidden">
+            <div class="bg-gradient-to-r from-[#FDE4B4] to-[#FFF2D6] px-6 py-4 text-[#6E4314] border-b border-[#F6D598]">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">候選活動 02</span>
-                <span class="text-xs font-bold bg-white text-amber-800 px-2.5 py-0.5 rounded-full">義工最少：6 人</span>
+                <span class="text-xs font-bold uppercase tracking-wider bg-white/80 text-[#7C4A15] border border-[#F6CF8E] px-2.5 py-0.5 rounded-full">候選活動 02</span>
+                <span class="text-xs font-bold bg-[#FFFAF0] text-[#6E4314] border border-[#EAB96A] px-2.5 py-0.5 rounded-full shadow-sm">義工最少：6 人</span>
               </div>
               <h3 class="text-xl sm:text-2xl font-black mt-1.5">選項二：探訪復康人士</h3>
             </div>
 
             <!-- 嚴格遵守要求：「選項二：探訪復康人士」名稱正下方放入 P2.jpg -->
             <div class="p-5 pb-2">
-              <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-sun-50 border-2 border-dashed border-amber-300 shadow-inner group">
+              <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-[#FFFAF0] border-2 border-dashed border-[#F0C67D] shadow-inner group">
                 <img
                   id="img-p2"
                   src="P2.jpg"
@@ -424,19 +469,19 @@
                   onload="handleImgLoad('p2')"
                   onerror="handleImgError('p2')"
                 />
-                <!-- 本地圖片未找到時的活潑插畫佔位與即時預覽按鈕 -->
-                <div id="fallback-p2" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50">
-                  <svg class="w-16 h-16 mb-1.5 text-amber-500 drop-shadow-sm" viewBox="0 0 80 80" fill="none">
-                    <circle cx="40" cy="40" r="36" fill="#FEF3C7" />
-                    <rect x="33" y="14" width="14" height="5" rx="2" fill="#D97706"/>
-                    <ellipse cx="40" cy="36" rx="20" ry="16" fill="#F43F5E"/>
-                    <path d="M32 22C28 30 28 42 32 50M48 22C52 30 52 42 48 50" stroke="#FDE68A" stroke-width="2.5"/>
-                    <rect x="33" y="51" width="14" height="4" rx="2" fill="#D97706"/>
-                    <path d="M36 55V64M40 55V66M44 55V64" stroke="#E11D48" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- 本地圖片未找到時的奶杏鵝黃插畫佔位與即時預覽按鈕 -->
+                <div id="fallback-p2" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#FFFAF0] via-white to-[#FFF0D4]/70">
+                  <svg class="w-16 h-16 mb-1.5 text-[#DF9A43] drop-shadow-sm" viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="40" r="36" fill="#FFF0D4" />
+                    <rect x="33" y="14" width="14" height="5" rx="2" fill="#9A5B13"/>
+                    <ellipse cx="40" cy="36" rx="20" ry="16" fill="#E88B84"/>
+                    <path d="M32 22C28 30 28 42 32 50M48 22C52 30 52 42 48 50" stroke="#FFF8EB" stroke-width="2.5"/>
+                    <rect x="33" y="51" width="14" height="4" rx="2" fill="#9A5B13"/>
+                    <path d="M36 55V64M40 55V66M44 55V64" stroke="#DF9A43" stroke-width="2.5" stroke-linecap="round"/>
                   </svg>
-                  <p class="font-black text-amber-800 text-sm sm:text-base">圖片位置：P2.jpg</p>
-                  <p class="text-xs text-slate-500 mt-0.5 mb-2">將 P2.jpg 放於同資料夾即可自動顯示</p>
-                  <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white hover:bg-amber-500 hover:text-white text-amber-800 border border-amber-300 text-xs font-bold shadow-sm transition">
+                  <p class="font-black text-[#7C4A15] text-sm sm:text-base">圖片位置：P2.jpg</p>
+                  <p class="text-xs text-ink-muted mt-0.5 mb-2">將 P2.jpg 放於同資料夾即可自動顯示</p>
+                  <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white hover:bg-[#FFF0D4] text-[#7C4A15] border border-[#F0C67D] text-xs font-bold shadow-sm transition">
                     📂 點擊預覽本地圖片
                     <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'p2')" />
                   </label>
@@ -446,54 +491,59 @@
 
             <!-- 選項二活動資料 -->
             <div class="p-5 pt-3 flex-1 flex flex-col justify-between space-y-3 text-sm sm:text-base">
-              <dl class="space-y-2.5 divide-y divide-slate-100">
+              <dl class="space-y-2.5 divide-y divide-[#F9ECCF]">
                 <div class="pt-1 flex justify-between gap-2">
-                  <dt class="font-bold text-slate-500 shrink-0">⏰ 時間</dt>
-                  <dd class="font-semibold text-slate-800 text-right">上午 9:30 – 下午 12:30</dd>
+                  <dt class="font-bold text-ink-muted shrink-0">⏰ 時間</dt>
+                  <dd class="font-semibold text-ink text-right">上午 9:30 – 下午 12:30</dd>
                 </div>
                 <div class="pt-2 flex justify-between gap-2">
-                  <dt class="font-bold text-slate-500 shrink-0">👥 對象</dt>
-                  <dd class="font-semibold text-slate-800 text-right">本區復康中心的輕度弱能院友</dd>
+                  <dt class="font-bold text-ink-muted shrink-0">👥 對象</dt>
+                  <dd class="font-semibold text-ink text-right">本區復康中心的輕度弱能院友</dd>
                 </div>
                 <div class="pt-2 flex justify-between gap-2">
-                  <dt class="font-bold text-slate-500 shrink-0">🔢 服務人數</dt>
-                  <dd class="font-extrabold text-amber-600 text-right">40 人</dd>
+                  <dt class="font-bold text-ink-muted shrink-0">🔢 服務人數</dt>
+                  <dd class="font-extrabold text-[#9A5B13] text-right">40 人</dd>
                 </div>
                 <div class="pt-2 flex justify-between gap-2">
-                  <dt class="font-bold text-slate-500 shrink-0">📍 地點</dt>
-                  <dd class="font-semibold text-slate-800 text-right">將軍澳綜合復康服務中心</dd>
+                  <dt class="font-bold text-ink-muted shrink-0">📍 地點</dt>
+                  <dd class="font-semibold text-ink text-right">將軍澳綜合復康服務中心</dd>
                 </div>
-                <div class="pt-2">
-                  <dt class="font-bold text-slate-500 mb-1">📝 活動詳情</dt>
-                  <dd class="text-slate-700 bg-amber-50/70 p-2.5 rounded-xl border border-amber-100 leading-relaxed text-sm">
-                    製作賀年掛飾、唱賀年歌曲、品嚐賀年糕點、大合照
+                <div class="pt-2.5">
+                  <dt class="font-extrabold text-[#7C4A15] text-base sm:text-lg mb-2">📝 活動詳情</dt>
+                  <dd class="bg-[#FFFAF0] p-3.5 sm:p-4 rounded-2xl border border-[#F7DCAA]">
+                    <ul class="activity-detail-list list-disc pl-5 space-y-1.5 marker:text-[#DF9A43] text-base sm:text-lg font-bold leading-relaxed text-[#3D2E1E]">
+                      <li>製作賀年掛飾</li>
+                      <li>唱賀年歌曲</li>
+                      <li>品嚐賀年糕點</li>
+                      <li>大合照</li>
+                    </ul>
                   </dd>
                 </div>
                 <div class="pt-2 flex justify-between gap-2">
-                  <dt class="font-bold text-slate-500 shrink-0">💰 預算開支</dt>
-                  <dd class="font-semibold text-slate-800 text-right">2,500 元（掛飾材料和賀年食品）</dd>
+                  <dt class="font-bold text-ink-muted shrink-0">💰 預算開支</dt>
+                  <dd class="font-semibold text-ink text-right">2,500 元（掛飾材料和賀年食品）</dd>
                 </div>
                 <div class="pt-2 flex justify-between gap-2">
-                  <dt class="font-bold text-slate-500 shrink-0">🙋 人手安排</dt>
-                  <dd class="font-semibold text-slate-800 text-right">義工：6 人</dd>
+                  <dt class="font-bold text-ink-muted shrink-0">🙋 人手安排</dt>
+                  <dd class="font-semibold text-ink text-right">義工：6 人</dd>
                 </div>
               </dl>
             </div>
           </article>
 
-          <!-- ==================== 選項三：長者家居探訪 ==================== -->
-          <article class="bg-white rounded-3xl shadow-md hover:shadow-xl transition-all border-2 border-lake-200 flex flex-col overflow-hidden">
-            <div class="bg-gradient-to-r from-lake-600 to-teal-500 px-6 py-4 text-white">
+          <!-- ==================== 選項三：長者家居探訪（若草抹茶粉綠系 Wakakusa / Matcha Pastel） ==================== -->
+          <article class="bg-white rounded-3xl shadow-sm hover:shadow-lg transition-all border-2 border-[#B2E2C9] flex flex-col overflow-hidden">
+            <div class="bg-gradient-to-r from-[#C8ECD9] to-[#E3F7EC] px-6 py-4 text-[#1D543F] border-b border-[#B2E2C9]">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">候選活動 03</span>
-                <span class="text-xs font-bold bg-emerald-100 text-teal-900 px-2.5 py-0.5 rounded-full">開支最低：1,500 元</span>
+                <span class="text-xs font-bold uppercase tracking-wider bg-white/80 text-[#1F5743] border border-[#AEE0C6] px-2.5 py-0.5 rounded-full">候選活動 03</span>
+                <span class="text-xs font-bold bg-[#F2FBF6] text-[#1D543F] border border-[#8FD1B0] px-2.5 py-0.5 rounded-full shadow-sm">開支最低：1,500 元</span>
               </div>
               <h3 class="text-xl sm:text-2xl font-black mt-1.5">選項三：長者家居探訪</h3>
             </div>
 
             <!-- 嚴格遵守要求：「選項三：長者家居探訪」名稱正下方放入 P3.jpg -->
             <div class="p-5 pb-2">
-              <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-lake-50 border-2 border-dashed border-teal-300 shadow-inner group">
+              <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-[#F2FBF6] border-2 border-dashed border-[#9AD6B7] shadow-inner group">
                 <img
                   id="img-p3"
                   src="P3.jpg"
@@ -502,18 +552,18 @@
                   onload="handleImgLoad('p3')"
                   onerror="handleImgError('p3')"
                 />
-                <!-- 本地圖片未找到時的活潑插畫佔位與即時預覽按鈕 -->
-                <div id="fallback-p3" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-teal-50 via-emerald-50 to-amber-50">
-                  <svg class="w-16 h-16 mb-1.5 text-lake-600 drop-shadow-sm" viewBox="0 0 80 80" fill="none">
-                    <circle cx="40" cy="40" r="36" fill="#CCFBF1" />
-                    <path d="M18 38L40 20L62 38" stroke="#0D9488" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <rect x="24" y="36" width="32" height="26" rx="3" fill="white" stroke="#0D9488" stroke-width="3.5"/>
-                    <rect x="34" y="42" width="12" height="12" transform="rotate(45 40 48)" fill="#E11D48"/>
-                    <circle cx="40" cy="48" r="2.2" fill="#FDE68A"/>
+                <!-- 本地圖片未找到時的若草抹茶綠插畫佔位與即時預覽按鈕 -->
+                <div id="fallback-p3" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#F2FBF6] via-white to-[#E0F4EA]/70">
+                  <svg class="w-16 h-16 mb-1.5 text-[#4BA37B] drop-shadow-sm" viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="40" r="36" fill="#E0F4EA" />
+                    <path d="M18 38L40 20L62 38" stroke="#3C8D68" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="24" y="36" width="32" height="26" rx="3" fill="white" stroke="#3C8D68" stroke-width="3.5"/>
+                    <rect x="34" y="42" width="12" height="12" transform="rotate(45 40 48)" fill="#E57F93"/>
+                    <circle cx="40" cy="48" r="2.2" fill="#FFF0D4"/>
                   </svg>
-                  <p class="font-black text-lake-700 text-sm sm:text-base">圖片位置：P3.jpg</p>
-                  <p class="text-xs text-slate-500 mt-0.5 mb-2">將 P3.jpg 放於同資料夾即可自動顯示</p>
-                  <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white hover:bg-lake-600 hover:text-white text-lake-700 border border-teal-300 text-xs font-bold shadow-sm transition">
+                  <p class="font-black text-[#1D543F] text-sm sm:text-base">圖片位置：P3.jpg</p>
+                  <p class="text-xs text-ink-muted mt-0.5 mb-2">將 P3.jpg 放於同資料夾即可自動顯示</p>
+                  <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white hover:bg-[#E0F4EA] text-[#1D543F] border border-[#9AD6B7] text-xs font-bold shadow-sm transition">
                     📂 點擊預覽本地圖片
                     <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'p3')" />
                   </label>
@@ -523,103 +573,132 @@
 
             <!-- 選項三活動資料 -->
             <div class="p-5 pt-3 flex-1 flex flex-col justify-between space-y-3 text-sm sm:text-base">
-              <dl class="space-y-2.5 divide-y divide-slate-100">
+              <dl class="space-y-2.5 divide-y divide-[#DCF2E6]">
                 <div class="pt-1 flex justify-between gap-2">
-                  <dt class="font-bold text-slate-500 shrink-0">⏰ 時間</dt>
-                  <dd class="font-semibold text-slate-800 text-right">上午 9:30 – 下午 1:30</dd>
+                  <dt class="font-bold text-ink-muted shrink-0">⏰ 時間</dt>
+                  <dd class="font-semibold text-ink text-right">上午 9:30 – 下午 1:30</dd>
                 </div>
                 <div class="pt-2 flex justify-between gap-2">
-                  <dt class="font-bold text-slate-500 shrink-0">👥 對象</dt>
-                  <dd class="font-semibold text-slate-800 text-right">本區 65 歲或以上獨居長者</dd>
+                  <dt class="font-bold text-ink-muted shrink-0">👥 對象</dt>
+                  <dd class="font-semibold text-ink text-right">本區 65 歲或以上獨居長者</dd>
                 </div>
                 <div class="pt-2 flex justify-between gap-2">
-                  <dt class="font-bold text-slate-500 shrink-0">🔢 服務人數</dt>
-                  <dd class="font-extrabold text-lake-600 text-right">20 人</dd>
+                  <dt class="font-bold text-ink-muted shrink-0">🔢 服務人數</dt>
+                  <dd class="font-extrabold text-[#1F6B4E] text-right">20 人</dd>
                 </div>
                 <div class="pt-2 flex justify-between gap-2">
-                  <dt class="font-bold text-slate-500 shrink-0">📍 地點</dt>
-                  <dd class="font-semibold text-slate-800 text-right">將軍澳厚德邨</dd>
+                  <dt class="font-bold text-ink-muted shrink-0">📍 地點</dt>
+                  <dd class="font-semibold text-ink text-right">將軍澳厚德邨</dd>
                 </div>
-                <div class="pt-2">
-                  <dt class="font-bold text-slate-500 mb-1">📝 活動詳情</dt>
-                  <dd class="text-slate-700 bg-lake-50/70 p-2.5 rounded-xl border border-teal-100 leading-relaxed text-sm">
-                    兩人一組；貼春聯、量血壓、送 1 公斤裝「福米」一袋（由米商贊助）
+                <div class="pt-2.5">
+                  <dt class="font-extrabold text-[#1D543F] text-base sm:text-lg mb-2">📝 活動詳情</dt>
+                  <dd class="bg-[#F2FBF6] p-3.5 sm:p-4 rounded-2xl border border-[#BCE6D0]">
+                    <ul class="activity-detail-list list-disc pl-5 space-y-1.5 marker:text-[#4BA37B] text-base sm:text-lg font-bold leading-relaxed text-[#1E3A2F]">
+                      <li>2 人一組</li>
+                      <li>貼春聯、量血壓</li>
+                      <li>
+                        送 1 公斤裝「*福米」一袋
+                        <span class="block text-sm sm:text-base font-semibold text-[#3C6E59] mt-0.5">（*由米商贊助）</span>
+                      </li>
+                    </ul>
                   </dd>
                 </div>
                 <div class="pt-2 flex justify-between gap-2">
-                  <dt class="font-bold text-slate-500 shrink-0">💰 預算開支</dt>
-                  <dd class="font-semibold text-slate-800 text-right">1,500 元（春聯和膠帶）</dd>
+                  <dt class="font-bold text-ink-muted shrink-0">💰 預算開支</dt>
+                  <dd class="font-semibold text-ink text-right">1,500 元（春聯和膠帶）</dd>
                 </div>
                 <div class="pt-2 flex justify-between gap-2">
-                  <dt class="font-bold text-slate-500 shrink-0">🙋 人手安排</dt>
-                  <dd class="font-semibold text-slate-800 text-right">義工：10 人</dd>
+                  <dt class="font-bold text-ink-muted shrink-0">🙋 人手安排</dt>
+                  <dd class="font-semibold text-ink text-right">義工：10 人</dd>
                 </div>
               </dl>
             </div>
           </article>
         </div>
 
-        <!-- 【三項候選義工活動資料完整橫向對照表】（可展開／收起） -->
-        <div id="comparisonTableWrapper" class="hidden bg-white rounded-3xl shadow-lg border-2 border-gem-200 overflow-hidden view-animate">
-          <div class="bg-gradient-to-r from-gem-600 to-indigo-600 px-6 py-4 text-white flex items-center justify-between">
+        <!-- 【三項候選義工活動資料完整橫向對照表】（水色粉藍與藤紫表頭，三欄對應櫻粉、奶杏、抹茶綠） -->
+        <div id="comparisonTableWrapper" class="hidden bg-white rounded-3xl shadow-md border-2 border-[#C5D5F8] overflow-hidden view-animate">
+          <div class="bg-gradient-to-r from-[#D4E6FC] to-[#E6DDFB] px-6 py-4 text-[#2B3F70] border-b border-[#C5D5F8] flex items-center justify-between">
             <h3 class="text-lg sm:text-xl font-black flex items-center gap-2">
               <span>📊</span><span>【三項候選義工活動資料對照】完整比較表</span>
             </h3>
-            <button onclick="toggleComparisonTable()" class="px-3 py-1 rounded-xl bg-white/20 hover:bg-white/30 text-xs sm:text-sm font-bold transition">
+            <button onclick="toggleComparisonTable()" class="px-3 py-1 rounded-xl bg-white/85 hover:bg-white text-[#2B3F70] border border-[#ADC4F5] text-xs sm:text-sm font-bold transition shadow-sm">
               收起表格 ✕
             </button>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm sm:text-base">
               <thead>
-                <tr class="bg-slate-50 border-b-2 border-slate-200">
-                  <th class="p-4 font-black text-slate-700 w-28 sm:w-36">項目</th>
-                  <th class="p-4 font-black text-coral-700 bg-coral-50/60 min-w-[220px]">選項一：義務理髮</th>
-                  <th class="p-4 font-black text-amber-800 bg-amber-50/60 min-w-[220px]">選項二：探訪復康人士</th>
-                  <th class="p-4 font-black text-lake-700 bg-lake-50/60 min-w-[220px]">選項三：長者家居探訪</th>
+                <tr class="border-b-2 border-[#E2E8F5]">
+                  <th class="p-4 font-black text-ink bg-[#F8FAFC] w-28 sm:w-36">項目</th>
+                  <th class="p-4 font-black text-[#6B273D] bg-[#FFF2F6] min-w-[230px]">選項一：義務理髮</th>
+                  <th class="p-4 font-black text-[#6E4314] bg-[#FFF8E8] min-w-[230px]">選項二：探訪復康人士</th>
+                  <th class="p-4 font-black text-[#1D543F] bg-[#ECFAF2] min-w-[230px]">選項三：長者家居探訪</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-200">
-                <tr class="hover:bg-slate-50/80">
-                  <td class="p-4 font-bold text-slate-600 bg-slate-50/50">時間</td>
+              <tbody class="divide-y divide-[#EEF2F7]">
+                <tr class="hover:bg-[#FAFBFD]">
+                  <td class="p-4 font-bold text-ink-muted bg-[#F8FAFC]/70">時間</td>
                   <td class="p-4">上午 10:00 – 下午 1:00</td>
                   <td class="p-4">上午 9:30 – 下午 12:30</td>
                   <td class="p-4">上午 9:30 – 下午 1:30</td>
                 </tr>
-                <tr class="hover:bg-slate-50/80">
-                  <td class="p-4 font-bold text-slate-600 bg-slate-50/50">對象</td>
+                <tr class="hover:bg-[#FAFBFD]">
+                  <td class="p-4 font-bold text-ink-muted bg-[#F8FAFC]/70">對象</td>
                   <td class="p-4">本區居民</td>
                   <td class="p-4">本區復康中心的輕度弱能院友</td>
                   <td class="p-4">本區 65 歲或以上獨居長者</td>
                 </tr>
-                <tr class="hover:bg-slate-50/80">
-                  <td class="p-4 font-bold text-slate-600 bg-slate-50/50">服務人數</td>
-                  <td class="p-4 font-bold text-coral-700">50 人</td>
-                  <td class="p-4 font-bold text-amber-700">40 人</td>
-                  <td class="p-4 font-bold text-lake-700">20 人</td>
+                <tr class="hover:bg-[#FAFBFD]">
+                  <td class="p-4 font-bold text-ink-muted bg-[#F8FAFC]/70">服務人數</td>
+                  <td class="p-4 font-bold text-[#9E3556]">50 人</td>
+                  <td class="p-4 font-bold text-[#9A5B13]">40 人</td>
+                  <td class="p-4 font-bold text-[#1F6B4E]">20 人</td>
                 </tr>
-                <tr class="hover:bg-slate-50/80">
-                  <td class="p-4 font-bold text-slate-600 bg-slate-50/50">地點</td>
+                <tr class="hover:bg-[#FAFBFD]">
+                  <td class="p-4 font-bold text-ink-muted bg-[#F8FAFC]/70">地點</td>
                   <td class="p-4">本中心活動室</td>
                   <td class="p-4">將軍澳綜合復康服務中心</td>
                   <td class="p-4">將軍澳厚德邨</td>
                 </tr>
-                <tr class="hover:bg-slate-50/80">
-                  <td class="p-4 font-bold text-slate-600 bg-slate-50/50">活動詳情</td>
-                  <td class="p-4 leading-relaxed">免費剪髮服務（不包括洗吹）；當天上午 9:30 開始登記，先到先得，額滿即止</td>
-                  <td class="p-4 leading-relaxed">製作賀年掛飾、唱賀年歌曲、品嚐賀年糕點、大合照</td>
-                  <td class="p-4 leading-relaxed">兩人一組；貼春聯、量血壓、送 1 公斤裝「福米」一袋（由米商贊助）</td>
+                <tr>
+                  <td class="p-4 font-extrabold text-[#2B3F70] bg-[#F2F6FE] align-top">活動詳情</td>
+                  <td class="p-4 align-top bg-[#FFF8FA]">
+                    <ul class="activity-detail-list list-disc pl-5 space-y-1.5 marker:text-[#D9728C] text-base sm:text-lg font-bold leading-relaxed text-[#3B2830]">
+                      <li>免費剪髮服務（不包括洗吹）</li>
+                      <li>當天上午 9:30 開始登記</li>
+                      <li>先到先得，額滿即止</li>
+                    </ul>
+                  </td>
+                  <td class="p-4 align-top bg-[#FFFCF5]">
+                    <ul class="activity-detail-list list-disc pl-5 space-y-1.5 marker:text-[#DF9A43] text-base sm:text-lg font-bold leading-relaxed text-[#3D2E1E]">
+                      <li>製作賀年掛飾</li>
+                      <li>唱賀年歌曲</li>
+                      <li>品嚐賀年糕點</li>
+                      <li>大合照</li>
+                    </ul>
+                  </td>
+                  <td class="p-4 align-top bg-[#F5FCF8]">
+                    <ul class="activity-detail-list list-disc pl-5 space-y-1.5 marker:text-[#4BA37B] text-base sm:text-lg font-bold leading-relaxed text-[#1E3A2F]">
+                      <li>2 人一組</li>
+                      <li>貼春聯、量血壓</li>
+                      <li>
+                        送 1 公斤裝「*福米」一袋
+                        <span class="block text-sm sm:text-base font-semibold text-[#3C6E59] mt-0.5">（*由米商贊助）</span>
+                      </li>
+                    </ul>
+                  </td>
                 </tr>
-                <tr class="hover:bg-slate-50/80">
-                  <td class="p-4 font-bold text-slate-600 bg-slate-50/50">預算開支</td>
+                <tr class="hover:bg-[#FAFBFD]">
+                  <td class="p-4 font-bold text-ink-muted bg-[#F8FAFC]/70">預算開支</td>
                   <td class="p-4">2,000 元（理髮工具和用品）</td>
                   <td class="p-4">2,500 元（掛飾材料和賀年食品）</td>
-                  <td class="p-4 font-bold text-lake-700">1,500 元（春聯和膠帶）</td>
+                  <td class="p-4 font-bold text-[#1F6B4E]">1,500 元（春聯和膠帶）</td>
                 </tr>
-                <tr class="hover:bg-slate-50/80">
-                  <td class="p-4 font-bold text-slate-600 bg-slate-50/50">人手安排</td>
+                <tr class="hover:bg-[#FAFBFD]">
+                  <td class="p-4 font-bold text-ink-muted bg-[#F8FAFC]/70">人手安排</td>
                   <td class="p-4">義務髮型師：8 人</td>
-                  <td class="p-4 font-bold text-amber-700">義工：6 人</td>
+                  <td class="p-4 font-bold text-[#9A5B13]">義工：6 人</td>
                   <td class="p-4">義工：10 人</td>
                 </tr>
               </tbody>
@@ -628,70 +707,70 @@
         </div>
       </div>
 
-      <!-- ==================== 四大教學空間入口按鈕（名稱完全一致） ==================== -->
+      <!-- ==================== 四大教學空間入口按鈕（日式四色粉彩：櫻粉、奶杏、抹茶綠、水色藤紫） ==================== -->
       <div class="pt-4 space-y-4">
         <div class="flex items-center gap-2.5">
           <span class="text-2xl">🚀</span>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-800">點擊進入四大口語學習與示範空間</h2>
+          <h2 class="text-xl sm:text-2xl font-black text-ink">點擊進入四大口語學習與示範空間</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- 空間按鈕 1 -->
-          <button onclick="switchSpace('space1')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-coral-500 to-rose-600 text-white shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px] border-2 border-rose-300/40">
+          <!-- 空間按鈕 1：櫻花粉系 (Sakura Pink) -->
+          <button onclick="switchSpace('space1')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-[#FAD4E0] to-[#FCE9F0] text-[#6B273D] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px] border-2 border-[#F4BFCF]">
             <div class="flex items-center justify-between w-full">
-              <span class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-2xl">🎤</span>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/20">第一部分</span>
+              <span class="w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#F5C6D6] flex items-center justify-center text-2xl shadow-sm">🎤</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/85 text-[#7A2E46] border border-[#F5B8CB]">第一部分</span>
             </div>
             <div class="mt-5">
               <h3 class="text-xl font-black tracking-tight group-hover:underline">首輪發言技巧與示範</h3>
-              <p class="text-xs sm:text-sm text-rose-100 mt-1.5 font-medium">三段式結構拆解、四大核心技巧與三項活動完整發言示例</p>
+              <p class="text-xs sm:text-sm text-[#7D354A] mt-1.5 font-medium">三段式結構拆解、四大核心技巧與三項活動完整發言示例</p>
             </div>
-            <div class="mt-4 text-xs font-bold flex items-center gap-1 text-amber-200">
+            <div class="mt-4 text-xs font-extrabold flex items-center gap-1 text-[#8C2F4D]">
               <span>點擊進入學習</span><span class="group-hover:translate-x-1 transition-transform">→</span>
             </div>
           </button>
 
-          <!-- 空間按鈕 2 -->
-          <button onclick="switchSpace('space2')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px] border-2 border-amber-300/40">
+          <!-- 空間按鈕 2：奶杏鵝黃系 (Anzu / Custard Cream) -->
+          <button onclick="switchSpace('space2')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-[#FDE3B2] to-[#FFF1D4] text-[#6E4314] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px] border-2 border-[#F5CE89]">
             <div class="flex items-center justify-between w-full">
-              <span class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-2xl">💬</span>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/20">第二部分</span>
+              <span class="w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#F6D598] flex items-center justify-center text-2xl shadow-sm">💬</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/85 text-[#7C4A15] border border-[#F6CF8E]">第二部分</span>
             </div>
             <div class="mt-5">
               <h3 class="text-xl font-black tracking-tight group-hover:underline">自由討論技巧與示範</h3>
-              <p class="text-xs sm:text-sm text-amber-100 mt-1.5 font-medium">中段小結、靈活回應、能言善道與歸納總結策略公式</p>
+              <p class="text-xs sm:text-sm text-[#80501B] mt-1.5 font-medium">中段小結、靈活回應、能言善道與歸納總結策略公式</p>
             </div>
-            <div class="mt-4 text-xs font-bold flex items-center gap-1 text-yellow-100">
+            <div class="mt-4 text-xs font-extrabold flex items-center gap-1 text-[#8A5214]">
               <span>點擊進入學習</span><span class="group-hover:translate-x-1 transition-transform">→</span>
             </div>
           </button>
 
-          <!-- 空間按鈕 3 -->
-          <button onclick="switchSpace('space3')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-lake-600 to-teal-700 text-white shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px] border-2 border-teal-300/40">
+          <!-- 空間按鈕 3：若草抹茶粉綠系 (Wakakusa / Matcha Pastel) -->
+          <button onclick="switchSpace('space3')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-[#C6EBD8] to-[#E2F6EC] text-[#1D543F] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px] border-2 border-[#ADE0C5]">
             <div class="flex items-center justify-between w-full">
-              <span class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-2xl">🔍</span>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/20">第三部分</span>
+              <span class="w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#B2E2C9] flex items-center justify-center text-2xl shadow-sm">🔍</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/85 text-[#1F5743] border border-[#AEE0C6]">第三部分</span>
             </div>
             <div class="mt-5">
               <h3 class="text-xl font-black tracking-tight group-hover:underline">深入解釋技巧與示範</h3>
-              <p class="text-xs sm:text-sm text-teal-100 mt-1.5 font-medium">「過程導向」三步公式、45秒計時器與5輪角色深度對話</p>
+              <p class="text-xs sm:text-sm text-[#28634C] mt-1.5 font-medium">「過程導向」三步公式、45秒計時器與5輪角色深度對話</p>
             </div>
-            <div class="mt-4 text-xs font-bold flex items-center gap-1 text-emerald-200">
+            <div class="mt-4 text-xs font-extrabold flex items-center gap-1 text-[#1B5E44]">
               <span>點擊進入學習</span><span class="group-hover:translate-x-1 transition-transform">→</span>
             </div>
           </button>
 
-          <!-- 空間按鈕 4 -->
-          <button onclick="switchSpace('space4')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-gem-600 to-indigo-700 text-white shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px] border-2 border-blue-300/40">
+          <!-- 空間按鈕 4：水色粉藍與藤紫系 (Sora Blue & Fuji Lavender) -->
+          <button onclick="switchSpace('space4')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-[#CFE2FC] via-[#DDE4FD] to-[#EAE0FC] text-[#2D3B73] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px] border-2 border-[#BCCDF8]">
             <div class="flex items-center justify-between w-full">
-              <span class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-2xl">🗣️</span>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/20">實用錦囊</span>
+              <span class="w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#C5D5F8] flex items-center justify-center text-2xl shadow-sm">🗣️</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/85 text-[#31437D] border border-[#BBC9F5]">實用錦囊</span>
             </div>
             <div class="mt-5">
               <h3 class="text-xl font-black tracking-tight group-hover:underline">討論互動短語</h3>
-              <p class="text-xs sm:text-sm text-blue-100 mt-1.5 font-medium">19句常用互動短語、標準普通話拼音、真人感發音與抽卡練習</p>
+              <p class="text-xs sm:text-sm text-[#3E4C85] mt-1.5 font-medium">19句常用互動短語、標準普通話拼音、真人感發音與抽卡練習</p>
             </div>
-            <div class="mt-4 text-xs font-bold flex items-center gap-1 text-sky-200">
+            <div class="mt-4 text-xs font-extrabold flex items-center gap-1 text-[#31437D]">
               <span>點擊進入學習</span><span class="group-hover:translate-x-1 transition-transform">→</span>
             </div>
           </button>
@@ -700,50 +779,50 @@
     </section>
 
     <!-- ===================================================================
-         【空間一：首輪發言技巧與示範】
+         【空間一：首輪發言技巧與示範（櫻花粉主調 × 四色技巧徽章）】
          =================================================================== -->
     <section id="view-space1" class="space-view hidden space-y-6">
       <!-- 空間頂部標題與返回按鈕 -->
-      <div class="bg-gradient-to-r from-coral-600 to-rose-500 rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-wrap items-center justify-between gap-4">
+      <div class="bg-gradient-to-r from-[#FAD4E0] to-[#FCE9F0] rounded-3xl p-6 sm:p-8 text-[#6B273D] border-2 border-[#F4BFCF] shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-1">
-          <span class="text-xs sm:text-sm font-bold bg-white/20 px-3 py-1 rounded-full">第一部分｜小組討論技巧：首輪發言與示例</span>
+          <span class="text-xs sm:text-sm font-bold bg-white/80 text-[#7A2E46] border border-[#F5B8CB] px-3 py-1 rounded-full">第一部分｜小組討論技巧：首輪發言與示例</span>
           <h2 class="text-2xl sm:text-3xl font-black mt-2">🎤 首輪發言技巧與示範</h2>
         </div>
-        <button onclick="switchSpace('home')" class="px-4 py-2.5 rounded-2xl bg-white text-coral-700 hover:bg-rose-50 font-extrabold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+        <button onclick="switchSpace('home')" class="px-4 py-2.5 rounded-2xl bg-white hover:bg-[#FFF5F8] text-[#7A2E46] border border-[#F5B8CB] font-extrabold text-sm sm:text-base shadow-sm transition flex items-center gap-2">
           <span>🏠</span><span>返回首頁</span>
         </button>
       </div>
 
-      <!-- 四大核心技巧徽章 -->
-      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-coral-100">
-        <h3 class="text-sm font-extrabold text-slate-500 uppercase tracking-wider mb-3">✨ 首輪發言四大核心技巧</h3>
+      <!-- 四大核心技巧徽章（櫻粉、奶杏、抹茶綠、水色粉藍四色呈現） -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-[#F5DCE4]">
+        <h3 class="text-sm font-extrabold text-ink-muted uppercase tracking-wider mb-3">✨ 首輪發言四大核心技巧</h3>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-coral-50 border border-coral-200">
-            <span class="w-9 h-9 rounded-xl bg-coral-600 text-white flex items-center justify-center font-black shrink-0">1</span>
+          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#FFF5F8] border border-[#F5C6D6]">
+            <span class="w-9 h-9 rounded-xl bg-[#E5839E] text-white flex items-center justify-center font-black shrink-0">1</span>
             <div>
-              <div class="font-black text-coral-800 text-base">緊扣主題</div>
-              <div class="text-xs text-slate-600">回應「服務居民、送上關心」</div>
+              <div class="font-black text-[#6B273D] text-base">緊扣主題</div>
+              <div class="text-xs text-ink-muted">回應「服務居民、送上關心」</div>
             </div>
           </div>
-          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
-            <span class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center font-black shrink-0">2</span>
+          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#FFFAF0] border border-[#F6D598]">
+            <span class="w-9 h-9 rounded-xl bg-[#E09B42] text-white flex items-center justify-center font-black shrink-0">2</span>
             <div>
-              <div class="font-black text-amber-900 text-base">拓展核心內容</div>
-              <div class="text-xs text-slate-600">結合時間、人數、詳情展開</div>
+              <div class="font-black text-[#6E4314] text-base">拓展核心內容</div>
+              <div class="text-xs text-ink-muted">結合時間、人數、詳情展開</div>
             </div>
           </div>
-          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-lake-50 border border-teal-200">
-            <span class="w-9 h-9 rounded-xl bg-lake-600 text-white flex items-center justify-center font-black shrink-0">3</span>
+          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F2FBF6] border border-[#B2E2C9]">
+            <span class="w-9 h-9 rounded-xl bg-[#4EA37D] text-white flex items-center justify-center font-black shrink-0">3</span>
             <div>
-              <div class="font-black text-lake-800 text-base">多角度分析</div>
-              <div class="text-xs text-slate-600">兼顧氣氛、安全、人手與資源</div>
+              <div class="font-black text-[#1D543F] text-base">多角度分析</div>
+              <div class="text-xs text-ink-muted">兼顧氣氛、安全、人手與資源</div>
             </div>
           </div>
-          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-gem-50 border border-blue-200">
-            <span class="w-9 h-9 rounded-xl bg-gem-600 text-white flex items-center justify-center font-black shrink-0">4</span>
+          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F2F6FE] border border-[#C5D5F8]">
+            <span class="w-9 h-9 rounded-xl bg-[#6482D4] text-white flex items-center justify-center font-black shrink-0">4</span>
             <div>
-              <div class="font-black text-gem-800 text-base">善於舉例</div>
-              <div class="text-xs text-slate-600">引用生活常識或新聞實況佐證</div>
+              <div class="font-black text-[#2B3F70] text-base">善於舉例</div>
+              <div class="text-xs text-ink-muted">引用生活常識或新聞實況佐證</div>
             </div>
           </div>
         </div>
@@ -757,25 +836,25 @@
     </section>
 
     <!-- ===================================================================
-         【空間二：自由討論技巧與示範】
+         【空間二：自由討論技巧與示範（奶杏鵝黃主調 × 多彩情境徽章）】
          =================================================================== -->
     <section id="view-space2" class="space-view hidden space-y-6">
       <!-- 空間頂部標題與返回按鈕 -->
-      <div class="bg-gradient-to-r from-amber-500 to-orange-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-wrap items-center justify-between gap-4">
+      <div class="bg-gradient-to-r from-[#FDE3B2] to-[#FFF1D4] rounded-3xl p-6 sm:p-8 text-[#6E4314] border-2 border-[#F5CE89] shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-1">
-          <span class="text-xs sm:text-sm font-bold bg-white/20 px-3 py-1 rounded-full">第二部分｜小組討論技巧：自由討論策略與示例</span>
+          <span class="text-xs sm:text-sm font-bold bg-white/80 text-[#7C4A15] border border-[#F6CF8E] px-3 py-1 rounded-full">第二部分｜小組討論技巧：自由討論策略與示例</span>
           <h2 class="text-2xl sm:text-3xl font-black mt-2">💬 自由討論技巧與示範</h2>
         </div>
-        <button onclick="switchSpace('home')" class="px-4 py-2.5 rounded-2xl bg-white text-amber-800 hover:bg-amber-50 font-extrabold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+        <button onclick="switchSpace('home')" class="px-4 py-2.5 rounded-2xl bg-white hover:bg-[#FFFAF0] text-[#7C4A15] border border-[#F6CF8E] font-extrabold text-sm sm:text-base shadow-sm transition flex items-center gap-2">
           <span>🏠</span><span>返回首頁</span>
         </button>
       </div>
 
       <!-- 子分類標籤與「顯示／隱藏技巧批註與策略公式」開關 -->
-      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border border-amber-200 flex flex-wrap items-center justify-between gap-4">
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border-2 border-[#F6DFB8] flex flex-wrap items-center justify-between gap-4">
         <div class="flex flex-wrap gap-2" id="space2Tabs" role="tablist"></div>
 
-        <button id="toggleAnnotationBtn" onclick="toggleAnnotations()" class="px-4 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-extrabold text-xs sm:text-sm transition flex items-center gap-2 shadow-sm">
+        <button id="toggleAnnotationBtn" onclick="toggleAnnotations()" class="px-4 py-2 rounded-2xl bg-[#F6F3FD] hover:bg-[#EAE2FC] text-[#43317A] border border-[#CBBBF7] font-extrabold text-xs sm:text-sm transition flex items-center gap-2 shadow-sm">
           <span>✨</span><span id="toggleAnnotationText">隱藏技巧批註與策略公式</span>
         </button>
       </div>
@@ -785,16 +864,16 @@
     </section>
 
     <!-- ===================================================================
-         【空間三：深入解釋技巧與示範】
+         【空間三：深入解釋技巧與示範（若草抹茶綠主調 × 三色角色對話）】
          =================================================================== -->
     <section id="view-space3" class="space-view hidden space-y-6">
       <!-- 空間頂部標題與返回按鈕 -->
-      <div class="bg-gradient-to-r from-lake-600 to-teal-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-wrap items-center justify-between gap-4">
+      <div class="bg-gradient-to-r from-[#C6EBD8] to-[#E2F6EC] rounded-3xl p-6 sm:p-8 text-[#1D543F] border-2 border-[#ADE0C5] shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-1">
-          <span class="text-xs sm:text-sm font-bold bg-white/20 px-3 py-1 rounded-full">第三部分｜「過程導向」深度討論解析與 40–50 秒互動對話示範</span>
+          <span class="text-xs sm:text-sm font-bold bg-white/80 text-[#1F5743] border border-[#AEE0C6] px-3 py-1 rounded-full">第三部分｜「過程導向」深度討論解析與 40–50 秒互動對話示範</span>
           <h2 class="text-2xl sm:text-3xl font-black mt-2">🔍 深入解釋技巧與示範</h2>
         </div>
-        <button onclick="switchSpace('home')" class="px-4 py-2.5 rounded-2xl bg-white text-lake-700 hover:bg-teal-50 font-extrabold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+        <button onclick="switchSpace('home')" class="px-4 py-2.5 rounded-2xl bg-white hover:bg-[#F2FBF6] text-[#1D543F] border border-[#AEE0C6] font-extrabold text-sm sm:text-base shadow-sm transition flex items-center gap-2">
           <span>🏠</span><span>返回首頁</span>
         </button>
       </div>
@@ -802,82 +881,82 @@
       <!-- 💡 課堂引導口訣 ＋ 45秒計時器雙欄區 -->
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
         <!-- 左側：課堂引導口訣卡片 -->
-        <div class="xl:col-span-8 bg-white rounded-3xl p-6 shadow-md border-2 border-teal-200 space-y-5">
+        <div class="xl:col-span-8 bg-white rounded-3xl p-6 shadow-sm border-2 border-[#CBEBD9] space-y-5">
           <div class="flex items-center gap-2.5">
             <span class="text-2xl">💡</span>
-            <h3 class="text-lg sm:text-xl font-black text-slate-800">課堂引導口訣：如何把「空泛概念」轉化為「具體過程」？</h3>
+            <h3 class="text-lg sm:text-xl font-black text-ink">課堂引導口訣：如何把「空泛概念」轉化為「具體過程」？</h3>
           </div>
 
-          <!-- 發言三步公式 -->
-          <div class="bg-gradient-to-r from-teal-50 via-emerald-50 to-amber-50 rounded-2xl p-4 border border-teal-200">
-            <div class="text-xs font-extrabold text-lake-700 uppercase tracking-wider mb-2">📐 發言三步公式</div>
+          <!-- 發言三步公式（櫻粉 ＋ 奶杏 ＋ 抹茶綠） -->
+          <div class="bg-gradient-to-r from-[#FFF5F8] via-[#FFFAF0] to-[#F2FBF6] rounded-2xl p-4 border border-[#CBEBD9]">
+            <div class="text-xs font-extrabold text-[#1F5743] uppercase tracking-wider mb-2">📐 發言三步公式</div>
             <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-bold">
-              <span class="px-3 py-1.5 rounded-xl bg-white text-coral-700 border border-coral-200 shadow-sm">「點出活動細節」</span>
-              <span class="text-lake-700 font-black text-lg">＋</span>
-              <span class="px-3 py-1.5 rounded-xl bg-white text-amber-800 border border-amber-200 shadow-sm">「描述具體動作／現場畫面（義工做什麼、居民有什麼反應）」</span>
-              <span class="text-lake-700 font-black text-lg">＋</span>
-              <span class="px-3 py-1.5 rounded-xl bg-white text-lake-700 border border-teal-200 shadow-sm">「扣緊題目目標（這樣就服務了居民、送上了新年關心）」</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white text-[#6B273D] border border-[#F5C6D6] shadow-sm">「點出活動細節」</span>
+              <span class="text-[#4BA37B] font-black text-lg">＋</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white text-[#6E4314] border border-[#F6D598] shadow-sm">「描述具體動作／現場畫面（義工做什麼、居民有什麼反應）」</span>
+              <span class="text-[#4BA37B] font-black text-lg">＋</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white text-[#1D543F] border border-[#B2E2C9] shadow-sm">「扣緊題目目標（這樣就服務了居民、送上了新年關心）」</span>
             </div>
           </div>
 
           <!-- 空泛 vs 深度 左右對比卡片 -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div id="compare-vague" class="rounded-2xl p-4 bg-rose-50/70 border border-rose-200 flex flex-col justify-between gap-3">
+            <div id="compare-vague" class="rounded-2xl p-4 bg-[#FFF5F6] border border-[#F5C6D0] flex flex-col justify-between gap-3">
               <div>
                 <div class="flex items-center justify-between mb-2">
-                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-200/80 text-rose-900 text-xs font-extrabold">❌ 空泛說法</span>
-                  <button onclick="speakText('長者家居探訪可以關心獨居老人。', 'compare-vague')" class="text-xs font-bold text-rose-700 hover:underline flex items-center gap-1">🔊 試聽</button>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FCE4EC] text-[#7A2E46] border border-[#F5B8CB] text-xs font-extrabold">❌ 空泛說法</span>
+                  <button onclick="speakText('長者家居探訪可以關心獨居老人。', 'compare-vague')" class="text-xs font-bold text-[#7A2E46] hover:underline flex items-center gap-1">🔊 試聽</button>
                 </div>
-                <p class="speech-text text-slate-700 font-medium leading-relaxed">
+                <p class="speech-text text-ink font-medium leading-relaxed">
                   「長者家居探訪可以關心獨居老人。」
                 </p>
               </div>
-              <p class="text-xs text-rose-700 font-semibold">⚠️ 只有結論，缺乏畫面與細節支撐，說服力較弱。</p>
+              <p class="text-xs text-[#8C334D] font-semibold">⚠️ 只有結論，缺乏畫面與細節支撐，說服力較弱。</p>
             </div>
 
-            <div id="compare-deep" class="rounded-2xl p-4 bg-emerald-50/80 border-2 border-emerald-300 flex flex-col justify-between gap-3">
+            <div id="compare-deep" class="rounded-2xl p-4 bg-[#F0FBF5] border-2 border-[#9AD6B7] flex flex-col justify-between gap-3">
               <div>
                 <div class="flex items-center justify-between mb-2">
-                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold">✅ 深度說法</span>
-                  <button onclick="speakText('探訪時，義工兩人一組上門，一人踩穩椅子幫行動不便的老人家把春聯貼正，另一人替他量血壓並叮囑天冷添衣，這種面對面的貼心照料，正正把新年關心送到了老人心坎裡。', 'compare-deep')" class="text-xs font-bold text-emerald-800 hover:underline flex items-center gap-1">🔊 朗讀示範</button>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#C8ECD9] text-[#1D543F] border border-[#88CCA9] text-xs font-extrabold">✅ 深度說法</span>
+                  <button onclick="speakText('探訪時，義工兩人一組上門，一人踩穩椅子幫行動不便的老人家把春聯貼正，另一人替他量血壓並叮囑天冷添衣，這種面對面的貼心照料，正正把新年關心送到了老人心坎裡。', 'compare-deep')" class="text-xs font-bold text-[#1D543F] hover:underline flex items-center gap-1">🔊 朗讀示範</button>
                 </div>
-                <p class="speech-text text-slate-800 font-semibold leading-relaxed">
+                <p class="speech-text text-ink font-semibold leading-relaxed">
                   「探訪時，義工兩人一組上門，一人踩穩椅子幫行動不便的老人家把春聯貼正，另一人替他量血壓並叮囑天冷添衣，這種面對面的貼心照料，正正把新年關心送到了老人心坎裡。」
                 </p>
               </div>
-              <p class="text-xs text-emerald-800 font-semibold">🌟 具體描繪分工動作與互動溫度，自然扣緊中心目標！</p>
+              <p class="text-xs text-[#1D543F] font-semibold">🌟 具體描繪分工動作與互動溫度，自然扣緊中心目標！</p>
             </div>
           </div>
         </div>
 
         <!-- 右側：⏱️ 45秒深度發言練習計時器 -->
-        <div class="xl:col-span-4 bg-white rounded-3xl p-6 shadow-md border-2 border-amber-200 flex flex-col justify-between">
+        <div class="xl:col-span-4 bg-white rounded-3xl p-6 shadow-sm border-2 border-[#F6D598] flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <h3 class="text-lg font-black text-slate-800 flex items-center gap-2">
+              <h3 class="text-lg font-black text-ink flex items-center gap-2">
                 <span>⏱️</span><span>45秒深度發言練習計時器</span>
               </h3>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">黃金區間 40–50秒</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0D4] text-[#6E4314] border border-[#F6CF8E]">黃金區間 40–50秒</span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-600">課堂練習時點擊開始，嘗試運用「三步公式」完成一段 40–50 秒的具體過程發言！</p>
+            <p class="text-xs sm:text-sm text-ink-muted">課堂練習時點擊開始，嘗試運用「三步公式」完成一段 40–50 秒的具體過程發言！</p>
           </div>
 
           <div class="my-5 text-center space-y-3">
-            <div id="timerDisplay" class="text-5xl font-black font-pinyin tracking-tight text-slate-800">00.0<span class="text-xl font-bold text-slate-400 ml-1">秒</span></div>
+            <div id="timerDisplay" class="text-5xl font-black font-pinyin tracking-tight text-ink">00.0<span class="text-xl font-bold text-ink-light ml-1">秒</span></div>
             <!-- 進度條（標示 40–50 秒黃金區間） -->
-            <div class="relative w-full h-4 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+            <div class="relative w-full h-4 bg-[#F7F5F8] rounded-full overflow-hidden border border-[#E5DFE8]">
               <!-- 40s-50s 黃金區標記 (66.6% - 83.3% of 60s) -->
-              <div class="absolute top-0 bottom-0 left-[66.6%] width-[16.7%] w-[16.7%] bg-emerald-200/70 border-x border-emerald-400" title="40–50秒黃金目標區"></div>
-              <div id="timerBar" class="h-full bg-gradient-to-r from-amber-400 to-coral-500 transition-all duration-100 rounded-full" style="width: 0%"></div>
+              <div class="absolute top-0 bottom-0 left-[66.6%] w-[16.7%] bg-[#C8ECD9]/85 border-x border-[#4BA37B]" title="40–50秒黃金目標區"></div>
+              <div id="timerBar" class="h-full bg-gradient-to-r from-[#F9D59B] via-[#F4A6BC] to-[#7CCBA6] transition-all duration-100 rounded-full" style="width: 0%"></div>
             </div>
-            <div id="timerFeedback" class="text-xs sm:text-sm font-bold text-slate-500 min-h-[1.25rem]">準備就緒：目標發言時間為 40 至 50 秒</div>
+            <div id="timerFeedback" class="text-xs sm:text-sm font-bold text-ink-muted min-h-[1.25rem]">準備就緒：目標發言時間為 40 至 50 秒</div>
           </div>
 
           <div class="grid grid-cols-2 gap-2.5">
-            <button id="timerStartBtn" onclick="togglePracticeTimer()" class="py-2.5 px-4 rounded-2xl bg-lake-600 hover:bg-lake-700 text-white font-extrabold text-sm shadow-sm transition">
+            <button id="timerStartBtn" onclick="togglePracticeTimer()" class="py-2.5 px-4 rounded-2xl bg-[#C8ECD9] hover:bg-[#B2E2C9] text-[#1D543F] border border-[#8FD1B0] font-extrabold text-sm shadow-sm transition">
               ▶️ 開始計時
             </button>
-            <button onclick="resetPracticeTimer()" class="py-2.5 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm transition">
+            <button onclick="resetPracticeTimer()" class="py-2.5 px-4 rounded-2xl bg-[#FFF5F8] hover:bg-[#FCE4EC] text-[#7A2E46] border border-[#F5C6D6] font-extrabold text-sm transition">
               🔄 重設
             </button>
           </div>
@@ -885,9 +964,9 @@
       </div>
 
       <!-- 三個活動深度對話分頁切換 -->
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-3xl shadow-md border border-teal-100">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-3xl shadow-sm border-2 border-[#D4EDE0]">
         <div class="flex flex-wrap gap-2" id="space3Tabs" role="tablist"></div>
-        <button id="playAllDialogueBtn" onclick="playCurrentDialogueSequence()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-lake-600 to-gem-600 hover:opacity-95 text-white font-extrabold text-sm shadow-md transition flex items-center gap-2">
+        <button id="playAllDialogueBtn" onclick="playCurrentDialogueSequence()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#C8ECD9] to-[#D4E6FC] hover:opacity-95 text-[#1D4B4E] border border-[#9FD5C4] font-extrabold text-sm shadow-sm transition flex items-center gap-2">
           <span>▶️</span><span>連續播放整組對話 (5輪)</span>
         </button>
       </div>
@@ -897,76 +976,76 @@
     </section>
 
     <!-- ===================================================================
-         【空間四：討論互動短語】
+         【空間四：討論互動短語（水色粉藍 × 藤紫主調，抹茶／奶杏／藤紫三分類）】
          =================================================================== -->
     <section id="view-space4" class="space-view hidden space-y-6">
       <!-- 空間頂部標題與返回按鈕 -->
-      <div class="bg-gradient-to-r from-gem-600 to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-wrap items-center justify-between gap-4">
+      <div class="bg-gradient-to-r from-[#CFE2FC] via-[#DDE4FD] to-[#EAE0FC] rounded-3xl p-6 sm:p-8 text-[#2D3B73] border-2 border-[#BCCDF8] shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-1">
-          <p class="font-pinyin text-xs sm:text-sm font-semibold text-sky-200 tracking-wide">Pǔ tōng huà xiǎo zǔ tǎo lùn: hù dòng duǎn yǔ</p>
+          <p class="font-pinyin text-xs sm:text-sm font-semibold text-[#475696] tracking-wide">Pǔ tōng huà xiǎo zǔ tǎo lùn: hù dòng duǎn yǔ</p>
           <h2 class="text-2xl sm:text-3xl font-black">🗣️ 普通話小組討論：互動短語</h2>
         </div>
-        <button onclick="switchSpace('home')" class="px-4 py-2.5 rounded-2xl bg-white text-gem-700 hover:bg-blue-50 font-extrabold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+        <button onclick="switchSpace('home')" class="px-4 py-2.5 rounded-2xl bg-white hover:bg-[#F2F6FE] text-[#2B3F70] border border-[#BBC9F5] font-extrabold text-sm sm:text-base shadow-sm transition flex items-center gap-2">
           <span>🏠</span><span>返回首頁</span>
         </button>
       </div>
 
       <!-- 篩選與互動工具列 -->
-      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border border-gem-100 flex flex-wrap items-center justify-between gap-3">
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border-2 border-[#DCE5FA] flex flex-wrap items-center justify-between gap-3">
         <!-- 分類篩選按鈕 -->
         <div class="flex flex-wrap gap-2" id="phraseFilterBtns">
-          <button onclick="filterPhrases('all')" data-filter="all" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gem-600 text-white shadow-sm transition">
+          <button onclick="filterPhrases('all')" data-filter="all" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#DCE8FC] text-[#2B3F70] border border-[#ADC4F5] shadow-sm transition">
             全部短語 (19)
           </button>
-          <button onclick="filterPhrases('cat1')" data-filter="cat1" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
+          <button onclick="filterPhrases('cat1')" data-filter="cat1" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#F7F8FA] text-ink border border-transparent hover:bg-[#E0F4EA] hover:text-[#1D543F] hover:border-[#AEE0C6] transition">
             一、贊成與認同 (8)
           </button>
-          <button onclick="filterPhrases('cat2')" data-filter="cat2" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-800 transition">
+          <button onclick="filterPhrases('cat2')" data-filter="cat2" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#F7F8FA] text-ink border border-transparent hover:bg-[#FFF0D4] hover:text-[#6E4314] hover:border-[#F6CF8E] transition">
             二、婉轉不同意或反對 (8)
           </button>
-          <button onclick="filterPhrases('cat3')" data-filter="cat3" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition">
+          <button onclick="filterPhrases('cat3')" data-filter="cat3" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#F7F8FA] text-ink border border-transparent hover:bg-[#EAE2FC] hover:text-[#43317A] hover:border-[#CBBBF7] transition">
             三、補充與深化 (3)
           </button>
         </div>
 
         <!-- 拼音自測開關 ＆ 隨機抽卡口語練習 -->
         <div class="flex flex-wrap items-center gap-2">
-          <button id="togglePinyinBtn" onclick="togglePinyinVisibility()" class="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-gem-700 border border-sky-200 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5">
+          <button id="togglePinyinBtn" onclick="togglePinyinVisibility()" class="px-3.5 py-2 rounded-xl bg-[#F2F6FE] hover:bg-[#E3ECFD] text-[#2B3F70] border border-[#C5D5F8] text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5">
             <span>👁️</span><span id="togglePinyinText">隱藏拼音（自測模式）</span>
           </button>
-          <button onclick="openFlashcardModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-coral-500 to-amber-500 hover:opacity-95 text-white text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-1.5">
+          <button onclick="openFlashcardModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#FAD4E0] via-[#FFF0D4] to-[#DCE8FC] hover:opacity-95 text-[#4A2E4B] border border-[#E8C5D8] text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-1.5">
             <span>🎲</span><span>隨機抽卡口語練習</span>
           </button>
         </div>
       </div>
 
-      <!-- 隨機抽卡練習互動面板（預設收起，點擊展開） -->
-      <div id="flashcardPanel" class="hidden bg-gradient-to-br from-indigo-900 via-gem-700 to-sky-700 text-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-sky-300/40 view-animate">
+      <!-- 隨機抽卡練習互動面板（夢幻水色藤紫櫻粉漸層） -->
+      <div id="flashcardPanel" class="hidden bg-gradient-to-br from-[#E3ECFD] via-[#EDE3FC] to-[#FCE4EE] text-[#332E42] rounded-3xl p-6 sm:p-8 shadow-md border-2 border-[#C9D5F8] view-animate">
         <div class="flex items-center justify-between gap-2 mb-4">
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <span class="text-2xl">🎲</span>
             <h3 class="text-lg sm:text-xl font-black">隨機抽卡口語挑戰</h3>
-            <span id="flashcardCatBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/20">分類</span>
+            <span id="flashcardCatBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/85 text-[#43317A] border border-[#CBBBF7]">分類</span>
           </div>
-          <button onclick="closeFlashcardModal()" class="px-3 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-bold">關閉 ✕</button>
+          <button onclick="closeFlashcardModal()" class="px-3 py-1 rounded-xl bg-white/85 hover:bg-white text-[#332E42] border border-[#C9D5F8] text-xs sm:text-sm font-bold shadow-sm">關閉 ✕</button>
         </div>
 
-        <div id="flashcardBox" class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-inner text-center space-y-4">
-          <p class="text-xs font-bold text-slate-400">請先嘗試自己讀出以下短語，再點擊聽取標準普通話發音：</p>
-          <p id="flashcardPinyin" class="font-pinyin text-base sm:text-xl font-semibold text-gem-600 tracking-wide transition"></p>
-          <p id="flashcardZh" class="text-xl sm:text-3xl font-black text-slate-800 leading-snug"></p>
+        <div id="flashcardBox" class="bg-white text-ink rounded-2xl p-6 sm:p-8 shadow-sm border border-[#E2E6F8] text-center space-y-4">
+          <p class="text-xs font-bold text-ink-muted">請先嘗試自己讀出以下短語，再點擊聽取標準普通話發音：</p>
+          <p id="flashcardPinyin" class="font-pinyin text-base sm:text-xl font-semibold text-[#365399] tracking-wide transition"></p>
+          <p id="flashcardZh" class="text-xl sm:text-3xl font-black text-ink leading-snug"></p>
 
           <div class="pt-3 flex flex-wrap items-center justify-center gap-3">
-            <button onclick="toggleFlashcardPinyinPeek()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+            <button onclick="toggleFlashcardPinyinPeek()" class="px-4 py-2 rounded-xl bg-[#F6F3FD] hover:bg-[#EAE2FC] text-[#43317A] border border-[#CBBBF7] text-sm font-bold transition">
               👁️ 顯示／遮蓋拼音
             </button>
-            <button onclick="speakFlashcard(false)" class="px-5 py-2.5 rounded-xl bg-gem-600 hover:bg-gem-700 text-white text-sm font-extrabold shadow-md transition flex items-center gap-1.5">
+            <button onclick="speakFlashcard(false)" class="px-5 py-2.5 rounded-xl bg-[#DCE8FC] hover:bg-[#C9DBFA] text-[#2B3F70] border border-[#ADC4F5] text-sm font-extrabold shadow-sm transition flex items-center gap-1.5">
               🔊 聽標準普通話發音
             </button>
-            <button onclick="speakFlashcard(true)" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-sm font-bold transition">
+            <button onclick="speakFlashcard(true)" class="px-4 py-2 rounded-xl bg-[#FFF0D4] hover:bg-[#FDE3B2] text-[#6E4314] border border-[#F6CF8E] text-sm font-bold transition">
               🐢 慢速跟讀 (0.75x)
             </button>
-            <button onclick="drawRandomPhrase()" class="px-5 py-2.5 rounded-xl bg-coral-600 hover:bg-coral-700 text-white text-sm font-extrabold shadow-md transition">
+            <button onclick="drawRandomPhrase()" class="px-5 py-2.5 rounded-xl bg-[#FCE4EC] hover:bg-[#F8C8D8] text-[#6B273D] border border-[#EDA4BA] text-sm font-extrabold shadow-sm transition">
               🎲 抽下一張
             </button>
           </div>
@@ -980,13 +1059,13 @@
   </main>
 
   <!-- 底部版權與教學提示列 -->
-  <footer class="mt-12 border-t border-amber-200/70 bg-white/80 py-5 px-4 text-center text-xs sm:text-sm text-slate-500">
-    <p class="font-semibold text-slate-600">普通話小組討論補充練習（一）：選擇義工活動 ‧ 互動口語教學平台</p>
-    <p class="mt-1">💡 課堂小貼士：將 <code class="px-1.5 py-0.5 bg-amber-50 text-coral-700 rounded font-mono">P1.jpg</code>、<code class="px-1.5 py-0.5 bg-amber-50 text-coral-700 rounded font-mono">P2.jpg</code>、<code class="px-1.5 py-0.5 bg-amber-50 text-coral-700 rounded font-mono">P3.jpg</code> 與本網頁檔案放於同一資料夾即可自動載入活動圖片。</p>
+  <footer class="mt-12 border-t border-[#EFE2E6] bg-white/85 py-5 px-4 text-center text-xs sm:text-sm text-ink-muted">
+    <p class="font-semibold text-ink">普通話小組討論補充練習（一）：選擇義工活動 ‧ 互動口語教學平台</p>
+    <p class="mt-1">💡 課堂小貼士：將 <code class="px-1.5 py-0.5 bg-[#FFF5F8] text-[#7A2E46] border border-[#F5C6D6] rounded font-mono">P1.jpg</code>、<code class="px-1.5 py-0.5 bg-[#FFFAF0] text-[#7C4A15] border border-[#F6D598] rounded font-mono">P2.jpg</code>、<code class="px-1.5 py-0.5 bg-[#F2FBF6] text-[#1D543F] border border-[#B2E2C9] rounded font-mono">P3.jpg</code> 與本網頁檔案放於同一資料夾即可自動載入活動圖片。</p>
   </footer>
 
   <!-- 輕量提示訊息框（取代原生 alert） -->
-  <div id="toastMsg" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-xl border border-slate-700 items-center gap-2">
+  <div id="toastMsg" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-[#3B2E35] text-white text-sm font-bold shadow-xl border border-[#F5B8CB] items-center gap-2">
     <span id="toastIcon">✅</span>
     <span id="toastText">提示訊息</span>
   </div>
@@ -1034,7 +1113,7 @@
       {
         id: 's1-ex1',
         tabTitle: '示例一：義務理髮',
-        color: 'coral',
+        color: 'sakura',
         skills: ['緊扣主題', '拓展核心內容'],
         skillsLabel: '運用技巧：緊扣主題、拓展核心內容',
         p1: '關於農曆新年前舉辦的義工活動，我選擇義務理髮。',
@@ -1048,7 +1127,7 @@
       {
         id: 's1-ex2',
         tabTitle: '示例二：探訪復康人士',
-        color: 'sun',
+        color: 'anzu',
         skills: ['拓展核心內容', '多角度分析'],
         skillsLabel: '運用技巧：拓展核心內容、多角度分析',
         p1: '關於農曆新年前舉辦的義工活動，我建議舉辦探訪復康人士。',
@@ -1062,7 +1141,7 @@
       {
         id: 's1-ex3',
         tabTitle: '示例三：長者家居探訪',
-        color: 'lake',
+        color: 'wakakusa',
         skills: ['拓展核心內容', '善於舉例'],
         skillsLabel: '運用技巧：拓展核心內容、善於舉例',
         p1: '關於農曆新年前舉辦的義工活動，我認為長者家居探訪是不錯的選擇。',
@@ -1086,21 +1165,21 @@
           {
             id: 's2-1-1',
             situation: '當有一個活動沒有人選擇時',
-            badgeColor: 'bg-coral-100 text-coral-800 border-coral-200',
+            badgeColor: 'bg-[#FCE4EC] text-[#6B273D] border-[#F5B8CB]',
             rawText: '雖然我們選擇的活動各不相同，但大家在捨棄項目上已經達成共識，就是我們都認為探訪復康人士不是最佳選擇。因此，我建議接下來的時間，集中討論義務理髮和長者家居探訪哪個更好。我認為3號幹事選擇的長者家居探訪雖然貼心，但服務人數只有20人，受惠範圍較窄（指出別項不足之處）；但義務理髮能服務多達50位本區居民，能讓更多居民受惠，影響面更廣（指出同一選擇原則下的自己所選項目的優點）。',
             strategy: '策略：歸納達成的共識(捨棄項目) ＋ 引導討論方向 ＋ 解釋(指出別項不足＋突出己項優點)'
           },
           {
             id: 's2-1-2',
             situation: '當每個活動都有組員選擇時',
-            badgeColor: 'bg-amber-100 text-amber-900 border-amber-200',
+            badgeColor: 'bg-[#FFF0D4] text-[#6E4314] border-[#F6CF8E]',
             rawText: '雖然各位幹事選擇的活動各不相同，有兩位幹事選擇義務理髮，一位幹事選擇探訪復康人士，我和5號幹事則選擇了長者家居探訪，但我認為大家都能在選擇原則上初步達成共識，也就是所選活動都能切實關懷居民、送上新年祝福。接下來，我們再就服務深度和資源運用進一步討論，好嗎？我認為3號幹事選擇的探訪復康人士開支高達2,500元，而且服務對象只限中心院友（指出別項不足之處），受惠層面比較局限；但長者家居探訪開支只需1,500元，又能走進社區照顧最缺乏支援的獨居老人，關懷更為深入（指出同一選擇原則下的自己所選項目的優點）。',
             strategy: '策略：歸納達成的共識(選擇原則) ＋ 引導討論方向 ＋ 解釋(指出別項不足＋突出己項優點)'
           },
           {
             id: 's2-1-3',
             situation: '當全部組員選擇活動一致時',
-            badgeColor: 'bg-lake-100 text-lake-800 border-teal-200',
+            badgeColor: 'bg-[#E0F4EA] text-[#1D543F] border-[#AEE0C6]',
             rawText: '根據剛才的意見，我們都不謀而合地選擇了長者家居探訪，基本達成共識。接下來，我們也討論一下義務理髮和探訪復康人士不適合的原因吧！我認為義務理髮需要聯繫8位義務髮型師，而且採取先到先得的方式，居民排隊等候不太方便（指出棄選項目的不足之處）；但長者家居探訪只需10位義工，兩人一組上門量血壓、貼春聯和送福米，既安全又貼心，最適合作為這次的新年義工活動（指出所選項目的優點）。',
             strategy: '策略：歸納共識 ＋ 引導討論方向 ＋ 解釋(突出己項優點)'
           }
@@ -1115,21 +1194,21 @@
           {
             id: 's2-2-1',
             situation: '同意',
-            badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+            badgeColor: 'bg-[#E0F4EA] text-[#1D543F] border-[#AEE0C6]',
             rawText: '你說得很有道理，長者家居探訪不但開支最低、關懷直接，而且活動還有米商贊助「福米」，在新年前夕有著「豐衣足食」的好兆頭，老人家收到一定特別高興。加上義工上門為他們量血壓、關心身體狀況，氣氛溫馨親切，能切實達到為居民送上新年關心的目的。',
             strategy: '策略：複述相同觀點 ＋ 解釋(補充說明＋提出己項新觀點)'
           },
           {
             id: 's2-2-2',
             situation: '不同意',
-            badgeColor: 'bg-rose-100 text-rose-800 border-rose-200',
+            badgeColor: 'bg-[#FCE4EC] text-[#6B273D] border-[#F5B8CB]',
             rawText: '我對你的看法有所保留。你提到義務理髮能服務50人，受惠人數最多，但活動採取「先到先得、額滿即止」的方式，當天上午9點半就要開始登記。冬天早上天氣寒冷，如果讓體弱的老人家一大早在中心外排隊等候，萬一拿不到名額，反而會讓他們失望甚至著涼，這就與我們送上關心的初衷背道而馳了（指出對方意見中考慮不周的地方）。反觀探訪復康人士不用排隊，大家在室內一起唱賀年歌、做掛飾，既溫馨又安全，關懷效果更理想（提出己項新觀點）。',
             strategy: '策略：表明不贊成 ＋ 解釋(指出不足之處＋提出己項新觀點)'
           },
           {
             id: 's2-2-3',
             situation: '改變立場',
-            badgeColor: 'bg-sky-100 text-sky-800 border-sky-200',
+            badgeColor: 'bg-[#E6ECFC] text-[#2B3F70] border-[#BBC9F5]',
             rawText: '雖然我選擇的探訪復康人士氣氛很熱鬧，但聽了大家的意見後，我發現照顧社區裡最缺乏支援的群體可能更為重要，因為復康中心平時已經有專人照顧院友，而獨居老人過年時家裡冷清，就像大家所說，他們更需要義工上門貼春聯、量血壓和送福米。因此，我願意配合大家，改選長者家居探訪。',
             strategy: '策略：改變原因 ＋ 解釋(歸納活動優點)'
           }
@@ -1144,14 +1223,14 @@
           {
             id: 's2-3-1',
             situation: '舉例說明',
-            badgeColor: 'bg-amber-100 text-amber-900 border-amber-200',
+            badgeColor: 'bg-[#FFF0D4] text-[#6E4314] border-[#F6CF8E]',
             rawText: '基於大家都重視的「切實解決居民困難」這個原則，我非常認同，因為這最能體現社區關懷的價值。就像新聞裡經常報導，不少獨居老人因為行動不便，過年時連登高貼春聯都容易發生危險；很多長者平時缺乏健康意識，家裡也沒有血壓計可以定期檢查；還有一些基層老人平時生活十分節儉，很少添置年貨。所以長者家居探訪包含了貼春聯、量血壓和送福米等貼心服務，是最適合的新年義工活動。',
             strategy: '策略：歸納討論重點(選擇原則) ＋ 解釋(舉例)'
           },
           {
             id: 's2-3-2',
             situation: '比較說明',
-            badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+            badgeColor: 'bg-[#EAE2FC] text-[#43317A] border-[#CBBBF7]',
             rawText: '我發現大家在選擇活動時，都以「把關心送到居民心坎裡」作為考慮依據。在這個選擇原則下，我認為長者家居探訪可能更為恰當，因為我們是兩人一組主動走進獨居老人家中，面對面關心他們的健康與生活起居，非常切合這次舉辦義工活動的目的。相對而言，義務理髮連洗頭和吹乾都不包括，交流時間比較短暫；而探訪復康人士屬於集體活動，在深入照顧個人需要方面也遜色不少。不知道大家是否認同我的看法？',
             strategy: '策略：歸納討論重點(選擇原則) ＋ 解釋(比較優劣)'
           }
@@ -1166,28 +1245,28 @@
           {
             id: 's2-4-1',
             situation: '當選擇活動達成共識時 ｜ 剩餘討論時間：充足（30秒 – 1分）',
-            badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+            badgeColor: 'bg-[#E0F4EA] text-[#1D543F] border-[#AEE0C6]',
             rawText: '大家的意見都很不錯，現在讓我來總結一下。剛才我們都認為長者家居探訪有貼心的上門量血壓、貼春聯服務，還有米商贊助的福米，因此是三個活動中最能讓獨居老人感受到節日溫暖的活動。加上長者家居探訪預算只需1,500元，是三個項目中開支最低的活動，所以最能達到善用資源、為居民送上關心的活動目的。',
             strategy: '策略：總結句 ＋ 歸納優點'
           },
           {
             id: 's2-4-2',
             situation: '當選擇活動達成共識時 ｜ 剩餘討論時間：所剩無幾（少於15秒）',
-            badgeColor: 'bg-teal-100 text-teal-800 border-teal-200',
+            badgeColor: 'bg-[#E6ECFC] text-[#2B3F70] border-[#BBC9F5]',
             rawText: '總而言之，長者家居探訪關懷深入、開支最低，我們就舉辦這個活動吧！',
             strategy: '策略：總結句 ＋ 歸納優點'
           },
           {
             id: 's2-4-3',
             situation: '當選擇活動未能達成共識時 ｜ 剩餘討論時間：充足（30秒 – 1分）',
-            badgeColor: 'bg-amber-100 text-amber-900 border-amber-200',
+            badgeColor: 'bg-[#FFF0D4] text-[#6E4314] border-[#F6CF8E]',
             rawText: '總結來說，雖然我們還沒決定應該舉辦哪個活動，但我們都重視「為區內居民送上新年關懷」這個原則。就像剛才大家所說的，義務理髮能免費幫50位居民剪髮迎新、探訪復康人士能陪院友熱鬧過節，以及長者家居探訪能深入社區照顧獨居老人，三項活動都能切實溫暖社區居民，因而讓我們難以抉擇。那我們就下次開會再討論吧！',
             strategy: '策略：總結句 ＋ 歸納重點'
           },
           {
             id: 's2-4-4',
             situation: '當選擇活動未能達成共識時 ｜ 剩餘討論時間：所剩無幾（少於15秒）',
-            badgeColor: 'bg-rose-100 text-rose-800 border-rose-200',
+            badgeColor: 'bg-[#FCE4EC] text-[#6B273D] border-[#F5B8CB]',
             rawText: '總結來說，每項活動都能為不同群體送上新年關懷，各有獨特之處，那我們還是下次開會再討論吧！',
             strategy: '策略：總結句 ＋ 歸納重點'
           }
@@ -1355,7 +1434,7 @@
         key: 'cat1',
         titleZh: '一、表示贊成與認同的短語',
         titlePy: 'Biǎo shì zàn chéng yǔ rèn tóng de duǎn yǔ',
-        accent: 'emerald',
+        accent: 'matcha',
         items: [
           {
             num: 1,
@@ -1404,7 +1483,7 @@
         key: 'cat2',
         titleZh: '二、婉轉表達不同意或反對的短語',
         titlePy: 'Wǎn zhuǎn biǎo dá bù tóng yì huò fǎn duì de duǎn yǔ',
-        accent: 'amber',
+        accent: 'custard',
         items: [
           {
             num: 9,
@@ -1452,7 +1531,7 @@
         key: 'cat3',
         titleZh: '三、補充與深化說話的短語',
         titlePy: 'Bǔ chōng yǔ shēn huà shuō huà de duǎn yǔ',
-        accent: 'gem',
+        accent: 'fuji',
         items: [
           {
             num: 17,
@@ -1587,9 +1666,9 @@
       document.querySelectorAll('.rate-btn').forEach(btn => {
         const btnRate = parseFloat(btn.getAttribute('data-rate'));
         if (Math.abs(btnRate - rate) < 0.01) {
-          btn.className = 'rate-btn px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-coral-700 shadow-sm';
+          btn.className = 'rate-btn px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-[#7A2E46] shadow-sm';
         } else {
-          btn.className = 'rate-btn px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+          btn.className = 'rate-btn px-2.5 py-1 rounded-lg text-xs font-bold transition text-[#6E6470] hover:text-[#332E38]';
         }
       });
     }
@@ -1780,13 +1859,20 @@
         activeSec.classList.add('view-animate');
       }
 
-      // 更新頂部導覽按鈕樣式
+      // 更新頂部導覽按鈕樣式（日式淡粉彩多色系專屬對應色）
       const activeStyles = {
-        home: 'bg-coral-600 text-white shadow-sm',
-        space1: 'bg-coral-600 text-white shadow-sm',
-        space2: 'bg-amber-500 text-white shadow-sm',
-        space3: 'bg-lake-600 text-white shadow-sm',
-        space4: 'bg-gem-600 text-white shadow-sm'
+        home: 'bg-[#FCE4EC] text-[#7A2E46] border border-[#F5B8CB] shadow-sm',
+        space1: 'bg-[#FCE4EC] text-[#7A2E46] border border-[#F5B8CB] shadow-sm',
+        space2: 'bg-[#FFF0D4] text-[#7C4A15] border border-[#F6CF8E] shadow-sm',
+        space3: 'bg-[#E0F4EA] text-[#1F5743] border border-[#AEE0C6] shadow-sm',
+        space4: 'bg-[#E6ECFC] text-[#31437D] border border-[#BBC9F5] shadow-sm'
+      };
+      const hoverStyles = {
+        home: 'hover:bg-[#FCE4EC] hover:text-[#7A2E46] hover:border-[#F5B8CB]',
+        space1: 'hover:bg-[#FCE4EC] hover:text-[#7A2E46] hover:border-[#F5B8CB]',
+        space2: 'hover:bg-[#FFF0D4] hover:text-[#7C4A15] hover:border-[#F6CF8E]',
+        space3: 'hover:bg-[#E0F4EA] hover:text-[#1F5743] hover:border-[#AEE0C6]',
+        space4: 'hover:bg-[#E6ECFC] hover:text-[#31437D] hover:border-[#BBC9F5]'
       };
 
       document.querySelectorAll('.nav-pill').forEach(btn => {
@@ -1794,7 +1880,7 @@
         if (nav === spaceId) {
           btn.className = `nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 ${activeStyles[spaceId]}`;
         } else {
-          btn.className = 'nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all text-slate-700 hover:bg-amber-50 hover:text-coral-700 flex items-center gap-1.5';
+          btn.className = `nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all text-[#332E38] border border-transparent flex items-center gap-1.5 ${hoverStyles[nav] || ''}`;
         }
       });
 
@@ -1819,14 +1905,14 @@
       const btn = document.getElementById('fontToggleBtn');
       if (btn) {
         btn.className = isLarge
-          ? 'shrink-0 px-3 py-1.5 rounded-xl border border-coral-300 bg-coral-600 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1 shadow-sm'
-          : 'shrink-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs sm:text-sm font-bold text-slate-700 transition flex items-center gap-1';
+          ? 'shrink-0 px-3 py-1.5 rounded-xl border border-[#B39DF2] bg-[#EAE2FC] text-[#372669] text-xs sm:text-sm font-bold transition flex items-center gap-1 shadow-sm'
+          : 'shrink-0 px-3 py-1.5 rounded-xl border border-[#E5DCF2] bg-[#F6F3FD] hover:bg-[#EAE2FC] text-xs sm:text-sm font-bold text-[#43317A] transition flex items-center gap-1';
       }
       showToast('🔍', isLarge ? '已開啟「課堂投影大字模式」' : '已切換回「標準字體模式」');
     }
 
     /* =========================================================================
-       6. 空間一渲染邏輯（首輪發言技巧與示範）
+       6. 空間一渲染邏輯（首輪發言技巧與示範：櫻粉 × 奶杏 × 抹茶綠三色分頁與分段卡片）
        ========================================================================= */
     function renderSpace1() {
       const tabsContainer = document.getElementById('space1Tabs');
@@ -1834,16 +1920,16 @@
       if (!tabsContainer || !contentContainer) return;
 
       const tabColors = {
-        coral: 'bg-coral-600 text-white shadow-md',
-        sun: 'bg-amber-500 text-white shadow-md',
-        lake: 'bg-lake-600 text-white shadow-md'
+        sakura: 'bg-[#FCE4EC] text-[#6B273D] border-2 border-[#EDA4BA] shadow-sm',
+        anzu: 'bg-[#FFF0D4] text-[#6E4314] border-2 border-[#EAB96A] shadow-sm',
+        wakakusa: 'bg-[#E0F4EA] text-[#1D543F] border-2 border-[#8FD1B0] shadow-sm'
       };
 
       tabsContainer.innerHTML = space1Data.map((item, idx) => {
         const isActive = idx === appState.space1Index;
         const cls = isActive
           ? tabColors[item.color]
-          : 'bg-white text-slate-700 border border-slate-200 hover:bg-rose-50';
+          : 'bg-white text-[#332E38] border border-[#E6DCE2] hover:bg-[#FFF5F8]';
         return `
           <button onclick="selectSpace1Tab(${idx})" class="px-5 py-3 rounded-2xl font-black text-sm sm:text-base transition flex items-center gap-2 ${cls}">
             <span>${idx === 0 ? '✂️' : idx === 1 ? '🏮' : '🏡'}</span>
@@ -1853,63 +1939,62 @@
       }).join('');
 
       const ex = space1Data[appState.space1Index];
-      const fullSpeech = `${ex.p1} ${ex.p2Points.join(' ')} ${ex.p3}`;
 
       contentContainer.innerHTML = `
-        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-slate-200/90 space-y-6 view-animate">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border-2 border-[#F3DCE4] space-y-6 view-animate">
           <!-- 頂部技巧標籤與全篇朗讀 -->
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#F5ECEF]">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-3.5 py-1.5 rounded-xl bg-coral-50 text-coral-700 border border-coral-200 font-extrabold text-sm">
+              <span class="px-3.5 py-1.5 rounded-xl bg-[#F6F3FD] text-[#43317A] border border-[#CBBBF7] font-extrabold text-sm">
                 🎯 ${escapeHtml(ex.skillsLabel)}
               </span>
             </div>
-            <button onclick="speakSpace1Full(${appState.space1Index})" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-coral-600 to-amber-500 hover:opacity-95 text-white font-extrabold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+            <button onclick="speakSpace1Full(${appState.space1Index})" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#FAD4E0] via-[#FFF0D4] to-[#E0F4EA] hover:opacity-95 text-[#4A2E38] border border-[#EFC2CF] font-extrabold text-sm sm:text-base shadow-sm transition flex items-center gap-2">
               <span>🔊</span><span>普通話朗讀全篇</span>
             </button>
           </div>
 
-          <!-- 三段式結構卡片 -->
+          <!-- 三段式結構卡片（櫻花粉 ‧ 奶杏鵝黃 ‧ 若草抹茶綠） -->
           <div class="space-y-4">
             <!-- 第一段表明立場 -->
-            <div id="${ex.id}-p1" class="rounded-2xl p-5 bg-rose-50/60 border border-rose-200 transition">
+            <div id="${ex.id}-p1" class="rounded-2xl p-5 bg-[#FFF5F8] border border-[#F5C6D6] transition">
               <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-coral-600 text-white text-xs sm:text-sm font-extrabold">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#FAD4E0] text-[#6B273D] border border-[#EDA4BA] text-xs sm:text-sm font-extrabold">
                   第一段表明立場
                 </span>
-                <button onclick="speakSpace1Part(${appState.space1Index}, 'p1')" class="px-3 py-1 rounded-xl bg-white hover:bg-coral-600 hover:text-white text-coral-700 border border-coral-200 text-xs sm:text-sm font-bold transition shadow-sm">
+                <button onclick="speakSpace1Part(${appState.space1Index}, 'p1')" class="px-3 py-1 rounded-xl bg-white hover:bg-[#FCE4EC] text-[#7A2E46] border border-[#F2B6CA] text-xs sm:text-sm font-bold transition shadow-sm">
                   🔊 分段朗讀
                 </button>
               </div>
-              <p class="speech-text text-slate-800 font-bold text-base sm:text-lg leading-relaxed">${escapeHtml(ex.p1)}</p>
+              <p class="speech-text text-ink font-bold text-base sm:text-lg leading-relaxed">${escapeHtml(ex.p1)}</p>
             </div>
 
             <!-- 第二段解釋理由（兩個觀點＋解釋） -->
-            <div id="${ex.id}-p2" class="rounded-2xl p-5 bg-amber-50/60 border border-amber-200 transition">
+            <div id="${ex.id}-p2" class="rounded-2xl p-5 bg-[#FFFAF0] border border-[#F6D598] transition">
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-500 text-white text-xs sm:text-sm font-extrabold">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#FDE4B4] text-[#6E4314] border border-[#EAB96A] text-xs sm:text-sm font-extrabold">
                   第二段解釋理由（兩個觀點＋解釋）
                 </span>
-                <button onclick="speakSpace1Part(${appState.space1Index}, 'p2')" class="px-3 py-1 rounded-xl bg-white hover:bg-amber-500 hover:text-white text-amber-800 border border-amber-300 text-xs sm:text-sm font-bold transition shadow-sm">
+                <button onclick="speakSpace1Part(${appState.space1Index}, 'p2')" class="px-3 py-1 rounded-xl bg-white hover:bg-[#FFF0D4] text-[#7C4A15] border border-[#F0C67D] text-xs sm:text-sm font-bold transition shadow-sm">
                   🔊 分段朗讀
                 </button>
               </div>
-              <div class="space-y-3 speech-text text-slate-800 font-medium text-base sm:text-lg leading-relaxed">
+              <div class="space-y-3 speech-text text-ink font-medium text-base sm:text-lg leading-relaxed">
                 ${ex.p2Points.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
               </div>
             </div>
 
             <!-- 第三段總結歸納 -->
-            <div id="${ex.id}-p3" class="rounded-2xl p-5 bg-lake-50/60 border border-teal-200 transition">
+            <div id="${ex.id}-p3" class="rounded-2xl p-5 bg-[#F2FBF6] border border-[#B2E2C9] transition">
               <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-lake-600 text-white text-xs sm:text-sm font-extrabold">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#C8ECD9] text-[#1D543F] border border-[#8FD1B0] text-xs sm:text-sm font-extrabold">
                   第三段總結歸納
                 </span>
-                <button onclick="speakSpace1Part(${appState.space1Index}, 'p3')" class="px-3 py-1 rounded-xl bg-white hover:bg-lake-600 hover:text-white text-lake-700 border border-teal-200 text-xs sm:text-sm font-bold transition shadow-sm">
+                <button onclick="speakSpace1Part(${appState.space1Index}, 'p3')" class="px-3 py-1 rounded-xl bg-white hover:bg-[#E0F4EA] text-[#1D543F] border border-[#9AD6B7] text-xs sm:text-sm font-bold transition shadow-sm">
                   🔊 分段朗讀
                 </button>
               </div>
-              <p class="speech-text text-slate-800 font-bold text-base sm:text-lg leading-relaxed">${escapeHtml(ex.p3)}</p>
+              <p class="speech-text text-ink font-bold text-base sm:text-lg leading-relaxed">${escapeHtml(ex.p3)}</p>
             </div>
           </div>
         </div>
@@ -1945,10 +2030,10 @@
        ========================================================================= */
     function formatAnnotatedText(rawText, showAnnotations) {
       const escaped = escapeHtml(rawText);
-      // 將括號內批註（指出... / 提出...）轉為彩色醒目標籤或隱藏
+      // 將括號內批註（指出... / 提出...）轉為柔和奶杏粉彩醒目標籤或隱藏
       return escaped.replace(/（(指出[^）]+|提出[^）]+)）/g, (match, inner) => {
         if (!showAnnotations) return '';
-        return `<span class="inline-flex items-center mx-1 px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-extrabold bg-amber-100 text-amber-900 border border-amber-300 align-middle shadow-sm">💡 ${inner}</span>`;
+        return `<span class="inline-flex items-center mx-1 px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-extrabold bg-[#FFF3D9] text-[#6E4314] border border-[#F2C982] align-middle shadow-sm">💡 ${inner}</span>`;
       });
     }
 
@@ -1960,8 +2045,8 @@
       tabsContainer.innerHTML = space2Data.map((cat, idx) => {
         const isActive = idx === appState.space2Index;
         const cls = isActive
-          ? 'bg-amber-500 text-white shadow-md'
-          : 'bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-800';
+          ? 'bg-[#FFF0D4] text-[#6E4314] border border-[#EAB96A] shadow-sm'
+          : 'bg-[#FAF7F2] text-[#332E38] border border-transparent hover:bg-[#FFF5E2] hover:text-[#6E4314]';
         return `
           <button onclick="selectSpace2Tab(${idx})" class="px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition ${cls}">
             ${escapeHtml(cat.tabName)}
@@ -1972,31 +2057,31 @@
       const currentSkill = space2Data[appState.space2Index];
 
       contentContainer.innerHTML = `
-        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-amber-200/80 space-y-6 view-animate">
-          <div class="border-b border-amber-100 pb-4">
-            <h3 class="text-xl sm:text-2xl font-black text-slate-800">${escapeHtml(currentSkill.fullTitle)}</h3>
-            <p class="text-sm text-slate-500 font-semibold mt-1">📌 ${escapeHtml(currentSkill.subHint)}</p>
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border-2 border-[#F6DFB8] space-y-6 view-animate">
+          <div class="border-b border-[#F7EBD6] pb-4">
+            <h3 class="text-xl sm:text-2xl font-black text-ink">${escapeHtml(currentSkill.fullTitle)}</h3>
+            <p class="text-sm text-ink-muted font-semibold mt-1">📌 ${escapeHtml(currentSkill.subHint)}</p>
           </div>
 
           <div class="space-y-5">
             ${currentSkill.items.map(item => `
-              <div id="${item.id}" class="rounded-2xl p-5 sm:p-6 bg-cream border border-slate-200 hover:border-amber-300 transition space-y-4 shadow-sm">
+              <div id="${item.id}" class="rounded-2xl p-5 sm:p-6 bg-[#FFFDF9] border border-[#EDE3DA] hover:border-[#EAB96A] transition space-y-4 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="px-3.5 py-1 rounded-xl border text-sm font-black ${item.badgeColor}">
                     ${escapeHtml(item.situation)}
                   </span>
-                  <button onclick="speakSpace2Item('${currentSkill.id}', '${item.id}')" class="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-1.5">
+                  <button onclick="speakSpace2Item('${currentSkill.id}', '${item.id}')" class="px-4 py-1.5 rounded-xl bg-[#FDE4B4] hover:bg-[#F9D693] text-[#6E4314] border border-[#EAB96A] text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-1.5">
                     <span>🔊</span><span>普通話朗讀示範</span>
                   </button>
                 </div>
 
-                <p class="speech-text text-slate-800 text-base sm:text-lg leading-relaxed font-medium">
+                <p class="speech-text text-ink text-base sm:text-lg leading-relaxed font-medium">
                   ${formatAnnotatedText(item.rawText, appState.showAnnotations)}
                 </p>
 
                 ${appState.showAnnotations ? `
-                  <div class="pt-2 border-t border-amber-200/60 flex flex-wrap items-center gap-2">
-                    <span class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-gem-50 to-indigo-50 text-gem-800 border border-gem-200 text-xs sm:text-sm font-extrabold">
+                  <div class="pt-2 border-t border-[#F2EAE0] flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#EEF3FE] to-[#F3EEFD] text-[#35407A] border border-[#C6D2F7] text-xs sm:text-sm font-extrabold">
                       🧭 [${escapeHtml(item.strategy)}]
                     </span>
                   </div>
@@ -2041,11 +2126,17 @@
       const contentContainer = document.getElementById('space3Content');
       if (!tabsContainer || !contentContainer) return;
 
+      const optTabActiveStyles = [
+        'bg-[#FCE4EC] text-[#6B273D] border border-[#EDA4BA] shadow-sm',
+        'bg-[#FFF0D4] text-[#6E4314] border border-[#EAB96A] shadow-sm',
+        'bg-[#E0F4EA] text-[#1D543F] border border-[#8FD1B0] shadow-sm'
+      ];
+
       tabsContainer.innerHTML = space3Data.map((opt, idx) => {
         const isActive = idx === appState.space3Index;
         const cls = isActive
-          ? 'bg-lake-600 text-white shadow-md'
-          : 'bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-lake-700';
+          ? optTabActiveStyles[idx]
+          : 'bg-[#F5F9F7] text-[#332E38] border border-transparent hover:bg-[#E6F6EE] hover:text-[#1D543F]';
         return `
           <button onclick="selectSpace3Tab(${idx})" class="px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition ${cls}">
             ${escapeHtml(opt.tabName)}
@@ -2055,46 +2146,46 @@
 
       const opt = space3Data[appState.space3Index];
 
-      // 角色視覺配色
+      // 角色視覺配色（日式多色粉彩：幹事 A 櫻花粉、幹事 B 若草抹茶綠、幹事 C 奶杏鵝黃）
       const roleTheme = {
         A: {
-          avatarBg: 'bg-gradient-to-br from-coral-500 to-rose-600',
-          badge: 'bg-coral-100 text-coral-800 border-coral-200',
-          cardBorder: 'border-coral-200',
+          avatarBg: 'bg-gradient-to-br from-[#FAD4E0] to-[#FCE9F0] text-[#6B273D] border border-[#F2B6CA]',
+          badge: 'bg-[#FFF5F8] text-[#6B273D] border-[#F5C6D6]',
+          cardBorder: 'border-[#F5C6D6]',
           icon: '🧑‍💼'
         },
         B: {
-          avatarBg: 'bg-gradient-to-br from-lake-500 to-teal-600',
-          badge: 'bg-lake-100 text-lake-800 border-teal-200',
-          cardBorder: 'border-teal-200',
+          avatarBg: 'bg-gradient-to-br from-[#C8ECD9] to-[#E3F7EC] text-[#1D543F] border border-[#9AD6B7]',
+          badge: 'bg-[#F2FBF6] text-[#1D543F] border-[#B2E2C9]',
+          cardBorder: 'border-[#B2E2C9]',
           icon: '👩‍💼'
         },
         C: {
-          avatarBg: 'bg-gradient-to-br from-amber-500 to-orange-600',
-          badge: 'bg-amber-100 text-amber-900 border-amber-200',
-          cardBorder: 'border-amber-200',
+          avatarBg: 'bg-gradient-to-br from-[#FDE4B4] to-[#FFF2D6] text-[#6E4314] border border-[#F0C67D]',
+          badge: 'bg-[#FFFAF0] text-[#6E4314] border-[#F6D598]',
+          cardBorder: 'border-[#F6D598]',
           icon: '🧑‍🏫'
         }
       };
 
       contentContainer.innerHTML = `
-        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-teal-200 space-y-6 view-animate">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border-2 border-[#CBEBD9] space-y-6 view-animate">
           <!-- 選項基本資料、活動詳情與重點提示 -->
-          <div class="space-y-3 bg-gradient-to-br from-teal-50/80 to-amber-50/50 p-5 rounded-2xl border border-teal-200">
-            <h3 class="text-xl sm:text-2xl font-black text-slate-800">${escapeHtml(opt.fullTitle)}</h3>
-            <div class="text-sm sm:text-base space-y-1.5 text-slate-700">
-              <p><span class="font-extrabold text-lake-700">【基本資料】</span>${escapeHtml(opt.basicInfo)}</p>
-              <p><span class="font-extrabold text-lake-700">【活動詳情】</span>${escapeHtml(opt.details)}</p>
-              <p class="pt-1 text-coral-700 font-bold bg-white/90 p-3 rounded-xl border border-coral-200">
+          <div class="space-y-3 bg-gradient-to-br from-[#F2FBF6] via-[#FFFAF0] to-[#FFF5F8] p-5 rounded-2xl border border-[#CBEBD9]">
+            <h3 class="text-xl sm:text-2xl font-black text-ink">${escapeHtml(opt.fullTitle)}</h3>
+            <div class="text-sm sm:text-base space-y-1.5 text-ink">
+              <p><span class="font-extrabold text-[#1D543F]">【基本資料】</span>${escapeHtml(opt.basicInfo)}</p>
+              <p><span class="font-extrabold text-[#1D543F]">【活動詳情】</span>${escapeHtml(opt.details)}</p>
+              <p class="pt-1 text-[#6B273D] font-bold bg-white/90 p-3 rounded-xl border border-[#F5C6D6]">
                 🎯 <span class="font-black">【重點提示】</span>${escapeHtml(opt.keyTip)}
               </p>
             </div>
           </div>
 
-          <!-- 對話標題說明 -->
+          <!-- 對話標題說明（水色勿忘草粉藍標示粗體藍字） -->
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="text-lg sm:text-xl font-black text-slate-800">
-              🗣️ 深度討論對話示範（每段發言約 40–50 秒，<span class="font-bold text-gem-700 underline decoration-2">粗體藍字</span>為常用互動短語）
+            <h4 class="text-lg sm:text-xl font-black text-ink">
+              🗣️ 深度討論對話示範（每段發言約 40–50 秒，<span class="font-bold text-[#365399] underline decoration-2">粗體藍字</span>為常用互動短語）
             </h4>
           </div>
 
@@ -2106,10 +2197,10 @@
                 <div id="${turn.id}" class="flex flex-col sm:flex-row items-start gap-4 p-5 rounded-3xl bg-white border-2 ${theme.cardBorder} shadow-sm hover:shadow-md transition">
                   <!-- 角色頭像 -->
                   <div class="flex sm:flex-col items-center gap-2 shrink-0">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl ${theme.avatarBg} text-white flex items-center justify-center text-2xl shadow-md">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl ${theme.avatarBg} flex items-center justify-center text-2xl shadow-sm">
                       ${theme.icon}
                     </div>
-                    <span class="font-black text-sm text-slate-800">${tIdx + 1}. ${escapeHtml(turn.speaker)}</span>
+                    <span class="font-black text-sm text-ink">${tIdx + 1}. ${escapeHtml(turn.speaker)}</span>
                   </div>
 
                   <!-- 氣泡內容 -->
@@ -2118,13 +2209,13 @@
                       <span class="px-3 py-1 rounded-xl border text-xs sm:text-sm font-extrabold ${theme.badge}">
                         ${escapeHtml(turn.moveDesc)}
                       </span>
-                      <button onclick="speakDialogueTurn(${appState.space3Index}, ${tIdx})" class="px-3.5 py-1.5 rounded-xl bg-gem-50 hover:bg-gem-600 hover:text-white text-gem-700 border border-gem-200 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5">
+                      <button onclick="speakDialogueTurn(${appState.space3Index}, ${tIdx})" class="px-3.5 py-1.5 rounded-xl bg-[#EEF3FE] hover:bg-[#DCE7FC] text-[#2B3F70] border border-[#C5D5F8] text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5">
                         <span>🔊</span><span>朗讀此段</span>
                       </button>
                     </div>
 
-                    <p class="speech-text text-slate-800 text-base sm:text-lg leading-relaxed font-medium">
-                      「<strong class="font-extrabold text-gem-700 bg-gem-50 px-1 py-0.5 rounded">${escapeHtml(turn.bluePhrase)}</strong>${escapeHtml(turn.restText)}」
+                    <p class="speech-text text-ink text-base sm:text-lg leading-relaxed font-medium">
+                      「<strong class="font-extrabold text-[#365399] bg-[#EAF0FE] px-1.5 py-0.5 rounded">${escapeHtml(turn.bluePhrase)}</strong>${escapeHtml(turn.restText)}」
                     </p>
                   </div>
                 </div>
@@ -2202,27 +2293,27 @@
       const fb = document.getElementById('timerFeedback');
       if (!disp || !bar || !fb) return;
 
-      disp.innerHTML = `${practiceElapsed.toFixed(1).padStart(4, '0')}<span class="text-xl font-bold text-slate-400 ml-1">秒</span>`;
+      disp.innerHTML = `${practiceElapsed.toFixed(1).padStart(4, '0')}<span class="text-xl font-bold text-ink-light ml-1">秒</span>`;
       const pct = Math.min(100, (practiceElapsed / 60) * 100);
       bar.style.width = pct + '%';
 
       if (practiceElapsed === 0) {
         fb.textContent = '準備就緒：目標發言時間為 40 至 50 秒';
-        fb.className = 'text-xs sm:text-sm font-bold text-slate-500';
+        fb.className = 'text-xs sm:text-sm font-bold text-ink-muted min-h-[1.25rem]';
       } else if (practiceElapsed < 40) {
         fb.textContent = '🗣️ 請繼續展開細節與現場動作畫面...';
-        fb.className = 'text-xs sm:text-sm font-bold text-amber-700';
+        fb.className = 'text-xs sm:text-sm font-bold text-[#7C4A15] min-h-[1.25rem]';
       } else if (practiceElapsed <= 50) {
         fb.textContent = '🌟 太棒了！正處於 40–50 秒黃金深度發言區間，可準備總結扣題！';
-        fb.className = 'text-xs sm:text-sm font-extrabold text-emerald-700';
+        fb.className = 'text-xs sm:text-sm font-extrabold text-[#1D543F] min-h-[1.25rem]';
       } else {
         fb.textContent = '⏰ 已超過 50 秒，請簡潔收結並把發言權交給組員！';
-        fb.className = 'text-xs sm:text-sm font-extrabold text-coral-600';
+        fb.className = 'text-xs sm:text-sm font-extrabold text-[#7A2E46] min-h-[1.25rem]';
       }
     }
 
     /* =========================================================================
-       9. 空間四渲染邏輯（討論互動短語：19句完整拼音、發音、號數填入與抽卡練習）
+       9. 空間四渲染邏輯（討論互動短語：若草抹茶綠、奶杏鵝黃、藤紫粉三色分類）
        ========================================================================= */
     function getDynamicPhrase19() {
       const info = studentNumberMap[appState.selectedStudentNum] || studentNumberMap[3];
@@ -2241,36 +2332,39 @@
       );
 
       const accentStyles = {
-        emerald: {
-          headerBg: 'bg-gradient-to-r from-emerald-600 to-teal-600',
-          border: 'border-emerald-200 hover:border-emerald-400',
-          numBadge: 'bg-emerald-100 text-emerald-800',
-          playBtn: 'bg-emerald-600 hover:bg-emerald-700 text-white'
+        matcha: {
+          headerBg: 'bg-gradient-to-r from-[#CBEEDA] to-[#E4F8ED] text-[#1D543F] border border-[#AEE0C6]',
+          subPy: 'text-[#28634C]',
+          border: 'border-[#B2E2C9] hover:border-[#7CCBA6]',
+          numBadge: 'bg-[#E0F4EA] text-[#1D543F]',
+          playBtn: 'bg-[#C8ECD9] hover:bg-[#B2E2C9] text-[#1D543F] border border-[#8FD1B0]'
         },
-        amber: {
-          headerBg: 'bg-gradient-to-r from-amber-500 to-orange-600',
-          border: 'border-amber-200 hover:border-amber-400',
-          numBadge: 'bg-amber-100 text-amber-900',
-          playBtn: 'bg-amber-500 hover:bg-amber-600 text-white'
+        custard: {
+          headerBg: 'bg-gradient-to-r from-[#FDE5B7] to-[#FFF3D9] text-[#6E4314] border border-[#F6CF8E]',
+          subPy: 'text-[#80501B]',
+          border: 'border-[#F6D598] hover:border-[#EAB96A]',
+          numBadge: 'bg-[#FFF0D4] text-[#6E4314]',
+          playBtn: 'bg-[#FDE4B4] hover:bg-[#F9D693] text-[#6E4314] border border-[#EAB96A]'
         },
-        gem: {
-          headerBg: 'bg-gradient-to-r from-gem-600 to-indigo-600',
-          border: 'border-gem-200 hover:border-gem-400',
-          numBadge: 'bg-gem-100 text-gem-800',
-          playBtn: 'bg-gem-600 hover:bg-gem-700 text-white'
+        fuji: {
+          headerBg: 'bg-gradient-to-r from-[#DDD4FA] to-[#EFEAFB] text-[#43317A] border border-[#CBBBF7]',
+          subPy: 'text-[#554291]',
+          border: 'border-[#D5C8F8] hover:border-[#B39DF2]',
+          numBadge: 'bg-[#EAE2FC] text-[#43317A]',
+          playBtn: 'bg-[#E3D9FC] hover:bg-[#D2C3FA] text-[#43317A] border border-[#BFAEF5]'
         }
       };
 
       const pinyinClass = appState.showPinyin ? '' : 'pinyin-masked';
 
       container.innerHTML = filteredCats.map(cat => {
-        const st = accentStyles[cat.accent] || accentStyles.gem;
+        const st = accentStyles[cat.accent] || accentStyles.matcha;
         return `
           <div class="space-y-4 view-animate">
             <!-- 分類標題橫條 -->
-            <div class="${st.headerBg} text-white rounded-2xl px-5 py-3.5 shadow-sm flex flex-wrap items-baseline justify-between gap-2">
+            <div class="${st.headerBg} rounded-2xl px-5 py-3.5 shadow-sm flex flex-wrap items-baseline justify-between gap-2">
               <h3 class="text-lg sm:text-xl font-black">${escapeHtml(cat.titleZh)}</h3>
-              <span class="font-pinyin text-xs sm:text-sm font-medium text-white/90">(${escapeHtml(cat.titlePy)})</span>
+              <span class="font-pinyin text-xs sm:text-sm font-semibold ${st.subPy}">(${escapeHtml(cat.titlePy)})</span>
             </div>
 
             <!-- 短語卡片網格 -->
@@ -2278,12 +2372,10 @@
               ${cat.items.map(item => {
                 const cardId = `phrase-card-${item.num}`;
                 let displayPinyin = item.pinyin;
-                let speakTarget = item.zh;
 
                 if (item.isNumberCustomizable) {
                   const dyn = getDynamicPhrase19();
                   displayPinyin = dyn.pinyinDisplay;
-                  speakTarget = dyn.zhSpeak;
                 }
 
                 return `
@@ -2297,7 +2389,7 @@
                         <span class="px-2.5 py-0.5 rounded-lg text-xs font-black ${st.numBadge}">#${item.num}</span>
                         <button
                           onclick="event.stopPropagation(); copyPhraseText(${item.num})"
-                          class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition"
+                          class="px-2.5 py-1 rounded-lg bg-[#F5F7FB] hover:bg-[#E6ECFC] text-[#31437D] border border-[#DCE5FA] text-xs font-bold transition"
                           title="複製短語"
                         >
                           📋 複製
@@ -2305,14 +2397,14 @@
                       </div>
 
                       <!-- 標準聲調普通話拼音 -->
-                      <p class="pinyin-text font-pinyin text-sm sm:text-base font-semibold text-gem-700 leading-relaxed tracking-wide ${pinyinClass}">
+                      <p class="pinyin-text font-pinyin text-sm sm:text-base font-semibold text-[#365399] leading-relaxed tracking-wide ${pinyinClass}">
                         ${escapeHtml(displayPinyin)}
                       </p>
 
                       <!-- 繁體中文短語 -->
-                      <p class="speech-text text-lg sm:text-xl font-black text-slate-800 leading-snug">
+                      <p class="speech-text text-lg sm:text-xl font-black text-ink leading-snug">
                         ${item.isNumberCustomizable
-                          ? `剛才<span class="inline-block px-2 py-0.5 mx-0.5 rounded-lg bg-amber-100 text-coral-700 border border-amber-300">${appState.selectedStudentNum}</span>號同學提到的……，我也很感興趣，你可以說得再詳細點兒嗎？<span class="text-sm font-bold text-slate-500">（引導對方深入說明）</span>`
+                          ? `剛才<span class="inline-block px-2 py-0.5 mx-0.5 rounded-lg bg-[#FCE4EC] text-[#7A2E46] border border-[#F5B8CB]">${appState.selectedStudentNum}</span>號同學提到的……，我也很感興趣，你可以說得再詳細點兒嗎？<span class="text-sm font-bold text-ink-muted">（引導對方深入說明）</span>`
                           : escapeHtml(item.zh)
                         }
                       </p>
@@ -2320,10 +2412,10 @@
                       <!-- 第 1 條專屬：分開點擊兩句朗讀 -->
                       ${item.splitParts ? `
                         <div class="pt-1 flex flex-wrap gap-2" onclick="event.stopPropagation()">
-                          <button onclick="speakText('${item.splitParts[0]}', '${cardId}', null, '#1 上半句')" class="px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">
+                          <button onclick="speakText('${item.splitParts[0]}', '${cardId}', null, '#1 上半句')" class="px-3 py-1 rounded-lg bg-[#F2FBF6] hover:bg-[#E0F4EA] text-[#1D543F] border border-[#B2E2C9] text-xs font-bold transition">
                             🔊 讀「${item.splitParts[0]}」
                           </button>
-                          <button onclick="speakText('${item.splitParts[1]}', '${cardId}', null, '#1 下半句')" class="px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">
+                          <button onclick="speakText('${item.splitParts[1]}', '${cardId}', null, '#1 下半句')" class="px-3 py-1 rounded-lg bg-[#F2FBF6] hover:bg-[#E0F4EA] text-[#1D543F] border border-[#B2E2C9] text-xs font-bold transition">
                             🔊 讀「${item.splitParts[1]}」
                           </button>
                         </div>
@@ -2332,14 +2424,14 @@
                       <!-- 第 19 條專屬：選擇 1–5 號同學填入 ___ -->
                       ${item.isNumberCustomizable ? `
                         <div class="pt-2 flex flex-wrap items-center gap-1.5" onclick="event.stopPropagation()">
-                          <span class="text-xs font-extrabold text-slate-500">填入同學號數：</span>
+                          <span class="text-xs font-extrabold text-ink-muted">填入同學號數：</span>
                           ${[1, 2, 3, 4, 5].map(n => `
                             <button
                               onclick="setStudentNumber(${n})"
                               class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${
                                 appState.selectedStudentNum === n
-                                  ? 'bg-coral-600 text-white shadow-sm'
-                                  : 'bg-slate-100 hover:bg-amber-100 text-slate-700'
+                                  ? 'bg-[#FCE4EC] text-[#6B273D] border border-[#EDA4BA] shadow-sm'
+                                  : 'bg-[#F6F3FD] hover:bg-[#EAE2FC] text-[#43317A] border border-[#D5C8F8]'
                               }"
                             >
                               ${n}號 (${studentNumberMap[n].py})
@@ -2350,7 +2442,7 @@
                     </div>
 
                     <!-- 底部發音控制列 -->
-                    <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2" onclick="event.stopPropagation()">
+                    <div class="pt-3 border-t border-[#F2EFF5] flex flex-wrap items-center justify-between gap-2" onclick="event.stopPropagation()">
                       <button
                         onclick="speakPhraseByNum(${item.num}, false)"
                         class="px-4 py-2 rounded-xl ${st.playBtn} text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-1.5"
@@ -2359,7 +2451,7 @@
                       </button>
                       <button
                         onclick="speakPhraseByNum(${item.num}, true)"
-                        class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition"
+                        class="px-3 py-2 rounded-xl bg-[#FFF8EB] hover:bg-[#FFF0D4] text-[#6E4314] border border-[#F6D598] text-xs font-bold transition"
                       >
                         🐢 慢速跟讀 0.75x
                       </button>
@@ -2398,12 +2490,18 @@
 
     function filterPhrases(filterKey) {
       appState.phraseFilter = filterKey;
+      const activeMap = {
+        all: 'bg-[#DCE8FC] text-[#2B3F70] border border-[#ADC4F5] shadow-sm',
+        cat1: 'bg-[#E0F4EA] text-[#1D543F] border border-[#8FD1B0] shadow-sm',
+        cat2: 'bg-[#FFF0D4] text-[#6E4314] border border-[#EAB96A] shadow-sm',
+        cat3: 'bg-[#EAE2FC] text-[#43317A] border border-[#BFAEF5] shadow-sm'
+      };
       document.querySelectorAll('.phrase-filter-btn').forEach(btn => {
         const k = btn.getAttribute('data-filter');
         if (k === filterKey) {
-          btn.className = 'phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gem-600 text-white shadow-sm transition';
+          btn.className = `phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${activeMap[k]}`;
         } else {
-          btn.className = 'phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-sky-50 hover:text-gem-700 transition';
+          btn.className = 'phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#F7F8FA] text-[#332E38] border border-transparent hover:bg-[#EEF3FE] hover:text-[#2B3F70] transition';
         }
       });
       renderSpace4();
