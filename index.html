@@ -175,6 +175,204 @@
       filter: blur(0px);
       opacity: 1;
     }
+
+    /* ==================== 雙模式入口卡片與計分動畫 ==================== */
+    .gm-entry-card {
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease;
+      touch-action: manipulation;
+    }
+    .gm-entry-card:hover {
+      transform: translateY(-4px);
+    }
+    .gm-entry-card:active {
+      transform: scale(0.985);
+    }
+
+    @keyframes gmFloatPop {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.8); }
+      20% { opacity: 1; transform: translate(-50%, -6px) scale(1.08); }
+      80% { opacity: 1; transform: translate(-50%, -22px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -34px) scale(0.92); }
+    }
+    .gm-score-pop {
+      position: fixed;
+      left: 50%;
+      top: 86px;
+      z-index: 60;
+      pointer-events: none;
+      animation: gmFloatPop 1.15s ease-out forwards;
+    }
+
+    /* ==================== 遊戲一：搭積木拼圖（立體斜角方塊） ==================== */
+    .gm-tetris-board {
+      background-color: #1D162C;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 12.5% 11.111%;
+      border: 4px solid #33274D;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.55);
+    }
+    .gm-bevel-cell {
+      border-style: solid;
+      border-width: 4px;
+      border-radius: 3px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .gm-blk-yellow {
+      background: #F4BE2A;
+      border-top-color: #FFE382;
+      border-left-color: #FFD966;
+      border-right-color: #C28E0E;
+      border-bottom-color: #9E7006;
+    }
+    .gm-blk-cyan {
+      background: #14D4D4;
+      border-top-color: #7FFBFB;
+      border-left-color: #5CF2F2;
+      border-right-color: #0B9A9A;
+      border-bottom-color: #077575;
+    }
+    .gm-blk-orange {
+      background: #EB7B22;
+      border-top-color: #FFB673;
+      border-left-color: #FFA557;
+      border-right-color: #B35209;
+      border-bottom-color: #8C3D04;
+    }
+    .gm-blk-magenta {
+      background: #E846F4;
+      border-top-color: #FAA3FF;
+      border-left-color: #F687FF;
+      border-right-color: #AD1CB8;
+      border-bottom-color: #861091;
+    }
+    .gm-blk-blue {
+      background: #2B65BA;
+      border-top-color: #75A9F5;
+      border-left-color: #5B96EB;
+      border-right-color: #194385;
+      border-bottom-color: #102E61;
+    }
+    @keyframes gmBlockDrop {
+      0% { opacity: 0; transform: translateY(-44px) scale(0.92); }
+      75% { opacity: 1; transform: translateY(3px) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .gm-drop-anim {
+      animation: gmBlockDrop 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes gmShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .gm-shake {
+      animation: gmShake 0.32s ease-in-out;
+    }
+
+    /* ==================== 遊戲二：10 秒記憶撲克 3D 翻牌 ==================== */
+    .gm-poker-perspective {
+      perspective: 1000px;
+    }
+    .gm-poker-inner {
+      position: relative;
+      width: 100%;
+      min-height: 186px;
+      transition: transform 0.52s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .gm-poker-inner.is-facedown {
+      transform: rotateY(180deg);
+    }
+    .gm-poker-face, .gm-poker-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.15rem;
+    }
+    .gm-poker-back {
+      transform: rotateY(180deg);
+      background:
+        radial-gradient(circle at 25% 25%, rgba(255,255,255,0.48) 2px, transparent 2.5px),
+        radial-gradient(circle at 75% 75%, rgba(255,255,255,0.48) 2px, transparent 2.5px),
+        linear-gradient(135deg, #F8BBD0 0%, #FFE0B2 50%, #C5CAE9 100%);
+      background-size: 20px 20px, 20px 20px, 100% 100%;
+    }
+
+    /* ==================== 遊戲三：四隻河馬吃詞彙珠子 ==================== */
+    .gm-hippo-cabinet {
+      background: #F6DBA6;
+      border: 4px solid #D9B166;
+      box-shadow: 0 12px 28px rgba(45, 58, 84, 0.22);
+    }
+    .gm-hippo-pond {
+      background:
+        radial-gradient(circle at 38% 36%, rgba(92, 133, 189, 0.22) 0%, rgba(92, 133, 189, 0.14) 22%, transparent 23%),
+        radial-gradient(circle at 38% 36%, transparent 30%, rgba(92, 133, 189, 0.14) 32%, transparent 36%),
+        #2E3B55;
+      position: relative;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+    .gm-hippo-actor {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .gm-hippo-tl.chomping { transform: translate(34px, 34px) scale(1.12); }
+    .gm-hippo-tr.chomping { transform: translate(-34px, 34px) scale(1.12); }
+    .gm-hippo-bl.chomping { transform: translate(34px, -34px) scale(1.12); }
+    .gm-hippo-br.chomping { transform: translate(-34px, -34px) scale(1.12); }
+
+    @keyframes gmPearlBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .gm-word-pearl {
+      animation: gmPearlBob 2.4s ease-in-out infinite;
+      touch-action: manipulation;
+    }
+    .gm-word-pearl:nth-child(2) { animation-delay: 0.4s; }
+    .gm-word-pearl:nth-child(3) { animation-delay: 0.8s; }
+    .gm-word-pearl:nth-child(4) { animation-delay: 1.2s; }
+
+    /* ==================== 遊戲四：Cooking Mama 互動短語料理廚房 ==================== */
+    .gm-mama-gingham {
+      background-color: #FFF6F8;
+      background-image:
+        linear-gradient(90deg, rgba(244, 143, 177, 0.18) 50%, transparent 50%),
+        linear-gradient(rgba(244, 143, 177, 0.18) 50%, transparent 50%);
+      background-size: 28px 28px;
+    }
+    .gm-wood-board {
+      background: linear-gradient(180deg, #F7DFB9 0%, #ECC68E 100%);
+      border: 4px solid #C99859;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.55), 0 6px 0 #B58245;
+    }
+    .gm-frying-pan {
+      background: radial-gradient(circle at 50% 45%, #464952 0%, #2B2D35 72%, #1D1F24 100%);
+      border: 7px solid #5D616E;
+      box-shadow: inset 0 6px 18px rgba(0,0,0,0.6), 0 10px 22px rgba(0,0,0,0.22);
+    }
+    @keyframes gmPanToss {
+      0% { transform: translateY(0) rotate(0deg); }
+      40% { transform: translateY(-12px) rotate(-3deg); }
+      75% { transform: translateY(3px) rotate(2deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+    .gm-pan-tossing {
+      animation: gmPanToss 0.38s ease-out;
+    }
+    @keyframes gmFlameFlicker {
+      0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.9; }
+      50% { transform: scaleY(1.18) scaleX(0.94); opacity: 1; }
+    }
+    .gm-flame {
+      animation: gmFlameFlicker 0.45s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#FCE4EC] selection:text-[#6B273D]">
@@ -182,7 +380,7 @@
   <!-- ==================== 頂部固定導覽列與普通話語音控制中心 ==================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#F2DCE2] shadow-sm">
     <div class="max-w-7xl mx-auto px-3 sm:px-6">
-      <!-- 第一列：快速空間導覽列（多色系粉彩膠囊） + 課堂字級切換 -->
+      <!-- 第一列：快速空間導覽列 + 總分看板 + 課堂字級切換 -->
       <div class="flex items-center justify-between gap-2 py-2.5 border-b border-[#F5ECEF]">
         <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5" aria-label="教學空間導覽">
           <button onclick="switchSpace('home')" data-nav="home" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 bg-[#FCE4EC] text-[#7A2E46] border border-[#F5B8CB] shadow-sm">
@@ -202,10 +400,18 @@
           </button>
         </nav>
 
-        <!-- 課堂大字切換按鈕 -->
-        <button id="fontToggleBtn" onclick="toggleLargeFont()" class="shrink-0 px-3 py-1.5 rounded-xl border border-[#E5DCF2] bg-[#F6F3FD] hover:bg-[#EAE2FC] text-xs sm:text-sm font-bold text-[#43317A] transition flex items-center gap-1" title="切換課堂投影大字模式">
-          <span>🔍</span><span class="hidden md:inline">課堂大字</span>
-        </button>
+        <!-- 右側：即時累計總分 + 音效開關 + 課堂大字切換 -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#FFF0D4] to-[#FCE4EC] border border-[#F2C39B] text-[#6B273D] text-xs sm:text-sm font-black flex items-center gap-1 shadow-sm" title="遊戲計分：答對 +2 分，答錯 -1 分">
+            <span>🏆</span><span class="hidden sm:inline">總分：</span><span id="gm-header-total">0 分</span>
+          </div>
+          <button id="gm-sfx-btn" onclick="toggleGameSfx()" class="px-2.5 py-1.5 rounded-xl border border-[#DCE5FA] bg-[#F2F6FE] hover:bg-[#E2ECFC] text-xs sm:text-sm font-bold text-[#2B3F70] transition" title="開關遊戲音效">
+            🔔
+          </button>
+          <button id="fontToggleBtn" onclick="toggleLargeFont()" class="px-3 py-1.5 rounded-xl border border-[#E5DCF2] bg-[#F6F3FD] hover:bg-[#EAE2FC] text-xs sm:text-sm font-bold text-[#43317A] transition flex items-center gap-1" title="切換課堂投影大字模式">
+            <span>🔍</span><span class="hidden md:inline">課堂大字</span>
+          </button>
+        </div>
       </div>
 
       <!-- 第二列：普通話語音朗讀工具列 -->
@@ -264,7 +470,6 @@
 
       <!-- 頂部和風多色粉彩（櫻粉 × 奶杏 × 若草綠）標題橫幅 -->
       <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#FDE4EC] via-[#FFF3DC] to-[#E2F3EC] text-[#3B2E35] p-6 sm:p-10 shadow-sm border-2 border-[#F3D8E1]">
-        <!-- 裝飾背景圖案 (和風花卉與新年燈籠粉彩幾何) -->
         <svg class="absolute -right-6 -top-6 w-56 h-56 text-[#E899B1]/25 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
           <circle cx="100" cy="42" r="28" />
           <circle cx="155" cy="82" r="28" />
@@ -286,7 +491,7 @@
           <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1 rounded-full bg-white/80 backdrop-blur-sm text-[#7A2E46] border border-[#F5B8CB] text-xs sm:text-sm font-bold tracking-wide shadow-sm">
             <span>🧧 農曆新年社區關懷企劃</span>
             <span>•</span>
-            <span class="text-[#1F5743]">普通話口語溝通互動教材</span>
+            <span class="text-[#1F5743]">普通話口語溝通互動教材（遊戲＋示範雙模式）</span>
           </div>
           <h1 class="text-2xl sm:text-4xl lg:text-[2.5rem] font-black tracking-tight leading-tight text-[#3B2E35]">
             普通話小組討論補充練習（一）：選擇義工活動
@@ -313,7 +518,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <!-- 情景描述（柔粉奶杏漸層） -->
           <div class="lg:col-span-7 bg-gradient-to-br from-[#FFF6F8] to-[#FFF9EE] rounded-2xl p-5 border border-[#F5DCE2] flex flex-col justify-center">
             <div class="inline-flex items-center gap-1.5 text-[#7A2E46] font-extrabold text-base mb-2">
               <span>🏢</span><span>討論情景</span>
@@ -323,7 +527,6 @@
             </p>
           </div>
 
-          <!-- 四項任務清單（四色日式粉彩編號） -->
           <div class="lg:col-span-5 bg-[#F7F9FC] rounded-2xl p-5 border border-[#E2E8F5]">
             <div class="inline-flex items-center gap-1.5 text-[#31437D] font-extrabold text-base mb-3">
               <span>🎯</span><span>討論任務</span>
@@ -350,7 +553,7 @@
         </div>
       </div>
 
-      <!-- 【三項候選義工活動卡片（櫻花粉 × 奶杏鵝黃 × 若草抹茶綠 三色系，且於名稱正下方放入 P1.jpg、P2.jpg、P3.jpg）】 -->
+      <!-- 【三項候選義工活動卡片】 -->
       <div class="space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
@@ -358,16 +561,14 @@
             <h2 class="text-xl sm:text-2xl font-black text-ink">三項候選義工活動資料</h2>
           </div>
 
-          <!-- 展開／收起完整對照表切換按鈕 -->
           <button id="toggleTableBtn" onclick="toggleComparisonTable()" class="px-4 py-2.5 rounded-2xl bg-[#E6ECFC] hover:bg-[#D5E0FA] text-[#2B3F70] border border-[#BBC9F5] font-bold text-sm sm:text-base shadow-sm transition flex items-center gap-2">
             <span>📊</span><span id="toggleTableBtnText">展開／收起三項活動完整對照表</span>
           </button>
         </div>
 
-        <!-- 三欄候選活動卡片 -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-          <!-- ==================== 選項一：義務理髮（櫻花粉系 Sakura Pink） ==================== -->
+          <!-- 選項一：義務理髮 -->
           <article class="bg-white rounded-3xl shadow-sm hover:shadow-lg transition-all border-2 border-[#F5C6D6] flex flex-col overflow-hidden">
             <div class="bg-gradient-to-r from-[#FAD4E0] to-[#FDE8EF] px-6 py-4 text-[#6B273D] border-b border-[#F5C6D6]">
               <div class="flex items-center justify-between">
@@ -377,7 +578,6 @@
               <h3 class="text-xl sm:text-2xl font-black mt-1.5">選項一：義務理髮</h3>
             </div>
 
-            <!-- 嚴格遵守要求：「選項一：義務理髮」名稱正下方放入 P1.jpg -->
             <div class="p-5 pb-2">
               <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-[#FFF5F8] border-2 border-dashed border-[#F2B6CA] shadow-inner group">
                 <img
@@ -388,7 +588,6 @@
                   onload="handleImgLoad('p1')"
                   onerror="handleImgError('p1')"
                 />
-                <!-- 本地圖片未找到時的櫻花粉插畫佔位與即時預覽按鈕 -->
                 <div id="fallback-p1" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#FFF5F8] via-white to-[#FCE4EC]/60">
                   <svg class="w-16 h-16 mb-1.5 text-[#D9728C] drop-shadow-sm" viewBox="0 0 80 80" fill="none">
                     <circle cx="40" cy="40" r="36" fill="#FCE4EC" />
@@ -407,7 +606,6 @@
               </div>
             </div>
 
-            <!-- 選項一活動資料 -->
             <div class="p-5 pt-3 flex-1 flex flex-col justify-between space-y-3 text-sm sm:text-base">
               <dl class="space-y-2.5 divide-y divide-[#F9E2EA]">
                 <div class="pt-1 flex justify-between gap-2">
@@ -448,7 +646,7 @@
             </div>
           </article>
 
-          <!-- ==================== 選項二：探訪復康人士（奶杏鵝黃系 Anzu / Custard Cream） ==================== -->
+          <!-- 選項二：探訪復康人士 -->
           <article class="bg-white rounded-3xl shadow-sm hover:shadow-lg transition-all border-2 border-[#F6D598] flex flex-col overflow-hidden">
             <div class="bg-gradient-to-r from-[#FDE4B4] to-[#FFF2D6] px-6 py-4 text-[#6E4314] border-b border-[#F6D598]">
               <div class="flex items-center justify-between">
@@ -458,7 +656,6 @@
               <h3 class="text-xl sm:text-2xl font-black mt-1.5">選項二：探訪復康人士</h3>
             </div>
 
-            <!-- 嚴格遵守要求：「選項二：探訪復康人士」名稱正下方放入 P2.jpg -->
             <div class="p-5 pb-2">
               <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-[#FFFAF0] border-2 border-dashed border-[#F0C67D] shadow-inner group">
                 <img
@@ -469,7 +666,6 @@
                   onload="handleImgLoad('p2')"
                   onerror="handleImgError('p2')"
                 />
-                <!-- 本地圖片未找到時的奶杏鵝黃插畫佔位與即時預覽按鈕 -->
                 <div id="fallback-p2" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#FFFAF0] via-white to-[#FFF0D4]/70">
                   <svg class="w-16 h-16 mb-1.5 text-[#DF9A43] drop-shadow-sm" viewBox="0 0 80 80" fill="none">
                     <circle cx="40" cy="40" r="36" fill="#FFF0D4" />
@@ -489,7 +685,6 @@
               </div>
             </div>
 
-            <!-- 選項二活動資料 -->
             <div class="p-5 pt-3 flex-1 flex flex-col justify-between space-y-3 text-sm sm:text-base">
               <dl class="space-y-2.5 divide-y divide-[#F9ECCF]">
                 <div class="pt-1 flex justify-between gap-2">
@@ -531,7 +726,7 @@
             </div>
           </article>
 
-          <!-- ==================== 選項三：長者家居探訪（若草抹茶粉綠系 Wakakusa / Matcha Pastel） ==================== -->
+          <!-- 選項三：長者家居探訪 -->
           <article class="bg-white rounded-3xl shadow-sm hover:shadow-lg transition-all border-2 border-[#B2E2C9] flex flex-col overflow-hidden">
             <div class="bg-gradient-to-r from-[#C8ECD9] to-[#E3F7EC] px-6 py-4 text-[#1D543F] border-b border-[#B2E2C9]">
               <div class="flex items-center justify-between">
@@ -541,7 +736,6 @@
               <h3 class="text-xl sm:text-2xl font-black mt-1.5">選項三：長者家居探訪</h3>
             </div>
 
-            <!-- 嚴格遵守要求：「選項三：長者家居探訪」名稱正下方放入 P3.jpg -->
             <div class="p-5 pb-2">
               <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-[#F2FBF6] border-2 border-dashed border-[#9AD6B7] shadow-inner group">
                 <img
@@ -552,7 +746,6 @@
                   onload="handleImgLoad('p3')"
                   onerror="handleImgError('p3')"
                 />
-                <!-- 本地圖片未找到時的若草抹茶綠插畫佔位與即時預覽按鈕 -->
                 <div id="fallback-p3" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#F2FBF6] via-white to-[#E0F4EA]/70">
                   <svg class="w-16 h-16 mb-1.5 text-[#4BA37B] drop-shadow-sm" viewBox="0 0 80 80" fill="none">
                     <circle cx="40" cy="40" r="36" fill="#E0F4EA" />
@@ -571,7 +764,6 @@
               </div>
             </div>
 
-            <!-- 選項三活動資料 -->
             <div class="p-5 pt-3 flex-1 flex flex-col justify-between space-y-3 text-sm sm:text-base">
               <dl class="space-y-2.5 divide-y divide-[#DCF2E6]">
                 <div class="pt-1 flex justify-between gap-2">
@@ -616,7 +808,7 @@
           </article>
         </div>
 
-        <!-- 【三項候選義工活動資料完整橫向對照表】（水色粉藍與藤紫表頭，三欄對應櫻粉、奶杏、抹茶綠） -->
+        <!-- 【三項候選義工活動資料完整橫向對照表】 -->
         <div id="comparisonTableWrapper" class="hidden bg-white rounded-3xl shadow-md border-2 border-[#C5D5F8] overflow-hidden view-animate">
           <div class="bg-gradient-to-r from-[#D4E6FC] to-[#E6DDFB] px-6 py-4 text-[#2B3F70] border-b border-[#C5D5F8] flex items-center justify-between">
             <h3 class="text-lg sm:text-xl font-black flex items-center gap-2">
@@ -707,71 +899,88 @@
         </div>
       </div>
 
-      <!-- ==================== 四大教學空間入口按鈕（日式四色粉彩：櫻粉、奶杏、抹茶綠、水色藤紫） ==================== -->
+      <!-- ==================== 四大教學空間入口按鈕 ＋ 遊戲累計總分看板 ==================== -->
       <div class="pt-4 space-y-4">
         <div class="flex items-center gap-2.5">
           <span class="text-2xl">🚀</span>
-          <h2 class="text-xl sm:text-2xl font-black text-ink">點擊進入四大口語學習與示範空間</h2>
+          <h2 class="text-xl sm:text-2xl font-black text-ink">點擊進入四大口語學習與遊戲挑戰空間</h2>
+        </div>
+
+        <!-- 首頁即時遊戲總分戰績板 -->
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-[#F3DCE4] shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#FCE4EC] to-[#FFF0D4] text-[#6B273D] border border-[#F5B8CB] font-black text-sm sm:text-base">
+              🎮 遊戲學習累計總分：<span id="gm-home-total">0 分</span>
+            </span>
+            <span class="text-xs sm:text-sm font-bold text-ink-muted">（答對 <strong class="text-[#1D543F]">+2 分</strong> ／ 答錯 <strong class="text-[#7A2E46]">-1 分</strong>，每個空間均可選擇「玩遊戲學習」或「閱讀示範學習」）</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+            <span class="px-2.5 py-1 rounded-lg bg-[#FFF5F8] text-[#6B273D] border border-[#F5C6D6]">🧱 首輪發言：<span data-gm-score="space1">0 分</span></span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#FFFAF0] text-[#6E4314] border border-[#F6D598]">🃏 自由討論：<span data-gm-score="space2">0 分</span></span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F2FBF6] text-[#1D543F] border border-[#B2E2C9]">🦛 深入解釋：<span data-gm-score="space3">0 分</span></span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F2F6FE] text-[#2B3F70] border border-[#C5D5F8]">👩‍🍳 互動短語：<span data-gm-score="space4">0 分</span></span>
+            <button onclick="resetAllGameScores()" class="px-2.5 py-1 rounded-lg bg-[#F7F4F8] hover:bg-[#FCE4EC] text-[#6E6470] hover:text-[#7A2E46] border border-[#E5DCE6] transition">🔄 總分歸零</button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- 空間按鈕 1：櫻花粉系 (Sakura Pink) -->
-          <button onclick="switchSpace('space1')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-[#FAD4E0] to-[#FCE9F0] text-[#6B273D] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px] border-2 border-[#F4BFCF]">
+          <!-- 空間按鈕 1 -->
+          <button onclick="switchSpace('space1')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-[#FAD4E0] to-[#FCE9F0] text-[#6B273D] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[195px] border-2 border-[#F4BFCF]">
             <div class="flex items-center justify-between w-full">
-              <span class="w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#F5C6D6] flex items-center justify-center text-2xl shadow-sm">🎤</span>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/85 text-[#7A2E46] border border-[#F5B8CB]">第一部分</span>
+              <span class="w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#F5C6D6] flex items-center justify-center text-2xl shadow-sm">🧱</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/85 text-[#7A2E46] border border-[#F5B8CB]">搭積木拼圖 ＋ 示範</span>
             </div>
             <div class="mt-5">
               <h3 class="text-xl font-black tracking-tight group-hover:underline">首輪發言技巧與示範</h3>
-              <p class="text-xs sm:text-sm text-[#7D354A] mt-1.5 font-medium">三段式結構拆解、四大核心技巧與三項活動完整發言示例</p>
+              <p class="text-xs sm:text-sm text-[#7D354A] mt-1.5 font-medium">搭積木拼湊三篇首輪發言 ‧ 四大核心技巧與範文朗讀</p>
             </div>
             <div class="mt-4 text-xs font-extrabold flex items-center gap-1 text-[#8C2F4D]">
-              <span>點擊進入學習</span><span class="group-hover:translate-x-1 transition-transform">→</span>
+              <span>點擊進入選擇模式</span><span class="group-hover:translate-x-1 transition-transform">→</span>
             </div>
           </button>
 
-          <!-- 空間按鈕 2：奶杏鵝黃系 (Anzu / Custard Cream) -->
-          <button onclick="switchSpace('space2')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-[#FDE3B2] to-[#FFF1D4] text-[#6E4314] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px] border-2 border-[#F5CE89]">
+          <!-- 空間按鈕 2 -->
+          <button onclick="switchSpace('space2')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-[#FDE3B2] to-[#FFF1D4] text-[#6E4314] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[195px] border-2 border-[#F5CE89]">
             <div class="flex items-center justify-between w-full">
-              <span class="w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#F6D598] flex items-center justify-center text-2xl shadow-sm">💬</span>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/85 text-[#7C4A15] border border-[#F6CF8E]">第二部分</span>
+              <span class="w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#F6D598] flex items-center justify-center text-2xl shadow-sm">🃏</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/85 text-[#7C4A15] border border-[#F6CF8E]">10秒記憶撲克 ＋ 示範</span>
             </div>
             <div class="mt-5">
               <h3 class="text-xl font-black tracking-tight group-hover:underline">自由討論技巧與示範</h3>
-              <p class="text-xs sm:text-sm text-[#80501B] mt-1.5 font-medium">中段小結、靈活回應、能言善道與歸納總結策略公式</p>
+              <p class="text-xs sm:text-sm text-[#80501B] mt-1.5 font-medium">3至6張撲克牌記憶排序挑戰 ‧ 中段小結與總結策略公式</p>
             </div>
             <div class="mt-4 text-xs font-extrabold flex items-center gap-1 text-[#8A5214]">
-              <span>點擊進入學習</span><span class="group-hover:translate-x-1 transition-transform">→</span>
+              <span>點擊進入選擇模式</span><span class="group-hover:translate-x-1 transition-transform">→</span>
             </div>
           </button>
 
-          <!-- 空間按鈕 3：若草抹茶粉綠系 (Wakakusa / Matcha Pastel) -->
-          <button onclick="switchSpace('space3')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-[#C6EBD8] to-[#E2F6EC] text-[#1D543F] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px] border-2 border-[#ADE0C5]">
+          <!-- 空間按鈕 3 -->
+          <button onclick="switchSpace('space3')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-[#C6EBD8] to-[#E2F6EC] text-[#1D543F] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[195px] border-2 border-[#ADE0C5]">
             <div class="flex items-center justify-between w-full">
-              <span class="w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#B2E2C9] flex items-center justify-center text-2xl shadow-sm">🔍</span>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/85 text-[#1F5743] border border-[#AEE0C6]">第三部分</span>
+              <span class="w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#B2E2C9] flex items-center justify-center text-2xl shadow-sm">🦛</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/85 text-[#1F5743] border border-[#AEE0C6]">河馬吃珠填充 ＋ 示範</span>
             </div>
             <div class="mt-5">
               <h3 class="text-xl font-black tracking-tight group-hover:underline">深入解釋技巧與示範</h3>
-              <p class="text-xs sm:text-sm text-[#28634C] mt-1.5 font-medium">「過程導向」三步公式、45秒計時器與5輪角色深度對話</p>
+              <p class="text-xs sm:text-sm text-[#28634C] mt-1.5 font-medium">四隻河馬吃詞彙珠子填充 ‧ 45秒計時器與5輪深度對話</p>
             </div>
             <div class="mt-4 text-xs font-extrabold flex items-center gap-1 text-[#1B5E44]">
-              <span>點擊進入學習</span><span class="group-hover:translate-x-1 transition-transform">→</span>
+              <span>點擊進入選擇模式</span><span class="group-hover:translate-x-1 transition-transform">→</span>
             </div>
           </button>
 
-          <!-- 空間按鈕 4：水色粉藍與藤紫系 (Sora Blue & Fuji Lavender) -->
-          <button onclick="switchSpace('space4')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-[#CFE2FC] via-[#DDE4FD] to-[#EAE0FC] text-[#2D3B73] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[190px] border-2 border-[#BCCDF8]">
+          <!-- 空間按鈕 4 -->
+          <button onclick="switchSpace('space4')" class="group text-left rounded-3xl p-6 bg-gradient-to-br from-[#CFE2FC] via-[#DDE4FD] to-[#EAE0FC] text-[#2D3B73] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between min-h-[195px] border-2 border-[#BCCDF8]">
             <div class="flex items-center justify-between w-full">
-              <span class="w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#C5D5F8] flex items-center justify-center text-2xl shadow-sm">🗣️</span>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/85 text-[#31437D] border border-[#BBC9F5]">實用錦囊</span>
+              <span class="w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#C5D5F8] flex items-center justify-center text-2xl shadow-sm">👩‍🍳</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/85 text-[#31437D] border border-[#BBC9F5]">Cooking Mama ＋ 示範</span>
             </div>
             <div class="mt-5">
               <h3 class="text-xl font-black tracking-tight group-hover:underline">討論互動短語</h3>
-              <p class="text-xs sm:text-sm text-[#3E4C85] mt-1.5 font-medium">19句常用互動短語、標準普通話拼音、真人感發音與抽卡練習</p>
+              <p class="text-xs sm:text-sm text-[#3E4C85] mt-1.5 font-medium">Cooking Mama 料理互動短語挑戰 ‧ 19句拼音與發音抽卡</p>
             </div>
             <div class="mt-4 text-xs font-extrabold flex items-center gap-1 text-[#31437D]">
-              <span>點擊進入學習</span><span class="group-hover:translate-x-1 transition-transform">→</span>
+              <span>點擊進入選擇模式</span><span class="group-hover:translate-x-1 transition-transform">→</span>
             </div>
           </button>
         </div>
@@ -779,10 +988,10 @@
     </section>
 
     <!-- ===================================================================
-         【空間一：首輪發言技巧與示範（櫻花粉主調 × 四色技巧徽章）】
+         【空間一：首輪發言技巧與示範（搭積木拼圖遊戲 ＋ 閱讀示範）】
          =================================================================== -->
     <section id="view-space1" class="space-view hidden space-y-6">
-      <!-- 空間頂部標題與返回按鈕 -->
+      <!-- 頂部橫幅 -->
       <div class="bg-gradient-to-r from-[#FAD4E0] to-[#FCE9F0] rounded-3xl p-6 sm:p-8 text-[#6B273D] border-2 border-[#F4BFCF] shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-1">
           <span class="text-xs sm:text-sm font-bold bg-white/80 text-[#7A2E46] border border-[#F5B8CB] px-3 py-1 rounded-full">第一部分｜小組討論技巧：首輪發言與示例</span>
@@ -793,53 +1002,113 @@
         </button>
       </div>
 
-      <!-- 四大核心技巧徽章（櫻粉、奶杏、抹茶綠、水色粉藍四色呈現） -->
-      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-[#F5DCE4]">
-        <h3 class="text-sm font-extrabold text-ink-muted uppercase tracking-wider mb-3">✨ 首輪發言四大核心技巧</h3>
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#FFF5F8] border border-[#F5C6D6]">
-            <span class="w-9 h-9 rounded-xl bg-[#E5839E] text-white flex items-center justify-center font-black shrink-0">1</span>
-            <div>
-              <div class="font-black text-[#6B273D] text-base">緊扣主題</div>
-              <div class="text-xs text-ink-muted">回應「服務居民、送上關心」</div>
-            </div>
+      <!-- 雙大區塊按鍵選擇畫面 -->
+      <div id="chooser-space1" class="space-y-4 view-animate">
+        <div class="bg-white/90 rounded-2xl px-5 py-3.5 border border-[#EFE2E6] flex flex-wrap items-center justify-between gap-2 shadow-sm">
+          <p class="font-extrabold text-sm sm:text-base text-ink">✨ 請選擇本空間的學習方式：</p>
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-black">
+            <span class="px-3 py-1 rounded-xl bg-[#FFF5F8] text-[#7A2E46] border border-[#F5C6D6]">本關得分：<span data-gm-score="space1">0 分</span></span>
+            <span class="px-3 py-1 rounded-xl bg-[#FFF0D4] text-[#6E4314] border border-[#F6CF8E]">🏆 累計總分：<span class="gm-live-total">0 分</span></span>
           </div>
-          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#FFFAF0] border border-[#F6D598]">
-            <span class="w-9 h-9 rounded-xl bg-[#E09B42] text-white flex items-center justify-center font-black shrink-0">2</span>
-            <div>
-              <div class="font-black text-[#6E4314] text-base">拓展核心內容</div>
-              <div class="text-xs text-ink-muted">結合時間、人數、詳情展開</div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <button onclick="setSpaceMode('space1', 'game')" class="gm-entry-card text-left rounded-3xl p-7 sm:p-9 bg-gradient-to-br from-[#FAD4E0] via-[#FCE9F0] to-[#FFF5F8] text-[#6B273D] border-2 border-[#EDA4BA] shadow-md flex flex-col justify-between min-h-[260px]">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="w-16 h-16 rounded-2xl bg-white/90 shadow-sm border border-[#EDA4BA] flex items-center justify-center text-4xl">🧱</span>
+                <span class="px-3.5 py-1 rounded-full bg-white/90 text-xs sm:text-sm font-black border border-[#EDA4BA]">答對 +2 分｜答錯 -1 分</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-black tracking-tight pt-2">🎮 玩遊戲學習</h3>
+              <p class="text-sm sm:text-base font-bold">首輪發言「搭積木拼圖遊戲」</p>
+              <p class="text-xs sm:text-sm font-medium opacity-85 leading-relaxed">以立體方塊積木逐層拼湊三篇首輪發言（表明立場 ➔ 總起原因 ➔ 兩個觀點拓展 ➔ 總結歸納），並避開其他活動的干擾積木！</p>
             </div>
-          </div>
-          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F2FBF6] border border-[#B2E2C9]">
-            <span class="w-9 h-9 rounded-xl bg-[#4EA37D] text-white flex items-center justify-center font-black shrink-0">3</span>
-            <div>
-              <div class="font-black text-[#1D543F] text-base">多角度分析</div>
-              <div class="text-xs text-ink-muted">兼顧氣氛、安全、人手與資源</div>
+            <div class="mt-6">
+              <span class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#D9728C] hover:bg-[#C45D78] text-white font-black text-sm sm:text-base shadow-md">
+                <span>開始搭積木挑戰</span><span>→</span>
+              </span>
             </div>
-          </div>
-          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F2F6FE] border border-[#C5D5F8]">
-            <span class="w-9 h-9 rounded-xl bg-[#6482D4] text-white flex items-center justify-center font-black shrink-0">4</span>
-            <div>
-              <div class="font-black text-[#2B3F70] text-base">善於舉例</div>
-              <div class="text-xs text-ink-muted">引用生活常識或新聞實況佐證</div>
+          </button>
+
+          <button onclick="setSpaceMode('space1', 'read')" class="gm-entry-card text-left rounded-3xl p-7 sm:p-9 bg-white text-ink border-2 border-[#E2DCE8] hover:border-[#B39DF2] shadow-md flex flex-col justify-between min-h-[260px]">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="w-16 h-16 rounded-2xl bg-[#F6F3FD] shadow-sm border border-[#D5C8F8] flex items-center justify-center text-4xl">📖</span>
+                <span class="px-3.5 py-1 rounded-full bg-[#F6F3FD] text-[#43317A] text-xs sm:text-sm font-black border border-[#D5C8F8]">完整範文 ＋ 普通話朗讀</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-black tracking-tight text-[#332E38] pt-2">📖 閱讀示範學習</h3>
+              <p class="text-sm sm:text-base font-bold text-[#43317A]">四大核心技巧與三項活動完整發言示例</p>
+              <p class="text-xs sm:text-sm font-medium text-ink-muted leading-relaxed">閱讀三段式結構拆解，對照「緊扣主題、拓展核心內容、多角度分析、善於舉例」技巧，支援分段與全篇普通話發音示範。</p>
             </div>
-          </div>
+            <div class="mt-6">
+              <span class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#EAE2FC] hover:bg-[#DDD0FA] text-[#372669] border border-[#CBBBF7] font-black text-sm sm:text-base shadow-sm">
+                <span>進入閱讀與語音示範</span><span>→</span>
+              </span>
+            </div>
+          </button>
         </div>
       </div>
 
-      <!-- 三個示例分頁切換器 -->
-      <div class="flex flex-wrap gap-2.5" id="space1Tabs" role="tablist"></div>
+      <!-- 模式快速切換工具列 -->
+      <div id="modebar-space1" class="hidden bg-white rounded-2xl p-3 sm:p-4 border-2 border-[#EFE2E6] shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setSpaceMode('space1', 'chooser')" class="px-3 py-1.5 rounded-xl bg-[#F7F4F8] hover:bg-[#EFE9F2] text-ink text-xs sm:text-sm font-extrabold border border-[#E2DAE6] transition">🔙 選擇學習方式</button>
+          <button id="btn-mode-game-space1" onclick="setSpaceMode('space1', 'game')" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black transition">🎮 玩遊戲學習</button>
+          <button id="btn-mode-read-space1" onclick="setSpaceMode('space1', 'read')" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black transition">📖 閱讀示範學習</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-black">
+          <button onclick="toggleGameAutoVoice()" class="gm-voice-toggle px-3 py-1.5 rounded-xl bg-[#F2F6FE] text-[#2B3F70] border border-[#C5D5F8] font-bold">🔊 遊戲語音：開</button>
+          <span class="px-3 py-1.5 rounded-xl bg-[#FFF5F8] text-[#7A2E46] border border-[#F5C6D6]">本關：<span data-gm-score="space1">0 分</span></span>
+          <span class="px-3 py-1.5 rounded-xl bg-[#FFF0D4] text-[#6E4314] border border-[#F6CF8E]">🏆 總分：<span class="gm-live-total">0 分</span></span>
+        </div>
+      </div>
 
-      <!-- 示例內容渲染容器 -->
-      <div id="space1Content" class="space-y-4"></div>
+      <!-- 空間一：遊戲容器 -->
+      <div id="game-panel-space1" class="hidden view-animate"></div>
+
+      <!-- 空間一：原有閱讀示範容器 -->
+      <div id="read-panel-space1" class="hidden space-y-6 view-animate">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-[#F5DCE4]">
+          <h3 class="text-sm font-extrabold text-ink-muted uppercase tracking-wider mb-3">✨ 首輪發言四大核心技巧</h3>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#FFF5F8] border border-[#F5C6D6]">
+              <span class="w-9 h-9 rounded-xl bg-[#E5839E] text-white flex items-center justify-center font-black shrink-0">1</span>
+              <div>
+                <div class="font-black text-[#6B273D] text-base">緊扣主題</div>
+                <div class="text-xs text-ink-muted">回應「服務居民、送上關心」</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#FFFAF0] border border-[#F6D598]">
+              <span class="w-9 h-9 rounded-xl bg-[#E09B42] text-white flex items-center justify-center font-black shrink-0">2</span>
+              <div>
+                <div class="font-black text-[#6E4314] text-base">拓展核心內容</div>
+                <div class="text-xs text-ink-muted">結合時間、人數、詳情展開</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F2FBF6] border border-[#B2E2C9]">
+              <span class="w-9 h-9 rounded-xl bg-[#4EA37D] text-white flex items-center justify-center font-black shrink-0">3</span>
+              <div>
+                <div class="font-black text-[#1D543F] text-base">多角度分析</div>
+                <div class="text-xs text-ink-muted">兼顧氣氛、安全、人手與資源</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F2F6FE] border border-[#C5D5F8]">
+              <span class="w-9 h-9 rounded-xl bg-[#6482D4] text-white flex items-center justify-center font-black shrink-0">4</span>
+              <div>
+                <div class="font-black text-[#2B3F70] text-base">善於舉例</div>
+                <div class="text-xs text-ink-muted">引用生活常識或新聞實況佐證</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2.5" id="space1Tabs" role="tablist"></div>
+        <div id="space1Content" class="space-y-4"></div>
+      </div>
     </section>
 
     <!-- ===================================================================
-         【空間二：自由討論技巧與示範（奶杏鵝黃主調 × 多彩情境徽章）】
+         【空間二：自由討論技巧與示範（10秒記憶撲克遊戲 ＋ 閱讀示範）】
          =================================================================== -->
     <section id="view-space2" class="space-view hidden space-y-6">
-      <!-- 空間頂部標題與返回按鈕 -->
       <div class="bg-gradient-to-r from-[#FDE3B2] to-[#FFF1D4] rounded-3xl p-6 sm:p-8 text-[#6E4314] border-2 border-[#F5CE89] shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-1">
           <span class="text-xs sm:text-sm font-bold bg-white/80 text-[#7C4A15] border border-[#F6CF8E] px-3 py-1 rounded-full">第二部分｜小組討論技巧：自由討論策略與示例</span>
@@ -850,24 +1119,85 @@
         </button>
       </div>
 
-      <!-- 子分類標籤與「顯示／隱藏技巧批註與策略公式」開關 -->
-      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border-2 border-[#F6DFB8] flex flex-wrap items-center justify-between gap-4">
-        <div class="flex flex-wrap gap-2" id="space2Tabs" role="tablist"></div>
+      <!-- 雙大區塊按鍵選擇畫面 -->
+      <div id="chooser-space2" class="space-y-4 view-animate">
+        <div class="bg-white/90 rounded-2xl px-5 py-3.5 border border-[#EFE2E6] flex flex-wrap items-center justify-between gap-2 shadow-sm">
+          <p class="font-extrabold text-sm sm:text-base text-ink">✨ 請選擇本空間的學習方式：</p>
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-black">
+            <span class="px-3 py-1 rounded-xl bg-[#FFFAF0] text-[#6E4314] border border-[#F6D598]">本關得分：<span data-gm-score="space2">0 分</span></span>
+            <span class="px-3 py-1 rounded-xl bg-[#FFF5F8] text-[#7A2E46] border border-[#F5C6D6]">🏆 累計總分：<span class="gm-live-total">0 分</span></span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <button onclick="setSpaceMode('space2', 'game')" class="gm-entry-card text-left rounded-3xl p-7 sm:p-9 bg-gradient-to-br from-[#FDE3B2] via-[#FFF1D4] to-[#FFFAF0] text-[#6E4314] border-2 border-[#EAB96A] shadow-md flex flex-col justify-between min-h-[260px]">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="w-16 h-16 rounded-2xl bg-white/90 shadow-sm border border-[#EAB96A] flex items-center justify-center text-4xl">🃏</span>
+                <span class="px-3.5 py-1 rounded-full bg-white/90 text-xs sm:text-sm font-black border border-[#EAB96A]">答對 +2 分｜答錯 -1 分</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-black tracking-tight pt-2">🎮 玩遊戲學習</h3>
+              <p class="text-sm sm:text-base font-bold">自由討論「10 秒記憶撲克挑戰」</p>
+              <p class="text-xs sm:text-sm font-medium opacity-85 leading-relaxed">先看撲克牌記憶討論內容 10 秒，撲克蓋上後依正確討論邏輯順序翻牌！難度由看 3 張牌循序漸進增加至 6 張牌！</p>
+            </div>
+            <div class="mt-6">
+              <span class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#D68C32] hover:bg-[#BD7822] text-white font-black text-sm sm:text-base shadow-md">
+                <span>開始記憶撲克挑戰</span><span>→</span>
+              </span>
+            </div>
+          </button>
 
-        <button id="toggleAnnotationBtn" onclick="toggleAnnotations()" class="px-4 py-2 rounded-2xl bg-[#F6F3FD] hover:bg-[#EAE2FC] text-[#43317A] border border-[#CBBBF7] font-extrabold text-xs sm:text-sm transition flex items-center gap-2 shadow-sm">
-          <span>✨</span><span id="toggleAnnotationText">隱藏技巧批註與策略公式</span>
-        </button>
+          <button onclick="setSpaceMode('space2', 'read')" class="gm-entry-card text-left rounded-3xl p-7 sm:p-9 bg-white text-ink border-2 border-[#E2DCE8] hover:border-[#B39DF2] shadow-md flex flex-col justify-between min-h-[260px]">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="w-16 h-16 rounded-2xl bg-[#F6F3FD] shadow-sm border border-[#D5C8F8] flex items-center justify-center text-4xl">📖</span>
+                <span class="px-3.5 py-1 rounded-full bg-[#F6F3FD] text-[#43317A] text-xs sm:text-sm font-black border border-[#D5C8F8]">策略公式 ＋ 普通話朗讀</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-black tracking-tight text-[#332E38] pt-2">📖 閱讀示範學習</h3>
+              <p class="text-sm sm:text-base font-bold text-[#43317A]">四大自由討論技巧、批註切換與示範</p>
+              <p class="text-xs sm:text-sm font-medium text-ink-muted leading-relaxed">完整收錄中段小結、靈活回應、能言善道、歸納總結各情境應對範文，可自由顯示或隱藏技巧批註並聽取普通話朗讀。</p>
+            </div>
+            <div class="mt-6">
+              <span class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#EAE2FC] hover:bg-[#DDD0FA] text-[#372669] border border-[#CBBBF7] font-black text-sm sm:text-base shadow-sm">
+                <span>進入閱讀與語音示範</span><span>→</span>
+              </span>
+            </div>
+          </button>
+        </div>
       </div>
 
-      <!-- 自由討論技巧內容容器 -->
-      <div id="space2Content" class="space-y-5"></div>
+      <!-- 模式快速切換工具列 -->
+      <div id="modebar-space2" class="hidden bg-white rounded-2xl p-3 sm:p-4 border-2 border-[#EFE2E6] shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setSpaceMode('space2', 'chooser')" class="px-3 py-1.5 rounded-xl bg-[#F7F4F8] hover:bg-[#EFE9F2] text-ink text-xs sm:text-sm font-extrabold border border-[#E2DAE6] transition">🔙 選擇學習方式</button>
+          <button id="btn-mode-game-space2" onclick="setSpaceMode('space2', 'game')" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black transition">🎮 玩遊戲學習</button>
+          <button id="btn-mode-read-space2" onclick="setSpaceMode('space2', 'read')" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black transition">📖 閱讀示範學習</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-black">
+          <button onclick="toggleGameAutoVoice()" class="gm-voice-toggle px-3 py-1.5 rounded-xl bg-[#F2F6FE] text-[#2B3F70] border border-[#C5D5F8] font-bold">🔊 遊戲語音：開</button>
+          <span class="px-3 py-1.5 rounded-xl bg-[#FFFAF0] text-[#6E4314] border border-[#F6D598]">本關：<span data-gm-score="space2">0 分</span></span>
+          <span class="px-3 py-1.5 rounded-xl bg-[#FFF5F8] text-[#7A2E46] border border-[#F5C6D6]">🏆 總分：<span class="gm-live-total">0 分</span></span>
+        </div>
+      </div>
+
+      <!-- 空間二：遊戲容器 -->
+      <div id="game-panel-space2" class="hidden view-animate"></div>
+
+      <!-- 空間二：原有閱讀示範容器 -->
+      <div id="read-panel-space2" class="hidden space-y-6 view-animate">
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border-2 border-[#F6DFB8] flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-2" id="space2Tabs" role="tablist"></div>
+          <button id="toggleAnnotationBtn" onclick="toggleAnnotations()" class="px-4 py-2 rounded-2xl bg-[#F6F3FD] hover:bg-[#EAE2FC] text-[#43317A] border border-[#CBBBF7] font-extrabold text-xs sm:text-sm transition flex items-center gap-2 shadow-sm">
+            <span>✨</span><span id="toggleAnnotationText">隱藏技巧批註與策略公式</span>
+          </button>
+        </div>
+        <div id="space2Content" class="space-y-5"></div>
+      </div>
     </section>
 
     <!-- ===================================================================
-         【空間三：深入解釋技巧與示範（若草抹茶綠主調 × 三色角色對話）】
+         【空間三：深入解釋技巧與示範（四隻河馬吃詞彙珠子遊戲 ＋ 閱讀示範）】
          =================================================================== -->
     <section id="view-space3" class="space-view hidden space-y-6">
-      <!-- 空間頂部標題與返回按鈕 -->
       <div class="bg-gradient-to-r from-[#C6EBD8] to-[#E2F6EC] rounded-3xl p-6 sm:p-8 text-[#1D543F] border-2 border-[#ADE0C5] shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-1">
           <span class="text-xs sm:text-sm font-bold bg-white/80 text-[#1F5743] border border-[#AEE0C6] px-3 py-1 rounded-full">第三部分｜「過程導向」深度討論解析與 40–50 秒互動對話示範</span>
@@ -878,108 +1208,162 @@
         </button>
       </div>
 
-      <!-- 💡 課堂引導口訣 ＋ 45秒計時器雙欄區 -->
-      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
-        <!-- 左側：課堂引導口訣卡片 -->
-        <div class="xl:col-span-8 bg-white rounded-3xl p-6 shadow-sm border-2 border-[#CBEBD9] space-y-5">
-          <div class="flex items-center gap-2.5">
-            <span class="text-2xl">💡</span>
-            <h3 class="text-lg sm:text-xl font-black text-ink">課堂引導口訣：如何把「空泛概念」轉化為「具體過程」？</h3>
+      <!-- 雙大區塊按鍵選擇畫面 -->
+      <div id="chooser-space3" class="space-y-4 view-animate">
+        <div class="bg-white/90 rounded-2xl px-5 py-3.5 border border-[#EFE2E6] flex flex-wrap items-center justify-between gap-2 shadow-sm">
+          <p class="font-extrabold text-sm sm:text-base text-ink">✨ 請選擇本空間的學習方式：</p>
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-black">
+            <span class="px-3 py-1 rounded-xl bg-[#F2FBF6] text-[#1D543F] border border-[#B2E2C9]">本關得分：<span data-gm-score="space3">0 分</span></span>
+            <span class="px-3 py-1 rounded-xl bg-[#FFF0D4] text-[#6E4314] border border-[#F6CF8E]">🏆 累計總分：<span class="gm-live-total">0 分</span></span>
           </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <button onclick="setSpaceMode('space3', 'game')" class="gm-entry-card text-left rounded-3xl p-7 sm:p-9 bg-gradient-to-br from-[#C6EBD8] via-[#E2F6EC] to-[#F2FBF6] text-[#1D543F] border-2 border-[#8FD1B0] shadow-md flex flex-col justify-between min-h-[260px]">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="w-16 h-16 rounded-2xl bg-white/90 shadow-sm border border-[#8FD1B0] flex items-center justify-center text-4xl">🦛</span>
+                <span class="px-3.5 py-1 rounded-full bg-white/90 text-xs sm:text-sm font-black border border-[#8FD1B0]">答對 +2 分｜答錯 -1 分</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-black tracking-tight pt-2">🎮 玩遊戲學習</h3>
+              <p class="text-sm sm:text-base font-bold">深入解釋「四隻河馬吃詞彙珠子」填充遊戲</p>
+              <p class="text-xs sm:text-sm font-medium opacity-85 leading-relaxed">在手機或電腦點擊藍、綠、黃、紅四隻河馬，伸長脖子吃掉正確的「具體動作與畫面詞彙珠子」，拼湊出有溫度的深入解釋！</p>
+            </div>
+            <div class="mt-6">
+              <span class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#3C946E] hover:bg-[#2F7D5B] text-white font-black text-sm sm:text-base shadow-md">
+                <span>開始餵河馬吃詞彙</span><span>→</span>
+              </span>
+            </div>
+          </button>
 
-          <!-- 發言三步公式（櫻粉 ＋ 奶杏 ＋ 抹茶綠） -->
-          <div class="bg-gradient-to-r from-[#FFF5F8] via-[#FFFAF0] to-[#F2FBF6] rounded-2xl p-4 border border-[#CBEBD9]">
-            <div class="text-xs font-extrabold text-[#1F5743] uppercase tracking-wider mb-2">📐 發言三步公式</div>
-            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-bold">
-              <span class="px-3 py-1.5 rounded-xl bg-white text-[#6B273D] border border-[#F5C6D6] shadow-sm">「點出活動細節」</span>
-              <span class="text-[#4BA37B] font-black text-lg">＋</span>
-              <span class="px-3 py-1.5 rounded-xl bg-white text-[#6E4314] border border-[#F6D598] shadow-sm">「描述具體動作／現場畫面（義工做什麼、居民有什麼反應）」</span>
-              <span class="text-[#4BA37B] font-black text-lg">＋</span>
-              <span class="px-3 py-1.5 rounded-xl bg-white text-[#1D543F] border border-[#B2E2C9] shadow-sm">「扣緊題目目標（這樣就服務了居民、送上了新年關心）」</span>
+          <button onclick="setSpaceMode('space3', 'read')" class="gm-entry-card text-left rounded-3xl p-7 sm:p-9 bg-white text-ink border-2 border-[#E2DCE8] hover:border-[#B39DF2] shadow-md flex flex-col justify-between min-h-[260px]">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="w-16 h-16 rounded-2xl bg-[#F6F3FD] shadow-sm border border-[#D5C8F8] flex items-center justify-center text-4xl">📖</span>
+                <span class="px-3.5 py-1 rounded-full bg-[#F6F3FD] text-[#43317A] text-xs sm:text-sm font-black border border-[#D5C8F8]">45秒計時器 ＋ 5輪對話</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-black tracking-tight text-[#332E38] pt-2">📖 閱讀示範學習</h3>
+              <p class="text-sm sm:text-base font-bold text-[#43317A]">「過程導向」三步公式與角色深度對話示範</p>
+              <p class="text-xs sm:text-sm font-medium text-ink-muted leading-relaxed">對比「空泛說法 vs 深度說法」、搭配 45 秒黃金發言計時器，並支援單段或連續播放三項活動的 5 輪幹事對話。</p>
+            </div>
+            <div class="mt-6">
+              <span class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#EAE2FC] hover:bg-[#DDD0FA] text-[#372669] border border-[#CBBBF7] font-black text-sm sm:text-base shadow-sm">
+                <span>進入閱讀與語音示範</span><span>→</span>
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 模式快速切換工具列 -->
+      <div id="modebar-space3" class="hidden bg-white rounded-2xl p-3 sm:p-4 border-2 border-[#EFE2E6] shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setSpaceMode('space3', 'chooser')" class="px-3 py-1.5 rounded-xl bg-[#F7F4F8] hover:bg-[#EFE9F2] text-ink text-xs sm:text-sm font-extrabold border border-[#E2DAE6] transition">🔙 選擇學習方式</button>
+          <button id="btn-mode-game-space3" onclick="setSpaceMode('space3', 'game')" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black transition">🎮 玩遊戲學習</button>
+          <button id="btn-mode-read-space3" onclick="setSpaceMode('space3', 'read')" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black transition">📖 閱讀示範學習</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-black">
+          <button onclick="toggleGameAutoVoice()" class="gm-voice-toggle px-3 py-1.5 rounded-xl bg-[#F2F6FE] text-[#2B3F70] border border-[#C5D5F8] font-bold">🔊 遊戲語音：開</button>
+          <span class="px-3 py-1.5 rounded-xl bg-[#F2FBF6] text-[#1D543F] border border-[#B2E2C9]">本關：<span data-gm-score="space3">0 分</span></span>
+          <span class="px-3 py-1.5 rounded-xl bg-[#FFF0D4] text-[#6E4314] border border-[#F6CF8E]">🏆 總分：<span class="gm-live-total">0 分</span></span>
+        </div>
+      </div>
+
+      <!-- 空間三：遊戲容器 -->
+      <div id="game-panel-space3" class="hidden view-animate"></div>
+
+      <!-- 空間三：原有閱讀示範容器 -->
+      <div id="read-panel-space3" class="hidden space-y-6 view-animate">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-8 bg-white rounded-3xl p-6 shadow-sm border-2 border-[#CBEBD9] space-y-5">
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">💡</span>
+              <h3 class="text-lg sm:text-xl font-black text-ink">課堂引導口訣：如何把「空泛概念」轉化為「具體過程」？</h3>
+            </div>
+
+            <div class="bg-gradient-to-r from-[#FFF5F8] via-[#FFFAF0] to-[#F2FBF6] rounded-2xl p-4 border border-[#CBEBD9]">
+              <div class="text-xs font-extrabold text-[#1F5743] uppercase tracking-wider mb-2">📐 發言三步公式</div>
+              <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-bold">
+                <span class="px-3 py-1.5 rounded-xl bg-white text-[#6B273D] border border-[#F5C6D6] shadow-sm">「點出活動細節」</span>
+                <span class="text-[#4BA37B] font-black text-lg">＋</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white text-[#6E4314] border border-[#F6D598] shadow-sm">「描述具體動作／現場畫面（義工做什麼、居民有什麼反應）」</span>
+                <span class="text-[#4BA37B] font-black text-lg">＋</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white text-[#1D543F] border border-[#B2E2C9] shadow-sm">「扣緊題目目標（這樣就服務了居民、送上了新年關心）」</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div id="compare-vague" class="rounded-2xl p-4 bg-[#FFF5F6] border border-[#F5C6D0] flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FCE4EC] text-[#7A2E46] border border-[#F5B8CB] text-xs font-extrabold">❌ 空泛說法</span>
+                    <button onclick="speakText('長者家居探訪可以關心獨居老人。', 'compare-vague')" class="text-xs font-bold text-[#7A2E46] hover:underline flex items-center gap-1">🔊 試聽</button>
+                  </div>
+                  <p class="speech-text text-ink font-medium leading-relaxed">「長者家居探訪可以關心獨居老人。」</p>
+                </div>
+                <p class="text-xs text-[#8C334D] font-semibold">⚠️ 只有結論，缺乏畫面與細節支撐，說服力較弱。</p>
+              </div>
+
+              <div id="compare-deep" class="rounded-2xl p-4 bg-[#F0FBF5] border-2 border-[#9AD6B7] flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#C8ECD9] text-[#1D543F] border border-[#88CCA9] text-xs font-extrabold">✅ 深度說法</span>
+                    <button onclick="speakText('探訪時，義工兩人一組上門，一人踩穩椅子幫行動不便的老人家把春聯貼正，另一人替他量血壓並叮囑天冷添衣，這種面對面的貼心照料，正正把新年關心送到了老人心坎裡。', 'compare-deep')" class="text-xs font-bold text-[#1D543F] hover:underline flex items-center gap-1">🔊 朗讀示範</button>
+                  </div>
+                  <p class="speech-text text-ink font-semibold leading-relaxed">
+                    「探訪時，義工兩人一組上門，一人踩穩椅子幫行動不便的老人家把春聯貼正，另一人替他量血壓並叮囑天冷添衣，這種面對面的貼心照料，正正把新年關心送到了老人心坎裡。」
+                  </p>
+                </div>
+                <p class="text-xs text-[#1D543F] font-semibold">🌟 具體描繪分工動作與互動溫度，自然扣緊中心目標！</p>
+              </div>
             </div>
           </div>
 
-          <!-- 空泛 vs 深度 左右對比卡片 -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div id="compare-vague" class="rounded-2xl p-4 bg-[#FFF5F6] border border-[#F5C6D0] flex flex-col justify-between gap-3">
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FCE4EC] text-[#7A2E46] border border-[#F5B8CB] text-xs font-extrabold">❌ 空泛說法</span>
-                  <button onclick="speakText('長者家居探訪可以關心獨居老人。', 'compare-vague')" class="text-xs font-bold text-[#7A2E46] hover:underline flex items-center gap-1">🔊 試聽</button>
-                </div>
-                <p class="speech-text text-ink font-medium leading-relaxed">
-                  「長者家居探訪可以關心獨居老人。」
-                </p>
+          <div class="xl:col-span-4 bg-white rounded-3xl p-6 shadow-sm border-2 border-[#F6D598] flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-lg font-black text-ink flex items-center gap-2">
+                  <span>⏱️</span><span>45秒深度發言練習計時器</span>
+                </h3>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0D4] text-[#6E4314] border border-[#F6CF8E]">黃金區間 40–50秒</span>
               </div>
-              <p class="text-xs text-[#8C334D] font-semibold">⚠️ 只有結論，缺乏畫面與細節支撐，說服力較弱。</p>
+              <p class="text-xs sm:text-sm text-ink-muted">課堂練習時點擊開始，嘗試運用「三步公式」完成一段 40–50 秒的具體過程發言！</p>
             </div>
 
-            <div id="compare-deep" class="rounded-2xl p-4 bg-[#F0FBF5] border-2 border-[#9AD6B7] flex flex-col justify-between gap-3">
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#C8ECD9] text-[#1D543F] border border-[#88CCA9] text-xs font-extrabold">✅ 深度說法</span>
-                  <button onclick="speakText('探訪時，義工兩人一組上門，一人踩穩椅子幫行動不便的老人家把春聯貼正，另一人替他量血壓並叮囑天冷添衣，這種面對面的貼心照料，正正把新年關心送到了老人心坎裡。', 'compare-deep')" class="text-xs font-bold text-[#1D543F] hover:underline flex items-center gap-1">🔊 朗讀示範</button>
-                </div>
-                <p class="speech-text text-ink font-semibold leading-relaxed">
-                  「探訪時，義工兩人一組上門，一人踩穩椅子幫行動不便的老人家把春聯貼正，另一人替他量血壓並叮囑天冷添衣，這種面對面的貼心照料，正正把新年關心送到了老人心坎裡。」
-                </p>
+            <div class="my-5 text-center space-y-3">
+              <div id="timerDisplay" class="text-5xl font-black font-pinyin tracking-tight text-ink">00.0<span class="text-xl font-bold text-ink-light ml-1">秒</span></div>
+              <div class="relative w-full h-4 bg-[#F7F5F8] rounded-full overflow-hidden border border-[#E5DFE8]">
+                <div class="absolute top-0 bottom-0 left-[66.6%] w-[16.7%] bg-[#C8ECD9]/85 border-x border-[#4BA37B]" title="40–50秒黃金目標區"></div>
+                <div id="timerBar" class="h-full bg-gradient-to-r from-[#F9D59B] via-[#F4A6BC] to-[#7CCBA6] transition-all duration-100 rounded-full" style="width: 0%"></div>
               </div>
-              <p class="text-xs text-[#1D543F] font-semibold">🌟 具體描繪分工動作與互動溫度，自然扣緊中心目標！</p>
+              <div id="timerFeedback" class="text-xs sm:text-sm font-bold text-ink-muted min-h-[1.25rem]">準備就緒：目標發言時間為 40 至 50 秒</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button id="timerStartBtn" onclick="togglePracticeTimer()" class="py-2.5 px-4 rounded-2xl bg-[#C8ECD9] hover:bg-[#B2E2C9] text-[#1D543F] border border-[#8FD1B0] font-extrabold text-sm shadow-sm transition">
+                ▶️ 開始計時
+              </button>
+              <button onclick="resetPracticeTimer()" class="py-2.5 px-4 rounded-2xl bg-[#FFF5F8] hover:bg-[#FCE4EC] text-[#7A2E46] border border-[#F5C6D6] font-extrabold text-sm transition">
+                🔄 重設
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- 右側：⏱️ 45秒深度發言練習計時器 -->
-        <div class="xl:col-span-4 bg-white rounded-3xl p-6 shadow-sm border-2 border-[#F6D598] flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="text-lg font-black text-ink flex items-center gap-2">
-                <span>⏱️</span><span>45秒深度發言練習計時器</span>
-              </h3>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0D4] text-[#6E4314] border border-[#F6CF8E]">黃金區間 40–50秒</span>
-            </div>
-            <p class="text-xs sm:text-sm text-ink-muted">課堂練習時點擊開始，嘗試運用「三步公式」完成一段 40–50 秒的具體過程發言！</p>
-          </div>
-
-          <div class="my-5 text-center space-y-3">
-            <div id="timerDisplay" class="text-5xl font-black font-pinyin tracking-tight text-ink">00.0<span class="text-xl font-bold text-ink-light ml-1">秒</span></div>
-            <!-- 進度條（標示 40–50 秒黃金區間） -->
-            <div class="relative w-full h-4 bg-[#F7F5F8] rounded-full overflow-hidden border border-[#E5DFE8]">
-              <!-- 40s-50s 黃金區標記 (66.6% - 83.3% of 60s) -->
-              <div class="absolute top-0 bottom-0 left-[66.6%] w-[16.7%] bg-[#C8ECD9]/85 border-x border-[#4BA37B]" title="40–50秒黃金目標區"></div>
-              <div id="timerBar" class="h-full bg-gradient-to-r from-[#F9D59B] via-[#F4A6BC] to-[#7CCBA6] transition-all duration-100 rounded-full" style="width: 0%"></div>
-            </div>
-            <div id="timerFeedback" class="text-xs sm:text-sm font-bold text-ink-muted min-h-[1.25rem]">準備就緒：目標發言時間為 40 至 50 秒</div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <button id="timerStartBtn" onclick="togglePracticeTimer()" class="py-2.5 px-4 rounded-2xl bg-[#C8ECD9] hover:bg-[#B2E2C9] text-[#1D543F] border border-[#8FD1B0] font-extrabold text-sm shadow-sm transition">
-              ▶️ 開始計時
-            </button>
-            <button onclick="resetPracticeTimer()" class="py-2.5 px-4 rounded-2xl bg-[#FFF5F8] hover:bg-[#FCE4EC] text-[#7A2E46] border border-[#F5C6D6] font-extrabold text-sm transition">
-              🔄 重設
-            </button>
-          </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-3xl shadow-sm border-2 border-[#D4EDE0]">
+          <div class="flex flex-wrap gap-2" id="space3Tabs" role="tablist"></div>
+          <button id="playAllDialogueBtn" onclick="playCurrentDialogueSequence()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#C8ECD9] to-[#D4E6FC] hover:opacity-95 text-[#1D4B4E] border border-[#9FD5C4] font-extrabold text-sm shadow-sm transition flex items-center gap-2">
+            <span>▶️</span><span>連續播放整組對話 (5輪)</span>
+          </button>
         </div>
-      </div>
 
-      <!-- 三個活動深度對話分頁切換 -->
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-3xl shadow-sm border-2 border-[#D4EDE0]">
-        <div class="flex flex-wrap gap-2" id="space3Tabs" role="tablist"></div>
-        <button id="playAllDialogueBtn" onclick="playCurrentDialogueSequence()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#C8ECD9] to-[#D4E6FC] hover:opacity-95 text-[#1D4B4E] border border-[#9FD5C4] font-extrabold text-sm shadow-sm transition flex items-center gap-2">
-          <span>▶️</span><span>連續播放整組對話 (5輪)</span>
-        </button>
+        <div id="space3Content" class="space-y-5"></div>
       </div>
-
-      <!-- 深度對話示範渲染容器 -->
-      <div id="space3Content" class="space-y-5"></div>
     </section>
 
     <!-- ===================================================================
-         【空間四：討論互動短語（水色粉藍 × 藤紫主調，抹茶／奶杏／藤紫三分類）】
+         【空間四：討論互動短語（Cooking Mama 料理遊戲 ＋ 閱讀抽卡示範）】
          =================================================================== -->
     <section id="view-space4" class="space-view hidden space-y-6">
-      <!-- 空間頂部標題與返回按鈕 -->
       <div class="bg-gradient-to-r from-[#CFE2FC] via-[#DDE4FD] to-[#EAE0FC] rounded-3xl p-6 sm:p-8 text-[#2D3B73] border-2 border-[#BCCDF8] shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-1">
           <p class="font-pinyin text-xs sm:text-sm font-semibold text-[#475696] tracking-wide">Pǔ tōng huà xiǎo zǔ tǎo lùn: hù dòng duǎn yǔ</p>
@@ -990,70 +1374,131 @@
         </button>
       </div>
 
-      <!-- 篩選與互動工具列 -->
-      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border-2 border-[#DCE5FA] flex flex-wrap items-center justify-between gap-3">
-        <!-- 分類篩選按鈕 -->
-        <div class="flex flex-wrap gap-2" id="phraseFilterBtns">
-          <button onclick="filterPhrases('all')" data-filter="all" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#DCE8FC] text-[#2B3F70] border border-[#ADC4F5] shadow-sm transition">
-            全部短語 (19)
+      <!-- 雙大區塊按鍵選擇畫面 -->
+      <div id="chooser-space4" class="space-y-4 view-animate">
+        <div class="bg-white/90 rounded-2xl px-5 py-3.5 border border-[#EFE2E6] flex flex-wrap items-center justify-between gap-2 shadow-sm">
+          <p class="font-extrabold text-sm sm:text-base text-ink">✨ 請選擇本空間的學習方式：</p>
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-black">
+            <span class="px-3 py-1 rounded-xl bg-[#F2F6FE] text-[#2B3F70] border border-[#C5D5F8]">本關得分：<span data-gm-score="space4">0 分</span></span>
+            <span class="px-3 py-1 rounded-xl bg-[#FFF0D4] text-[#6E4314] border border-[#F6CF8E]">🏆 累計總分：<span class="gm-live-total">0 分</span></span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <button onclick="setSpaceMode('space4', 'game')" class="gm-entry-card text-left rounded-3xl p-7 sm:p-9 bg-gradient-to-br from-[#CFE2FC] via-[#E4DEFC] to-[#F5F2FE] text-[#2B3F70] border-2 border-[#ADC4F5] shadow-md flex flex-col justify-between min-h-[260px]">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="w-16 h-16 rounded-2xl bg-white/90 shadow-sm border border-[#ADC4F5] flex items-center justify-center text-4xl">👩‍🍳</span>
+                <span class="px-3.5 py-1 rounded-full bg-white/90 text-xs sm:text-sm font-black border border-[#ADC4F5]">答對 +2 分｜答錯 -1 分</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-black tracking-tight pt-2">🎮 玩遊戲學習</h3>
+              <p class="text-sm sm:text-base font-bold">Cooking Mama「團圓討論料理屋」</p>
+              <p class="text-xs sm:text-sm font-medium opacity-85 leading-relaxed">跟著 Mama 主廚挑戰「🔪 情境備料切菜」、「🍳 大火翻炒顛鍋」與「🧂 精準調味擺盤」三道工序，靈活運用 19 句互動短語！</p>
+            </div>
+            <div class="mt-6">
+              <span class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#5A76C8] hover:bg-[#4762B3] text-white font-black text-sm sm:text-base shadow-md">
+                <span>進入料理廚房挑戰</span><span>→</span>
+              </span>
+            </div>
           </button>
-          <button onclick="filterPhrases('cat1')" data-filter="cat1" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#F7F8FA] text-ink border border-transparent hover:bg-[#E0F4EA] hover:text-[#1D543F] hover:border-[#AEE0C6] transition">
-            一、贊成與認同 (8)
-          </button>
-          <button onclick="filterPhrases('cat2')" data-filter="cat2" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#F7F8FA] text-ink border border-transparent hover:bg-[#FFF0D4] hover:text-[#6E4314] hover:border-[#F6CF8E] transition">
-            二、婉轉不同意或反對 (8)
-          </button>
-          <button onclick="filterPhrases('cat3')" data-filter="cat3" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#F7F8FA] text-ink border border-transparent hover:bg-[#EAE2FC] hover:text-[#43317A] hover:border-[#CBBBF7] transition">
-            三、補充與深化 (3)
+
+          <button onclick="setSpaceMode('space4', 'read')" class="gm-entry-card text-left rounded-3xl p-7 sm:p-9 bg-white text-ink border-2 border-[#E2DCE8] hover:border-[#B39DF2] shadow-md flex flex-col justify-between min-h-[260px]">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="w-16 h-16 rounded-2xl bg-[#F6F3FD] shadow-sm border border-[#D5C8F8] flex items-center justify-center text-4xl">📖</span>
+                <span class="px-3.5 py-1 rounded-full bg-[#F6F3FD] text-[#43317A] text-xs sm:text-sm font-black border border-[#D5C8F8]">19句拼音 ＋ 隨機抽卡</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-black tracking-tight text-[#332E38] pt-2">📖 閱讀示範學習</h3>
+              <p class="text-sm sm:text-base font-bold text-[#43317A]">19 句常用互動短語、標準拼音與語音示範</p>
+              <p class="text-xs sm:text-sm font-medium text-ink-muted leading-relaxed">分類瀏覽贊成認同、婉轉反對、補充深化短語，提供隱藏拼音自測模式、慢速 0.75x 跟讀及隨機抽卡練習。</p>
+            </div>
+            <div class="mt-6">
+              <span class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#EAE2FC] hover:bg-[#DDD0FA] text-[#372669] border border-[#CBBBF7] font-black text-sm sm:text-base shadow-sm">
+                <span>進入閱讀與語音示範</span><span>→</span>
+              </span>
+            </div>
           </button>
         </div>
+      </div>
 
-        <!-- 拼音自測開關 ＆ 隨機抽卡口語練習 -->
+      <!-- 模式快速切換工具列 -->
+      <div id="modebar-space4" class="hidden bg-white rounded-2xl p-3 sm:p-4 border-2 border-[#EFE2E6] shadow-sm flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
-          <button id="togglePinyinBtn" onclick="togglePinyinVisibility()" class="px-3.5 py-2 rounded-xl bg-[#F2F6FE] hover:bg-[#E3ECFD] text-[#2B3F70] border border-[#C5D5F8] text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5">
-            <span>👁️</span><span id="togglePinyinText">隱藏拼音（自測模式）</span>
-          </button>
-          <button onclick="openFlashcardModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#FAD4E0] via-[#FFF0D4] to-[#DCE8FC] hover:opacity-95 text-[#4A2E4B] border border-[#E8C5D8] text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-1.5">
-            <span>🎲</span><span>隨機抽卡口語練習</span>
-          </button>
+          <button onclick="setSpaceMode('space4', 'chooser')" class="px-3 py-1.5 rounded-xl bg-[#F7F4F8] hover:bg-[#EFE9F2] text-ink text-xs sm:text-sm font-extrabold border border-[#E2DAE6] transition">🔙 選擇學習方式</button>
+          <button id="btn-mode-game-space4" onclick="setSpaceMode('space4', 'game')" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black transition">🎮 玩遊戲學習</button>
+          <button id="btn-mode-read-space4" onclick="setSpaceMode('space4', 'read')" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black transition">📖 閱讀示範學習</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-black">
+          <button onclick="toggleGameAutoVoice()" class="gm-voice-toggle px-3 py-1.5 rounded-xl bg-[#F2F6FE] text-[#2B3F70] border border-[#C5D5F8] font-bold">🔊 遊戲語音：開</button>
+          <span class="px-3 py-1.5 rounded-xl bg-[#F2F6FE] text-[#2B3F70] border border-[#C5D5F8]">本關：<span data-gm-score="space4">0 分</span></span>
+          <span class="px-3 py-1.5 rounded-xl bg-[#FFF0D4] text-[#6E4314] border border-[#F6CF8E]">🏆 總分：<span class="gm-live-total">0 分</span></span>
         </div>
       </div>
 
-      <!-- 隨機抽卡練習互動面板（夢幻水色藤紫櫻粉漸層） -->
-      <div id="flashcardPanel" class="hidden bg-gradient-to-br from-[#E3ECFD] via-[#EDE3FC] to-[#FCE4EE] text-[#332E42] rounded-3xl p-6 sm:p-8 shadow-md border-2 border-[#C9D5F8] view-animate">
-        <div class="flex items-center justify-between gap-2 mb-4">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-2xl">🎲</span>
-            <h3 class="text-lg sm:text-xl font-black">隨機抽卡口語挑戰</h3>
-            <span id="flashcardCatBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/85 text-[#43317A] border border-[#CBBBF7]">分類</span>
-          </div>
-          <button onclick="closeFlashcardModal()" class="px-3 py-1 rounded-xl bg-white/85 hover:bg-white text-[#332E42] border border-[#C9D5F8] text-xs sm:text-sm font-bold shadow-sm">關閉 ✕</button>
-        </div>
+      <!-- 空間四：遊戲容器 -->
+      <div id="game-panel-space4" class="hidden view-animate"></div>
 
-        <div id="flashcardBox" class="bg-white text-ink rounded-2xl p-6 sm:p-8 shadow-sm border border-[#E2E6F8] text-center space-y-4">
-          <p class="text-xs font-bold text-ink-muted">請先嘗試自己讀出以下短語，再點擊聽取標準普通話發音：</p>
-          <p id="flashcardPinyin" class="font-pinyin text-base sm:text-xl font-semibold text-[#365399] tracking-wide transition"></p>
-          <p id="flashcardZh" class="text-xl sm:text-3xl font-black text-ink leading-snug"></p>
-
-          <div class="pt-3 flex flex-wrap items-center justify-center gap-3">
-            <button onclick="toggleFlashcardPinyinPeek()" class="px-4 py-2 rounded-xl bg-[#F6F3FD] hover:bg-[#EAE2FC] text-[#43317A] border border-[#CBBBF7] text-sm font-bold transition">
-              👁️ 顯示／遮蓋拼音
+      <!-- 空間四：原有閱讀示範容器 -->
+      <div id="read-panel-space4" class="hidden space-y-6 view-animate">
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border-2 border-[#DCE5FA] flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2" id="phraseFilterBtns">
+            <button onclick="filterPhrases('all')" data-filter="all" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#DCE8FC] text-[#2B3F70] border border-[#ADC4F5] shadow-sm transition">
+              全部短語 (19)
             </button>
-            <button onclick="speakFlashcard(false)" class="px-5 py-2.5 rounded-xl bg-[#DCE8FC] hover:bg-[#C9DBFA] text-[#2B3F70] border border-[#ADC4F5] text-sm font-extrabold shadow-sm transition flex items-center gap-1.5">
-              🔊 聽標準普通話發音
+            <button onclick="filterPhrases('cat1')" data-filter="cat1" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#F7F8FA] text-ink border border-transparent hover:bg-[#E0F4EA] hover:text-[#1D543F] hover:border-[#AEE0C6] transition">
+              一、贊成與認同 (8)
             </button>
-            <button onclick="speakFlashcard(true)" class="px-4 py-2 rounded-xl bg-[#FFF0D4] hover:bg-[#FDE3B2] text-[#6E4314] border border-[#F6CF8E] text-sm font-bold transition">
-              🐢 慢速跟讀 (0.75x)
+            <button onclick="filterPhrases('cat2')" data-filter="cat2" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#F7F8FA] text-ink border border-transparent hover:bg-[#FFF0D4] hover:text-[#6E4314] hover:border-[#F6CF8E] transition">
+              二、婉轉不同意或反對 (8)
             </button>
-            <button onclick="drawRandomPhrase()" class="px-5 py-2.5 rounded-xl bg-[#FCE4EC] hover:bg-[#F8C8D8] text-[#6B273D] border border-[#EDA4BA] text-sm font-extrabold shadow-sm transition">
-              🎲 抽下一張
+            <button onclick="filterPhrases('cat3')" data-filter="cat3" class="phrase-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#F7F8FA] text-ink border border-transparent hover:bg-[#EAE2FC] hover:text-[#43317A] hover:border-[#CBBBF7] transition">
+              三、補充與深化 (3)
             </button>
           </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="togglePinyinBtn" onclick="togglePinyinVisibility()" class="px-3.5 py-2 rounded-xl bg-[#F2F6FE] hover:bg-[#E3ECFD] text-[#2B3F70] border border-[#C5D5F8] text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5">
+              <span>👁️</span><span id="togglePinyinText">隱藏拼音（自測模式）</span>
+            </button>
+            <button onclick="openFlashcardModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#FAD4E0] via-[#FFF0D4] to-[#DCE8FC] hover:opacity-95 text-[#4A2E4B] border border-[#E8C5D8] text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-1.5">
+              <span>🎲</span><span>隨機抽卡口語練習</span>
+            </button>
+          </div>
         </div>
+
+        <div id="flashcardPanel" class="hidden bg-gradient-to-br from-[#E3ECFD] via-[#EDE3FC] to-[#FCE4EE] text-[#332E42] rounded-3xl p-6 sm:p-8 shadow-md border-2 border-[#C9D5F8] view-animate">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-2xl">🎲</span>
+              <h3 class="text-lg sm:text-xl font-black">隨機抽卡口語挑戰</h3>
+              <span id="flashcardCatBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/85 text-[#43317A] border border-[#CBBBF7]">分類</span>
+            </div>
+            <button onclick="closeFlashcardModal()" class="px-3 py-1 rounded-xl bg-white/85 hover:bg-white text-[#332E42] border border-[#C9D5F8] text-xs sm:text-sm font-bold shadow-sm">關閉 ✕</button>
+          </div>
+
+          <div id="flashcardBox" class="bg-white text-ink rounded-2xl p-6 sm:p-8 shadow-sm border border-[#E2E6F8] text-center space-y-4">
+            <p class="text-xs font-bold text-ink-muted">請先嘗試自己讀出以下短語，再點擊聽取標準普通話發音：</p>
+            <p id="flashcardPinyin" class="font-pinyin text-base sm:text-xl font-semibold text-[#365399] tracking-wide transition"></p>
+            <p id="flashcardZh" class="text-xl sm:text-3xl font-black text-ink leading-snug"></p>
+
+            <div class="pt-3 flex flex-wrap items-center justify-center gap-3">
+              <button onclick="toggleFlashcardPinyinPeek()" class="px-4 py-2 rounded-xl bg-[#F6F3FD] hover:bg-[#EAE2FC] text-[#43317A] border border-[#CBBBF7] text-sm font-bold transition">
+                👁️ 顯示／遮蓋拼音
+              </button>
+              <button onclick="speakFlashcard(false)" class="px-5 py-2.5 rounded-xl bg-[#DCE8FC] hover:bg-[#C9DBFA] text-[#2B3F70] border border-[#ADC4F5] text-sm font-extrabold shadow-sm transition flex items-center gap-1.5">
+                🔊 聽標準普通話發音
+              </button>
+              <button onclick="speakFlashcard(true)" class="px-4 py-2 rounded-xl bg-[#FFF0D4] hover:bg-[#FDE3B2] text-[#6E4314] border border-[#F6CF8E] text-sm font-bold transition">
+                🐢 慢速跟讀 (0.75x)
+              </button>
+              <button onclick="drawRandomPhrase()" class="px-5 py-2.5 rounded-xl bg-[#FCE4EC] hover:bg-[#F8C8D8] text-[#6B273D] border border-[#EDA4BA] text-sm font-extrabold shadow-sm transition">
+                🎲 抽下一張
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="phrasesContainer" class="space-y-8"></div>
       </div>
-
-      <!-- 19 條互動短語卡片列表容器 -->
-      <div id="phrasesContainer" class="space-y-8"></div>
     </section>
 
   </main>
@@ -1064,13 +1509,13 @@
     <p class="mt-1">💡 課堂小貼士：將 <code class="px-1.5 py-0.5 bg-[#FFF5F8] text-[#7A2E46] border border-[#F5C6D6] rounded font-mono">P1.jpg</code>、<code class="px-1.5 py-0.5 bg-[#FFFAF0] text-[#7C4A15] border border-[#F6D598] rounded font-mono">P2.jpg</code>、<code class="px-1.5 py-0.5 bg-[#F2FBF6] text-[#1D543F] border border-[#B2E2C9] rounded font-mono">P3.jpg</code> 與本網頁檔案放於同一資料夾即可自動載入活動圖片。</p>
   </footer>
 
-  <!-- 輕量提示訊息框（取代原生 alert） -->
+  <!-- 輕量提示訊息框 -->
   <div id="toastMsg" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-[#3B2E35] text-white text-sm font-bold shadow-xl border border-[#F5B8CB] items-center gap-2">
     <span id="toastIcon">✅</span>
     <span id="toastText">提示訊息</span>
   </div>
 
-  <!-- ==================== 完整教材資料庫與互動邏輯腳本 ==================== -->
+  <!-- ==================== 完整教材資料庫與互動遊戲邏輯腳本 ==================== -->
   <script>
     /* =========================================================================
        1. 圖片載入與本地圖片即時預覽處理 (P1.jpg / P2.jpg / P3.jpg)
@@ -1562,8 +2007,9 @@
       5: { digit: '5', zhWord: '五', py: 'wǔ' }
     };
 
-    /* =========================================================================
-       3. 應用程式狀態管理
+    /* ==================== 【第一部分結束】請緊接在此行下方貼上「第二部分」程式碼 ==================== */
+/* =========================================================================
+       3. 應用程式與遊戲計分狀態管理（答對 +2 分、答錯 -1 分、即時總分）
        ========================================================================= */
     const appState = {
       currentSpace: 'home',
@@ -1578,10 +2024,155 @@
       selectedVoiceURI: '',
       availableMandarinVoices: [],
       activeHighlightId: null,
-      speechSessionId: 0, // 用於中斷佇列播放
+      speechSessionId: 0,
       currentFlashcard: null,
-      flashcardHidePinyin: false
+      flashcardHidePinyin: false,
+      // 遊戲化學習狀態
+      sfxMuted: false,
+      gameAutoVoice: true,
+      spaceModes: { space1: 'chooser', space2: 'chooser', space3: 'chooser', space4: 'chooser' },
+      gameScores: { space1: 0, space2: 0, space3: 0, space4: 0 },
+      stageEarned: { space1: {}, space2: {}, space3: {}, space4: {} },
+      gameInited: { space1: false, space2: false, space3: false, space4: false }
     };
+
+    /* Web Audio 輕量遊戲音效合成器（無須外部音檔，支援手機與電腦） */
+    let gameAudioCtx = null;
+    function getGameAudioCtx() {
+      if (appState.sfxMuted) return null;
+      if (!gameAudioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) gameAudioCtx = new Ctx();
+      }
+      if (gameAudioCtx && gameAudioCtx.state === 'suspended') {
+        gameAudioCtx.resume().catch(() => {});
+      }
+      return gameAudioCtx;
+    }
+
+    function playGameSfx(type) {
+      const ctx = getGameAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const tone = (freq, start, dur, wave = 'sine', vol = 0.13) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(vol, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + dur);
+      };
+
+      if (type === 'correct') {
+        tone(523.25, now, 0.1, 'triangle', 0.15);
+        tone(659.25, now + 0.08, 0.11, 'triangle', 0.15);
+        tone(783.99, now + 0.16, 0.2, 'triangle', 0.16);
+      } else if (type === 'wrong') {
+        tone(300, now, 0.13, 'sawtooth', 0.09);
+        tone(215, now + 0.11, 0.22, 'sawtooth', 0.09);
+      } else if (type === 'win') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          tone(f, now + i * 0.09, 0.24, 'triangle', 0.16);
+        });
+      } else if (type === 'chomp') {
+        tone(195, now, 0.07, 'square', 0.1);
+        tone(390, now + 0.06, 0.1, 'triangle', 0.12);
+      } else if (type === 'flip') {
+        tone(620, now, 0.06, 'sine', 0.08);
+      }
+    }
+
+    function toggleGameSfx() {
+      appState.sfxMuted = !appState.sfxMuted;
+      const btn = document.getElementById('gm-sfx-btn');
+      if (btn) btn.textContent = appState.sfxMuted ? '🔕' : '🔔';
+      showToast(appState.sfxMuted ? '🔕' : '🔔', appState.sfxMuted ? '已關閉遊戲音效' : '已開啟遊戲音效');
+    }
+
+    function toggleGameAutoVoice() {
+      appState.gameAutoVoice = !appState.gameAutoVoice;
+      if (!appState.gameAutoVoice) stopSpeech();
+      document.querySelectorAll('.gm-voice-toggle').forEach(btn => {
+        btn.textContent = appState.gameAutoVoice ? '🔊 遊戲語音：開' : '🔇 遊戲語音：關';
+      });
+    }
+
+    function speakGameText(text, label = '遊戲普通話示範') {
+      if (!appState.gameAutoVoice) return;
+      speakText(text, null, null, label);
+    }
+
+    function getTotalGameScore() {
+      const s = appState.gameScores;
+      return s.space1 + s.space2 + s.space3 + s.space4;
+    }
+
+    function updateAllScoreUI() {
+      const total = getTotalGameScore();
+      const headerEl = document.getElementById('gm-header-total');
+      if (headerEl) headerEl.textContent = `${total} 分`;
+      const homeEl = document.getElementById('gm-home-total');
+      if (homeEl) homeEl.textContent = `${total} 分`;
+
+      ['space1', 'space2', 'space3', 'space4'].forEach(sp => {
+        document.querySelectorAll(`[data-gm-score="${sp}"]`).forEach(el => {
+          el.textContent = `${appState.gameScores[sp]} 分`;
+        });
+      });
+      document.querySelectorAll('.gm-live-total').forEach(el => {
+        el.textContent = `${total} 分`;
+      });
+    }
+
+    function showScorePopup(delta, reason = '') {
+      const pop = document.createElement('div');
+      const isPlus = delta > 0;
+      pop.className = `gm-score-pop px-4 py-2 rounded-2xl font-black text-sm sm:text-base shadow-lg border-2 flex items-center gap-1.5 ${
+        isPlus
+          ? 'bg-[#E0F4EA] text-[#1D543F] border-[#66BB94]'
+          : 'bg-[#FCE4EC] text-[#7A2E46] border-[#E88AA5]'
+      }`;
+      pop.innerHTML = `<span>${isPlus ? '🌟 +2 分' : '💦 -1 分'}</span>${reason ? `<span class="text-xs font-bold opacity-90">｜${escapeHtml(reason)}</span>` : ''}`;
+      document.body.appendChild(pop);
+      setTimeout(() => pop.remove(), 1200);
+    }
+
+    function applyGameScore(spaceKey, stageKey, delta, reason = '') {
+      appState.gameScores[spaceKey] += delta;
+      if (stageKey) {
+        appState.stageEarned[spaceKey][stageKey] = (appState.stageEarned[spaceKey][stageKey] || 0) + delta;
+      }
+      playGameSfx(delta > 0 ? 'correct' : 'wrong');
+      showScorePopup(delta, reason);
+      updateAllScoreUI();
+    }
+
+    function refundStagePoints(spaceKey, stageKey) {
+      if (stageKey && appState.stageEarned[spaceKey][stageKey]) {
+        appState.gameScores[spaceKey] -= appState.stageEarned[spaceKey][stageKey];
+        appState.stageEarned[spaceKey][stageKey] = 0;
+      }
+      updateAllScoreUI();
+    }
+
+    function clearSpaceScore(spaceKey) {
+      appState.gameScores[spaceKey] = 0;
+      appState.stageEarned[spaceKey] = {};
+      updateAllScoreUI();
+    }
+
+    function resetAllGameScores() {
+      ['space1', 'space2', 'space3', 'space4'].forEach(sp => {
+        appState.gameScores[sp] = 0;
+        appState.stageEarned[sp] = {};
+      });
+      updateAllScoreUI();
+      showToast('🔄', '已將四大空間累計總分歸零');
+    }
 
     /* =========================================================================
        4. 高品質普通話語音控制器（Web Speech API，嚴格排除粵語 zh-HK）
@@ -1596,7 +2187,6 @@
       const rawVoices = window.speechSynthesis.getVoices() || [];
       if (rawVoices.length === 0) return;
 
-      // 過濾出普通話／國語語音，嚴格排除粵語 (zh-HK / yue / Cantonese / Sin-ji / HiuGaai / WanLung / Tracy / Danny)
       const mandarinVoices = rawVoices.filter(v => {
         const lang = (v.lang || '').toLowerCase();
         const name = (v.name || '').toLowerCase();
@@ -1620,7 +2210,6 @@
         return !isCantonese;
       });
 
-      // 排序：優先選取 zh-CN / cmn-Hans 自然高品質普通話語音
       mandarinVoices.sort((a, b) => {
         const score = (v) => {
           let s = 0;
@@ -1644,7 +2233,6 @@
         return;
       }
 
-      // 保持已選語音或選取最佳普通話語音
       if (!appState.selectedVoiceURI || !mandarinVoices.some(v => v.voiceURI === appState.selectedVoiceURI)) {
         appState.selectedVoiceURI = mandarinVoices[0].voiceURI;
       }
@@ -1673,33 +2261,25 @@
       });
     }
 
-    // 清理朗讀文本（移除括號內教學提示、策略標記、轉換省略號與號數）
     function sanitizeForSpeech(rawText) {
       if (!rawText) return '';
       const numInfo = studentNumberMap[appState.selectedStudentNum] || studentNumberMap[3];
       let cleaned = rawText
-        // 移除 [策略：...]
         .replace(/\[策略：[^\]]*\]/g, '')
-        // 移除教學括號批註與引導提示
         .replace(/（引導對方深入說明）/g, '')
         .replace(/（指出[^）]*）/g, '')
         .replace(/（提出[^）]*）/g, '')
         .replace(/（不包括洗吹）/g, '，不包括洗吹，')
         .replace(/（由米商贊助）/g, '，由米商贊助，')
-        // 替換 ___號 為已選中文號數
         .replace(/___號/g, numInfo.zhWord + '號')
-        // 斜線轉為自然停頓
         .replace(/\s*\/\s*/g, '。或者：')
-        // 省略號轉為自然逗號停頓
         .replace(/……+/g, '，')
         .replace(/\.{3,}/g, '，')
-        // 移除書名引號避免部分引擎讀出符號名
         .replace(/[「」『』]/g, '');
 
       return cleaned.trim();
     }
 
-    // 將長段落切分為自然短句佇列，避免瀏覽器長句中斷問題並提升停頓自然度
     function splitIntoChunks(text) {
       const cleaned = sanitizeForSpeech(text);
       if (!cleaned) return [];
@@ -1748,7 +2328,6 @@
       updateTtsStatusUI(false);
     }
 
-    // 播放佇列：支援單段或多段連續播放（含個別高亮與自訂語速）
     function playSpeechQueue(queueItems, customRate = null) {
       if (!('speechSynthesis' in window)) {
         showToast('⚠️', '您的瀏覽器暫不支援語音朗讀功能');
@@ -1758,7 +2337,6 @@
       stopSpeech();
       const sessionId = appState.speechSessionId;
 
-      // 展開每個項目為短句步驟
       const steps = [];
       queueItems.forEach(item => {
         const chunks = splitIntoChunks(item.text);
@@ -1841,13 +2419,13 @@
     }
 
     /* =========================================================================
-       5. 空間導覽與首頁互動控制
+       5. 空間導覽與「玩遊戲學習 ／ 閱讀示範學習」雙區塊切換控制
        ========================================================================= */
     function switchSpace(spaceId) {
       stopSpeech();
+      clearPokerTimer();
       appState.currentSpace = spaceId;
 
-      // 切換視圖顯示
       document.querySelectorAll('.space-view').forEach(sec => {
         sec.classList.add('hidden');
         sec.classList.remove('view-animate');
@@ -1855,11 +2433,15 @@
       const activeSec = document.getElementById('view-' + spaceId);
       if (activeSec) {
         activeSec.classList.remove('hidden');
-        void activeSec.offsetWidth; // 觸發動畫重播
+        void activeSec.offsetWidth;
         activeSec.classList.add('view-animate');
       }
 
-      // 更新頂部導覽按鈕樣式（日式淡粉彩多色系專屬對應色）
+      // 每次進入四大空間，預設先呈現「玩遊戲學習」與「閱讀示範學習」兩個大區塊按鍵
+      if (['space1', 'space2', 'space3', 'space4'].includes(spaceId)) {
+        setSpaceMode(spaceId, 'chooser');
+      }
+
       const activeStyles = {
         home: 'bg-[#FCE4EC] text-[#7A2E46] border border-[#F5B8CB] shadow-sm',
         space1: 'bg-[#FCE4EC] text-[#7A2E46] border border-[#F5B8CB] shadow-sm',
@@ -1887,6 +2469,72 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function setSpaceMode(spaceKey, mode) {
+      stopSpeech();
+      if (spaceKey === 'space2') clearPokerTimer();
+      appState.spaceModes[spaceKey] = mode;
+
+      const chooser = document.getElementById(`chooser-${spaceKey}`);
+      const bar = document.getElementById(`modebar-${spaceKey}`);
+      const gamePanel = document.getElementById(`game-panel-${spaceKey}`);
+      const readPanel = document.getElementById(`read-panel-${spaceKey}`);
+      const btnGame = document.getElementById(`btn-mode-game-${spaceKey}`);
+      const btnRead = document.getElementById(`btn-mode-read-${spaceKey}`);
+
+      if (!chooser || !bar || !gamePanel || !readPanel) return;
+
+      if (mode === 'chooser') {
+        chooser.classList.remove('hidden');
+        bar.classList.add('hidden');
+        gamePanel.classList.add('hidden');
+        readPanel.classList.add('hidden');
+      } else {
+        chooser.classList.add('hidden');
+        bar.classList.remove('hidden');
+
+        if (mode === 'game') {
+          gamePanel.classList.remove('hidden');
+          readPanel.classList.add('hidden');
+          if (btnGame) btnGame.className = 'px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-[#FCE4EC] text-[#6B273D] border border-[#EDA4BA] shadow-sm transition';
+          if (btnRead) btnRead.className = 'px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#FAF8FC] text-ink-muted hover:text-ink border border-transparent transition';
+          launchSpaceGame(spaceKey);
+        } else {
+          gamePanel.classList.add('hidden');
+          readPanel.classList.remove('hidden');
+          if (btnRead) btnRead.className = 'px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-[#EAE2FC] text-[#372669] border border-[#CBBBF7] shadow-sm transition';
+          if (btnGame) btnGame.className = 'px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#FAF8FC] text-ink-muted hover:text-ink border border-transparent transition';
+        }
+      }
+    }
+
+    function launchSpaceGame(spaceKey) {
+      if (spaceKey === 'space1') {
+        if (!appState.gameInited.space1) {
+          appState.gameInited.space1 = true;
+          initG1Stage(0, false);
+        } else {
+          renderG1();
+        }
+      } else if (spaceKey === 'space2') {
+        appState.gameInited.space2 = true;
+        startG2Stage(g2State.levelIdx, false);
+      } else if (spaceKey === 'space3') {
+        if (!appState.gameInited.space3) {
+          appState.gameInited.space3 = true;
+          initG3Stage(0, false);
+        } else {
+          renderG3();
+        }
+      } else if (spaceKey === 'space4') {
+        if (!appState.gameInited.space4) {
+          appState.gameInited.space4 = true;
+          initG4Course(0, false);
+        } else {
+          renderG4();
+        }
+      }
+    }
+
     function toggleComparisonTable() {
       const wrapper = document.getElementById('comparisonTableWrapper');
       if (!wrapper) return;
@@ -1905,14 +2553,14 @@
       const btn = document.getElementById('fontToggleBtn');
       if (btn) {
         btn.className = isLarge
-          ? 'shrink-0 px-3 py-1.5 rounded-xl border border-[#B39DF2] bg-[#EAE2FC] text-[#372669] text-xs sm:text-sm font-bold transition flex items-center gap-1 shadow-sm'
-          : 'shrink-0 px-3 py-1.5 rounded-xl border border-[#E5DCF2] bg-[#F6F3FD] hover:bg-[#EAE2FC] text-xs sm:text-sm font-bold text-[#43317A] transition flex items-center gap-1';
+          ? 'px-3 py-1.5 rounded-xl border border-[#B39DF2] bg-[#EAE2FC] text-[#372669] text-xs sm:text-sm font-bold transition flex items-center gap-1 shadow-sm'
+          : 'px-3 py-1.5 rounded-xl border border-[#E5DCF2] bg-[#F6F3FD] hover:bg-[#EAE2FC] text-xs sm:text-sm font-bold text-[#43317A] transition flex items-center gap-1';
       }
       showToast('🔍', isLarge ? '已開啟「課堂投影大字模式」' : '已切換回「標準字體模式」');
     }
 
     /* =========================================================================
-       6. 空間一渲染邏輯（首輪發言技巧與示範：櫻粉 × 奶杏 × 抹茶綠三色分頁與分段卡片）
+       6. 原有四大空間「閱讀示範學習」渲染邏輯（100% 保留原有文字與功能）
        ========================================================================= */
     function renderSpace1() {
       const tabsContainer = document.getElementById('space1Tabs');
@@ -1942,7 +2590,6 @@
 
       contentContainer.innerHTML = `
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border-2 border-[#F3DCE4] space-y-6 view-animate">
-          <!-- 頂部技巧標籤與全篇朗讀 -->
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#F5ECEF]">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-3.5 py-1.5 rounded-xl bg-[#F6F3FD] text-[#43317A] border border-[#CBBBF7] font-extrabold text-sm">
@@ -1954,9 +2601,7 @@
             </button>
           </div>
 
-          <!-- 三段式結構卡片（櫻花粉 ‧ 奶杏鵝黃 ‧ 若草抹茶綠） -->
           <div class="space-y-4">
-            <!-- 第一段表明立場 -->
             <div id="${ex.id}-p1" class="rounded-2xl p-5 bg-[#FFF5F8] border border-[#F5C6D6] transition">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#FAD4E0] text-[#6B273D] border border-[#EDA4BA] text-xs sm:text-sm font-extrabold">
@@ -1969,7 +2614,6 @@
               <p class="speech-text text-ink font-bold text-base sm:text-lg leading-relaxed">${escapeHtml(ex.p1)}</p>
             </div>
 
-            <!-- 第二段解釋理由（兩個觀點＋解釋） -->
             <div id="${ex.id}-p2" class="rounded-2xl p-5 bg-[#FFFAF0] border border-[#F6D598] transition">
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#FDE4B4] text-[#6E4314] border border-[#EAB96A] text-xs sm:text-sm font-extrabold">
@@ -1984,7 +2628,6 @@
               </div>
             </div>
 
-            <!-- 第三段總結歸納 -->
             <div id="${ex.id}-p3" class="rounded-2xl p-5 bg-[#F2FBF6] border border-[#B2E2C9] transition">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#C8ECD9] text-[#1D543F] border border-[#8FD1B0] text-xs sm:text-sm font-extrabold">
@@ -2025,12 +2668,8 @@
       ]);
     }
 
-    /* =========================================================================
-       7. 空間二渲染邏輯（自由討論技巧與示範，支援括號批註與策略公式開關）
-       ========================================================================= */
     function formatAnnotatedText(rawText, showAnnotations) {
       const escaped = escapeHtml(rawText);
-      // 將括號內批註（指出... / 提出...）轉為柔和奶杏粉彩醒目標籤或隱藏
       return escaped.replace(/（(指出[^）]+|提出[^）]+)）/g, (match, inner) => {
         if (!showAnnotations) return '';
         return `<span class="inline-flex items-center mx-1 px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-extrabold bg-[#FFF3D9] text-[#6E4314] border border-[#F2C982] align-middle shadow-sm">💡 ${inner}</span>`;
@@ -2118,9 +2757,6 @@
       speakText(item.rawText, item.id, null, `${skill.tabName}｜${item.situation}`);
     }
 
-    /* =========================================================================
-       8. 空間三渲染邏輯（深入解釋技巧與示範 ＋ 45秒練習計時器）
-       ========================================================================= */
     function renderSpace3() {
       const tabsContainer = document.getElementById('space3Tabs');
       const contentContainer = document.getElementById('space3Content');
@@ -2145,8 +2781,6 @@
       }).join('');
 
       const opt = space3Data[appState.space3Index];
-
-      // 角色視覺配色（日式多色粉彩：幹事 A 櫻花粉、幹事 B 若草抹茶綠、幹事 C 奶杏鵝黃）
       const roleTheme = {
         A: {
           avatarBg: 'bg-gradient-to-br from-[#FAD4E0] to-[#FCE9F0] text-[#6B273D] border border-[#F2B6CA]',
@@ -2170,7 +2804,6 @@
 
       contentContainer.innerHTML = `
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border-2 border-[#CBEBD9] space-y-6 view-animate">
-          <!-- 選項基本資料、活動詳情與重點提示 -->
           <div class="space-y-3 bg-gradient-to-br from-[#F2FBF6] via-[#FFFAF0] to-[#FFF5F8] p-5 rounded-2xl border border-[#CBEBD9]">
             <h3 class="text-xl sm:text-2xl font-black text-ink">${escapeHtml(opt.fullTitle)}</h3>
             <div class="text-sm sm:text-base space-y-1.5 text-ink">
@@ -2182,20 +2815,17 @@
             </div>
           </div>
 
-          <!-- 對話標題說明（水色勿忘草粉藍標示粗體藍字） -->
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="text-lg sm:text-xl font-black text-ink">
               🗣️ 深度討論對話示範（每段發言約 40–50 秒，<span class="font-bold text-[#365399] underline decoration-2">粗體藍字</span>為常用互動短語）
             </h4>
           </div>
 
-          <!-- 5 輪角色對話氣泡 -->
           <div class="space-y-5">
             ${opt.turns.map((turn, tIdx) => {
               const theme = roleTheme[turn.roleCode] || roleTheme.A;
               return `
                 <div id="${turn.id}" class="flex flex-col sm:flex-row items-start gap-4 p-5 rounded-3xl bg-white border-2 ${theme.cardBorder} shadow-sm hover:shadow-md transition">
-                  <!-- 角色頭像 -->
                   <div class="flex sm:flex-col items-center gap-2 shrink-0">
                     <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl ${theme.avatarBg} flex items-center justify-center text-2xl shadow-sm">
                       ${theme.icon}
@@ -2203,7 +2833,6 @@
                     <span class="font-black text-sm text-ink">${tIdx + 1}. ${escapeHtml(turn.speaker)}</span>
                   </div>
 
-                  <!-- 氣泡內容 -->
                   <div class="flex-1 space-y-3 w-full">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                       <span class="px-3 py-1 rounded-xl border text-xs sm:text-sm font-extrabold ${theme.badge}">
@@ -2236,12 +2865,7 @@
       const opt = space3Data[optIdx];
       if (!opt || !opt.turns[turnIdx]) return;
       const turn = opt.turns[turnIdx];
-      speakText(
-        turn.bluePhrase + turn.restText,
-        turn.id,
-        null,
-        `${opt.tabName}｜${turn.speaker}`
-      );
+      speakText(turn.bluePhrase + turn.restText, turn.id, null, `${opt.tabName}｜${turn.speaker}`);
     }
 
     function playCurrentDialogueSequence() {
@@ -2256,7 +2880,6 @@
       playSpeechQueue(queue);
     }
 
-    // 45秒深度發言練習計時器邏輯
     let practiceTimerInterval = null;
     let practiceElapsed = 0;
 
@@ -2312,9 +2935,6 @@
       }
     }
 
-    /* =========================================================================
-       9. 空間四渲染邏輯（討論互動短語：若草抹茶綠、奶杏鵝黃、藤紫粉三色分類）
-       ========================================================================= */
     function getDynamicPhrase19() {
       const info = studentNumberMap[appState.selectedStudentNum] || studentNumberMap[3];
       return {
@@ -2361,21 +2981,17 @@
         const st = accentStyles[cat.accent] || accentStyles.matcha;
         return `
           <div class="space-y-4 view-animate">
-            <!-- 分類標題橫條 -->
             <div class="${st.headerBg} rounded-2xl px-5 py-3.5 shadow-sm flex flex-wrap items-baseline justify-between gap-2">
               <h3 class="text-lg sm:text-xl font-black">${escapeHtml(cat.titleZh)}</h3>
               <span class="font-pinyin text-xs sm:text-sm font-semibold ${st.subPy}">(${escapeHtml(cat.titlePy)})</span>
             </div>
 
-            <!-- 短語卡片網格 -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               ${cat.items.map(item => {
                 const cardId = `phrase-card-${item.num}`;
                 let displayPinyin = item.pinyin;
-
                 if (item.isNumberCustomizable) {
-                  const dyn = getDynamicPhrase19();
-                  displayPinyin = dyn.pinyinDisplay;
+                  displayPinyin = getDynamicPhrase19().pinyinDisplay;
                 }
 
                 return `
@@ -2396,12 +3012,10 @@
                         </button>
                       </div>
 
-                      <!-- 標準聲調普通話拼音 -->
                       <p class="pinyin-text font-pinyin text-sm sm:text-base font-semibold text-[#365399] leading-relaxed tracking-wide ${pinyinClass}">
                         ${escapeHtml(displayPinyin)}
                       </p>
 
-                      <!-- 繁體中文短語 -->
                       <p class="speech-text text-lg sm:text-xl font-black text-ink leading-snug">
                         ${item.isNumberCustomizable
                           ? `剛才<span class="inline-block px-2 py-0.5 mx-0.5 rounded-lg bg-[#FCE4EC] text-[#7A2E46] border border-[#F5B8CB]">${appState.selectedStudentNum}</span>號同學提到的……，我也很感興趣，你可以說得再詳細點兒嗎？<span class="text-sm font-bold text-ink-muted">（引導對方深入說明）</span>`
@@ -2409,7 +3023,6 @@
                         }
                       </p>
 
-                      <!-- 第 1 條專屬：分開點擊兩句朗讀 -->
                       ${item.splitParts ? `
                         <div class="pt-1 flex flex-wrap gap-2" onclick="event.stopPropagation()">
                           <button onclick="speakText('${item.splitParts[0]}', '${cardId}', null, '#1 上半句')" class="px-3 py-1 rounded-lg bg-[#F2FBF6] hover:bg-[#E0F4EA] text-[#1D543F] border border-[#B2E2C9] text-xs font-bold transition">
@@ -2421,7 +3034,6 @@
                         </div>
                       ` : ''}
 
-                      <!-- 第 19 條專屬：選擇 1–5 號同學填入 ___ -->
                       ${item.isNumberCustomizable ? `
                         <div class="pt-2 flex flex-wrap items-center gap-1.5" onclick="event.stopPropagation()">
                           <span class="text-xs font-extrabold text-ink-muted">填入同學號數：</span>
@@ -2441,7 +3053,6 @@
                       ` : ''}
                     </div>
 
-                    <!-- 底部發音控制列 -->
                     <div class="pt-3 border-t border-[#F2EFF5] flex flex-wrap items-center justify-between gap-2" onclick="event.stopPropagation()">
                       <button
                         onclick="speakPhraseByNum(${item.num}, false)"
@@ -2510,13 +3121,10 @@
     function togglePinyinVisibility() {
       appState.showPinyin = !appState.showPinyin;
       const txt = document.getElementById('togglePinyinText');
-      if (txt) {
-        txt.textContent = appState.showPinyin ? '隱藏拼音（自測模式）' : '顯示全部拼音';
-      }
+      if (txt) txt.textContent = appState.showPinyin ? '隱藏拼音（自測模式）' : '顯示全部拼音';
       renderSpace4();
     }
 
-    // 隨機抽卡口語練習模式
     function openFlashcardModal() {
       const panel = document.getElementById('flashcardPanel');
       if (panel) {
@@ -2541,7 +3149,7 @@
       });
       const pick = allPool[Math.floor(Math.random() * allPool.length)];
       appState.currentFlashcard = pick;
-      appState.flashcardHidePinyin = true; // 預設先遮蓋拼音鼓勵學生自測
+      appState.flashcardHidePinyin = true;
       updateFlashcardUI();
     }
 
@@ -2553,7 +3161,6 @@
       const zhEl = document.getElementById('flashcardZh');
 
       if (catEl) catEl.textContent = `${catTitle} (#${item.num})`;
-
       if (item.isNumberCustomizable) {
         const dyn = getDynamicPhrase19();
         if (pyEl) pyEl.textContent = dyn.pinyinDisplay;
@@ -2562,10 +3169,7 @@
         if (pyEl) pyEl.textContent = item.pinyin;
         if (zhEl) zhEl.textContent = item.zh;
       }
-
-      if (pyEl) {
-        pyEl.classList.toggle('pinyin-masked', appState.flashcardHidePinyin);
-      }
+      if (pyEl) pyEl.classList.toggle('pinyin-masked', appState.flashcardHidePinyin);
     }
 
     function toggleFlashcardPinyinPeek() {
@@ -2581,7 +3185,1401 @@
     }
 
     /* =========================================================================
-       10. 工具函式：剪貼簿複製 (execCommand 相容 iframe) 與 Toast 提示框
+       7. 【空間一遊戲】首輪發言「搭積木拼圖遊戲」（立體斜角方塊堆疊）
+       ========================================================================= */
+    const g1LayerShapes = [
+      {
+        label: '第 1 層（地基）：第一段表明立場',
+        badgeBg: 'bg-[#FCE4EC] text-[#6B273D] border-[#EDA4BA]',
+        cells: [[9,4,'magenta'],[9,5,'magenta'],[8,2,'yellow'],[8,4,'cyan'],[8,5,'yellow'],[8,6,'yellow']]
+      },
+      {
+        label: '第 2 層：第二段總起核心原因',
+        badgeBg: 'bg-[#E0F7FA] text-[#006064] border-[#80DEEA]',
+        cells: [[7,2,'orange'],[7,4,'cyan'],[7,5,'yellow'],[7,6,'yellow']]
+      },
+      {
+        label: '第 3 層：第二段「首先」核心觀點拓展',
+        badgeBg: 'bg-[#FFF0D4] text-[#6E4314] border-[#F6CF8E]',
+        cells: [[6,1,'orange'],[6,2,'orange'],[6,4,'cyan'],[6,5,'yellow'],[6,6,'yellow']]
+      },
+      {
+        label: '第 4 層：第二段「其次／另外／再者」多角度分析',
+        badgeBg: 'bg-[#FFF8E1] text-[#7C4A15] border-[#FFE082]',
+        cells: [[5,2,'orange'],[5,4,'cyan'],[5,5,'yellow'],[4,4,'cyan'],[4,5,'yellow']]
+      },
+      {
+        label: '第 5 層（封頂）：第三段總結歸納',
+        badgeBg: 'bg-[#E6ECFC] text-[#2B3F70] border-[#ADC4F5]',
+        cells: [[3,4,'yellow'],[3,5,'yellow'],[1,2,'blue']]
+      }
+    ];
+
+    const g1State = {
+      speechIdx: 0,
+      placedCount: 0,
+      pool: [],
+      wrongPieceId: null,
+      feedback: '',
+      completedSpeeches: {}
+    };
+
+    function initG1Stage(idx, resetStagePts = false) {
+      stopSpeech();
+      const stKey = `s1-${idx}`;
+      if (resetStagePts) refundStagePoints('space1', stKey);
+
+      g1State.speechIdx = idx;
+      g1State.placedCount = 0;
+      g1State.wrongPieceId = null;
+
+      const ex = space1Data[idx];
+      const otherEx = space1Data[(idx + 1) % space1Data.length];
+      const pieces = [
+        { id: 'step-0', step: 0, text: ex.p1, cubeColor: 'gm-blk-magenta' },
+        { id: 'step-1', step: 1, text: ex.p2Points[0], cubeColor: 'gm-blk-cyan' },
+        { id: 'step-2', step: 2, text: ex.p2Points[1], cubeColor: 'gm-blk-orange' },
+        { id: 'step-3', step: 3, text: ex.p2Points[2], cubeColor: 'gm-blk-yellow' },
+        { id: 'step-4', step: 4, text: ex.p3, cubeColor: 'gm-blk-blue' },
+        { id: 'trap-0', step: -1, text: otherEx.p2Points[1], cubeColor: 'gm-blk-orange', isTrap: true }
+      ];
+
+      for (let i = pieces.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pieces[i], pieces[j]] = [pieces[j], pieces[i]];
+      }
+      g1State.pool = pieces;
+      g1State.feedback = `🎯 目標：請拼湊「${ex.tabTitle}」的首輪發言！先從下方點擊【第 1 層：第一段表明立場】的積木吧！`;
+      renderG1();
+    }
+
+    function pickG1Piece(pieceId) {
+      const piece = g1State.pool.find(p => p.id === pieceId);
+      if (!piece || piece.used || g1State.placedCount >= 5) return;
+      const stKey = `s1-${g1State.speechIdx}`;
+
+      if (piece.step === g1State.placedCount) {
+        piece.used = true;
+        g1State.placedCount++;
+        g1State.wrongPieceId = null;
+        applyGameScore('space1', stKey, 2, '積木拼湊正確');
+        speakGameText(piece.text, `第 ${g1State.placedCount} 層積木`);
+
+        if (g1State.placedCount >= 5) {
+          g1State.completedSpeeches[g1State.speechIdx] = true;
+          g1State.feedback = '🎉 太棒了！五層首輪發言積木塔完美封頂！可點擊全篇朗讀或挑戰下一篇！';
+          setTimeout(() => playGameSfx('win'), 260);
+        } else {
+          g1State.feedback = `✅ 完美接合！接下來請挑選【${g1LayerShapes[g1State.placedCount].label}】的積木！`;
+        }
+        renderG1();
+      } else {
+        g1State.wrongPieceId = pieceId;
+        applyGameScore('space1', stKey, -1, piece.isTrap ? '誤選其他活動干擾積木' : '積木層次順序未對');
+        if (piece.isTrap) {
+          g1State.feedback = '⚠️ 哎呀！這塊是「其他候選義工活動」的內容，請緊扣本關主題重新挑選！（-1分）';
+        } else {
+          g1State.feedback = `⚠️ 順序不對喔！目前需要先搭好【${g1LayerShapes[g1State.placedCount].label}】，再往上堆疊！（-1分）`;
+        }
+        renderG1();
+      }
+    }
+
+    function resetAllG1() {
+      clearSpaceScore('space1');
+      g1State.completedSpeeches = {};
+      initG1Stage(0, false);
+      showToast('🔄', '已重置「搭積木拼圖遊戲」並重新開始挑戰');
+    }
+
+    function renderG1() {
+      const box = document.getElementById('game-panel-space1');
+      if (!box) return;
+      const ex = space1Data[g1State.speechIdx];
+
+      const cellMap = {};
+      for (let lv = 0; lv < g1State.placedCount; lv++) {
+        const isNewest = lv === g1State.placedCount - 1;
+        g1LayerShapes[lv].cells.forEach(([r, c, clr]) => {
+          cellMap[`${r}-${c}`] = { clr, isNewest };
+        });
+      }
+
+      let gridCellsHtml = '';
+      for (let r = 1; r <= 9; r++) {
+        for (let c = 1; c <= 8; c++) {
+          const hit = cellMap[`${r}-${c}`];
+          if (hit) {
+            gridCellsHtml += `<div class="gm-bevel-cell gm-blk-${hit.clr} ${hit.isNewest ? 'gm-drop-anim' : ''} w-full aspect-square"></div>`;
+          } else {
+            gridCellsHtml += `<div class="w-full aspect-square border border-white/[0.04]"></div>`;
+          }
+        }
+      }
+
+      const orderedPlaced = [];
+      for (let s = 0; s < g1State.placedCount; s++) {
+        const found = g1State.pool.find(p => p.step === s);
+        if (found) orderedPlaced.push({ ...found, meta: g1LayerShapes[s] });
+      }
+
+      box.innerHTML = `
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-[#F4BFCF] shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#F7E6EC]">
+            <div class="flex flex-wrap gap-2">
+              ${space1Data.map((item, idx) => {
+                const active = idx === g1State.speechIdx;
+                const done = g1State.completedSpeeches[idx];
+                return `
+                  <button onclick="initG1Stage(${idx}, false)" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-black transition flex items-center gap-1.5 ${
+                    active
+                      ? 'bg-[#FCE4EC] text-[#6B273D] border-2 border-[#D9728C] shadow-sm'
+                      : 'bg-[#FAF7F9] text-ink border border-[#EADCE2] hover:bg-[#FFF5F8]'
+                  }">
+                    <span>${done ? '✅' : '🧱'}</span>
+                    <span>${escapeHtml(item.tabTitle)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="initG1Stage(${g1State.speechIdx}, true)" class="px-3.5 py-2 rounded-xl bg-[#FFF5F8] hover:bg-[#FCE4EC] text-[#7A2E46] border border-[#F5B8CB] text-xs sm:text-sm font-extrabold transition">
+                🔄 重玩本篇
+              </button>
+              <button onclick="resetAllG1()" class="px-3.5 py-2 rounded-xl bg-[#F6F3FD] hover:bg-[#EAE2FC] text-[#43317A] border border-[#CBBBF7] text-xs sm:text-sm font-extrabold transition">
+                🔁 重新挑戰整個遊戲
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl px-4 py-3 bg-gradient-to-r from-[#FFF5F8] to-[#FFFAF0] border border-[#F5C6D6] flex flex-wrap items-center justify-between gap-2">
+            <p class="text-sm sm:text-base font-extrabold text-[#6B273D]">${escapeHtml(g1State.feedback)}</p>
+            <span class="text-xs font-black px-3 py-1 rounded-full bg-white text-[#7A2E46] border border-[#F5B8CB]">堆疊進度：${g1State.placedCount} / 5 層</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-4 flex flex-col items-center">
+              <div class="w-full max-w-[290px] gm-tetris-board rounded-2xl p-2.5 grid grid-cols-8 gap-0.5">
+                ${gridCellsHtml}
+              </div>
+              <p class="text-xs font-bold text-ink-muted mt-2 text-center">✨ 每選對一段發言，立體方塊積木就會落下築塔！</p>
+            </div>
+
+            <div class="lg:col-span-8 space-y-5">
+              <div class="rounded-2xl p-4 bg-[#FAF8FC] border-2 border-dashed border-[#DFD4E6] space-y-2.5 min-h-[120px]">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs sm:text-sm font-black text-[#43317A]">🏗️ 已搭建的首輪發言（${escapeHtml(ex.tabTitle)}）</span>
+                  ${g1State.placedCount === 5 ? `
+                    <button onclick="speakSpace1Full(${g1State.speechIdx})" class="px-3.5 py-1 rounded-xl bg-[#C8ECD9] hover:bg-[#B2E2C9] text-[#1D543F] border border-[#8FD1B0] text-xs font-black shadow-sm">
+                      🔊 朗讀完整首輪發言
+                    </button>
+                  ` : ''}
+                </div>
+
+                ${orderedPlaced.length === 0 ? `
+                  <div class="py-6 text-center text-xs sm:text-sm font-bold text-ink-light">
+                    尚未放入積木 —— 請點擊下方積木開始搭建第 1 層地基！
+                  </div>
+                ` : orderedPlaced.map(item => `
+                  <div class="gm-drop-anim p-3.5 rounded-xl bg-white border border-[#E6DCE8] shadow-sm flex items-start gap-3">
+                    <div class="w-6 h-6 shrink-0 gm-bevel-cell ${item.cubeColor} mt-0.5"></div>
+                    <div class="flex-1 space-y-1">
+                      <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-black border ${item.meta.badgeBg}">${escapeHtml(item.meta.label)}</span>
+                      <p class="speech-text text-sm sm:text-base font-semibold text-ink leading-relaxed">${escapeHtml(item.text)}</p>
+                    </div>
+                  </div>
+                `).join('')}
+
+                ${g1State.placedCount === 5 && g1State.speechIdx < 2 ? `
+                  <div class="pt-2 text-right">
+                    <button onclick="initG1Stage(${g1State.speechIdx + 1}, false)" class="px-5 py-2.5 rounded-2xl bg-[#D9728C] hover:bg-[#C45D78] text-white font-black text-sm shadow-md transition">
+                      挑戰下一篇首輪發言拼圖 →
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+
+              ${g1State.placedCount < 5 ? `
+                <div class="space-y-2.5">
+                  <h4 class="text-xs sm:text-sm font-black text-ink-muted">🧩 點擊選擇下一塊正確的發言積木（小心混有 1 塊其他活動的干擾積木！）：</h4>
+                  <div class="grid grid-cols-1 gap-3">
+                    ${g1State.pool.filter(p => !p.used).map(p => `
+                      <button
+                        onclick="pickG1Piece('${p.id}')"
+                        class="${g1State.wrongPieceId === p.id ? 'gm-shake border-[#E57373] bg-[#FFF5F5]' : 'border-[#E6DCE2] bg-white hover:border-[#D9728C] hover:bg-[#FFF9FB]'} text-left p-4 rounded-2xl border-2 shadow-sm transition flex items-start gap-3.5 group"
+                      >
+                        <div class="flex flex-col gap-1 shrink-0 pt-0.5">
+                          <span class="w-5 h-5 gm-bevel-cell ${p.cubeColor} block"></span>
+                          <span class="w-5 h-5 gm-bevel-cell ${p.cubeColor} block"></span>
+                        </div>
+                        <span class="speech-text text-sm sm:text-base font-semibold text-ink leading-relaxed group-hover:text-[#6B273D]">${escapeHtml(p.text)}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       8. 【空間二遊戲】自由討論「10 秒記憶撲克遊戲」（由 3 張牌遞增至 6 張牌）
+       ========================================================================= */
+    function cleanMetaNotes(str) {
+      return str.replace(/（(指出[^）]+|提出[^）]+)）/g, '');
+    }
+
+    function getPokerLevels() {
+      return [
+        {
+          cardCount: 3,
+          badge: 'Lv.1｜3 張牌',
+          title: '技巧四：歸納總結（達成共識・時間充足）',
+          strategy: space2Data[3].items[0].strategy,
+          segments: [
+            '大家的意見都很不錯，現在讓我來總結一下。',
+            '剛才我們都認為長者家居探訪有貼心的上門量血壓、貼春聯服務，還有米商贊助的福米，因此是三個活動中最能讓獨居老人感受到節日溫暖的活動。',
+            '加上長者家居探訪預算只需1,500元，是三個項目中開支最低的活動，所以最能達到善用資源、為居民送上關心的活動目的。'
+          ],
+          fullRef: cleanMetaNotes(space2Data[3].items[0].rawText)
+        },
+        {
+          cardCount: 4,
+          badge: 'Lv.2｜4 張牌',
+          title: '技巧一：中段小結（當有一個活動沒有人選擇時）',
+          strategy: space2Data[0].items[0].strategy,
+          segments: [
+            '雖然我們選擇的活動各不相同，但大家在捨棄項目上已經達成共識，就是我們都認為探訪復康人士不是最佳選擇。',
+            '因此，我建議接下來的時間，集中討論義務理髮和長者家居探訪哪個更好。',
+            '我認為3號幹事選擇的長者家居探訪雖然貼心，但服務人數只有20人，受惠範圍較窄；',
+            '但義務理髮能服務多達50位本區居民，能讓更多居民受惠，影響面更廣。'
+          ],
+          fullRef: cleanMetaNotes(space2Data[0].items[0].rawText)
+        },
+        {
+          cardCount: 4,
+          badge: 'Lv.3｜4 張牌（比較）',
+          title: '技巧三：能言善道（比較說明加強說服力）',
+          strategy: space2Data[2].items[1].strategy,
+          segments: [
+            '我發現大家在選擇活動時，都以「把關心送到居民心坎裡」作為考慮依據。',
+            '在這個選擇原則下，我認為長者家居探訪可能更為恰當，因為我們是兩人一組主動走進獨居老人家中，面對面關心他們的健康與生活起居，非常切合這次舉辦義工活動的目的。',
+            '相對而言，義務理髮連洗頭和吹乾都不包括，交流時間比較短暫；',
+            '而探訪復康人士屬於集體活動，在深入照顧個人需要方面也遜色不少。不知道大家是否認同我的看法？'
+          ],
+          fullRef: cleanMetaNotes(space2Data[2].items[1].rawText)
+        },
+        {
+          cardCount: 5,
+          badge: 'Lv.4｜5 張牌',
+          title: '技巧三：能言善道（舉例說明加強說服力）',
+          strategy: space2Data[2].items[0].strategy,
+          segments: [
+            '基於大家都重視的「切實解決居民困難」這個原則，我非常認同，因為這最能體現社區關懷的價值。',
+            '就像新聞裡經常報導，不少獨居老人因為行動不便，過年時連登高貼春聯都容易發生危險；',
+            '很多長者平時缺乏健康意識，家裡也沒有血壓計可以定期檢查；',
+            '還有一些基層老人平時生活十分節儉，很少添置年貨。',
+            '所以長者家居探訪包含了貼春聯、量血壓和送福米等貼心服務，是最適合的新年義工活動。'
+          ],
+          fullRef: cleanMetaNotes(space2Data[2].items[0].rawText)
+        },
+        {
+          cardCount: 5,
+          badge: 'Lv.5｜5 張牌（反對）',
+          title: '技巧二：靈活回應（婉轉表達不同意）',
+          strategy: space2Data[1].items[1].strategy,
+          segments: [
+            '我對你的看法有所保留。',
+            '你提到義務理髮能服務50人，受惠人數最多，但活動採取「先到先得、額滿即止」的方式，當天上午9點半就要開始登記。',
+            '冬天早上天氣寒冷，如果讓體弱的老人家一大早在中心外排隊等候，萬一拿不到名額，反而會讓他們失望甚至著涼，',
+            '這就與我們送上關心的初衷背道而馳了。',
+            '反觀探訪復康人士不用排隊，大家在室內一起唱賀年歌、做掛飾，既溫馨又安全，關懷效果更理想。'
+          ],
+          fullRef: cleanMetaNotes(space2Data[1].items[1].rawText)
+        },
+        {
+          cardCount: 6,
+          badge: 'Lv.6｜6 張牌最高挑戰',
+          title: '技巧一：中段小結（當每個活動都有組員選擇時）',
+          strategy: space2Data[0].items[1].strategy,
+          segments: [
+            '雖然各位幹事選擇的活動各不相同，有兩位幹事選擇義務理髮，一位幹事選擇探訪復康人士，我和5號幹事則選擇了長者家居探訪，',
+            '但我認為大家都能在選擇原則上初步達成共識，也就是所選活動都能切實關懷居民、送上新年祝福。',
+            '接下來，我們再就服務深度和資源運用進一步討論，好嗎？',
+            '我認為3號幹事選擇的探訪復康人士開支高達2,500元，而且服務對象只限中心院友，受惠層面比較局限；',
+            '但長者家居探訪開支只需1,500元，',
+            '又能走進社區照顧最缺乏支援的獨居老人，關懷更為深入。'
+          ],
+          fullRef: cleanMetaNotes(space2Data[0].items[1].rawText)
+        }
+      ];
+    }
+
+    const pokerSuits = [
+      { sym: '♠', color: 'text-[#332E38]', rank: 'A' },
+      { sym: '♥', color: 'text-[#D9536F]', rank: '2' },
+      { sym: '♣', color: 'text-[#2E6B52]', rank: '3' },
+      { sym: '♦', color: 'text-[#D68227]', rank: '4' },
+      { sym: '♠', color: 'text-[#43317A]', rank: '5' },
+      { sym: '♥', color: 'text-[#C94A6A]', rank: '6' }
+    ];
+
+    const g2State = {
+      levelIdx: 0,
+      phase: 'memorize',
+      timeLeft: 10.0,
+      cards: [],
+      nextOrder: 0,
+      peekCardIdx: null,
+      completedLevels: {},
+      timerId: null,
+      locked: false
+    };
+
+    function clearPokerTimer() {
+      if (g2State.timerId) {
+        clearInterval(g2State.timerId);
+        g2State.timerId = null;
+      }
+    }
+
+    function startG2Stage(lvlIdx, resetStagePts = false) {
+      stopSpeech();
+      clearPokerTimer();
+      const stKey = `s2-${lvlIdx}`;
+      if (resetStagePts) refundStagePoints('space2', stKey);
+
+      const levels = getPokerLevels();
+      const lv = levels[lvlIdx];
+      g2State.levelIdx = lvlIdx;
+      g2State.phase = 'memorize';
+      g2State.timeLeft = 10.0;
+      g2State.nextOrder = 0;
+      g2State.peekCardIdx = null;
+      g2State.locked = false;
+
+      const deck = lv.segments.map((seg, idx) => ({
+        order: idx,
+        text: seg,
+        suit: pokerSuits[idx],
+        solved: false
+      }));
+
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      if (deck.every((c, i) => c.order === i) && deck.length > 1) {
+        [deck[0], deck[1]] = [deck[1], deck[0]];
+      }
+      g2State.cards = deck;
+      renderG2();
+
+      const startAt = Date.now();
+      g2State.timerId = setInterval(() => {
+        const elapsed = (Date.now() - startAt) / 1000;
+        g2State.timeLeft = Math.max(0, 10 - elapsed);
+        const bar = document.getElementById('gm-poker-bar');
+        const secTxt = document.getElementById('gm-poker-sec');
+        if (bar) bar.style.width = `${(g2State.timeLeft / 10) * 100}%`;
+        if (secTxt) secTxt.textContent = g2State.timeLeft.toFixed(1);
+
+        if (g2State.timeLeft <= 0) {
+          flipPokerCardsDown();
+        }
+      }, 80);
+    }
+
+    function flipPokerCardsDown() {
+      clearPokerTimer();
+      if (g2State.phase !== 'memorize') return;
+      g2State.phase = 'play';
+      playGameSfx('flip');
+      renderG2();
+    }
+
+    function clickG2Card(slotIdx) {
+      if (g2State.phase !== 'play' || g2State.locked) return;
+      const card = g2State.cards[slotIdx];
+      if (!card || card.solved) return;
+      const stKey = `s2-${g2State.levelIdx}`;
+
+      if (card.order === g2State.nextOrder) {
+        card.solved = true;
+        g2State.nextOrder++;
+        applyGameScore('space2', stKey, 2, `成功翻出第 ${g2State.nextOrder} 張`);
+        speakGameText(card.text, `撲克第 ${g2State.nextOrder} 句`);
+
+        if (g2State.nextOrder >= g2State.cards.length) {
+          g2State.phase = 'won';
+          g2State.completedLevels[g2State.levelIdx] = true;
+          setTimeout(() => playGameSfx('win'), 250);
+        }
+        renderG2();
+      } else {
+        g2State.locked = true;
+        g2State.peekCardIdx = slotIdx;
+        applyGameScore('space2', stKey, -1, `這張是第 ${card.order + 1} 句`);
+        renderG2();
+        setTimeout(() => {
+          g2State.peekCardIdx = null;
+          g2State.locked = false;
+          renderG2();
+        }, 1150);
+      }
+    }
+
+    function speakG2FullLevel(lvlIdx) {
+      const levels = getPokerLevels();
+      if (levels[lvlIdx]) speakText(levels[lvlIdx].fullRef, null, null, levels[lvlIdx].title);
+    }
+
+    function resetAllG2() {
+      clearPokerTimer();
+      clearSpaceScore('space2');
+      g2State.completedLevels = {};
+      startG2Stage(0, false);
+      showToast('🃏', '已重置「10 秒記憶撲克遊戲」並由 3 張牌重新開始');
+    }
+
+    function renderG2() {
+      const box = document.getElementById('game-panel-space2');
+      if (!box) return;
+      const levels = getPokerLevels();
+      const lv = levels[g2State.levelIdx];
+      const slotLabels = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+      const solvedInOrder = [];
+      for (let i = 0; i < g2State.nextOrder; i++) {
+        const c = g2State.cards.find(x => x.order === i);
+        if (c) solvedInOrder.push(c);
+      }
+
+      box.innerHTML = `
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-[#F5CE89] shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#F7EBD6]">
+            <div class="flex flex-wrap gap-1.5 sm:gap-2">
+              ${levels.map((item, idx) => {
+                const active = idx === g2State.levelIdx;
+                const done = g2State.completedLevels[idx];
+                return `
+                  <button onclick="startG2Stage(${idx}, false)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-1 ${
+                    active
+                      ? 'bg-[#FFF0D4] text-[#6E4314] border-2 border-[#DF9A43] shadow-sm'
+                      : 'bg-[#FAF7F2] text-ink border border-[#EAE0D0] hover:bg-[#FFF8EB]'
+                  }">
+                    <span>${done ? '✅' : '🃏'}</span>
+                    <span>${escapeHtml(item.badge)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button onclick="startG2Stage(${g2State.levelIdx}, true)" class="px-3.5 py-2 rounded-xl bg-[#FFFAF0] hover:bg-[#FFF0D4] text-[#7C4A15] border border-[#F6CF8E] text-xs sm:text-sm font-extrabold transition">
+                🔄 重新看牌 10 秒
+              </button>
+              <button onclick="resetAllG2()" class="px-3.5 py-2 rounded-xl bg-[#F6F3FD] hover:bg-[#EAE2FC] text-[#43317A] border border-[#CBBBF7] text-xs sm:text-sm font-extrabold transition">
+                🔁 重新挑戰整個遊戲
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-gradient-to-r from-[#FFFAF0] via-[#FFF5F8] to-[#F2F6FE] border border-[#F6D598] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base sm:text-lg font-black text-ink">${escapeHtml(lv.title)}</h3>
+                <p class="text-xs sm:text-sm font-bold text-[#35407A] mt-0.5">🧭 [${escapeHtml(lv.strategy)}]</p>
+              </div>
+
+              ${g2State.phase === 'memorize' ? `
+                <button onclick="flipPokerCardsDown()" class="px-4 py-2 rounded-xl bg-[#DF9A43] hover:bg-[#C6832E] text-white text-xs sm:text-sm font-black shadow-sm transition">
+                  ⚡ 我已記熟，立即蓋牌！
+                </button>
+              ` : ''}
+            </div>
+
+            ${g2State.phase === 'memorize' ? `
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap justify-between gap-1 text-xs sm:text-sm font-black text-[#7C4A15]">
+                  <span>👀 請在 10 秒內記住各張撲克牌的【順序第 1～${lv.cardCount} 句】與所在牌位！</span>
+                  <span>倒數 <span id="gm-poker-sec" class="font-pinyin text-base text-[#D9728C]">${g2State.timeLeft.toFixed(1)}</span> 秒</span>
+                </div>
+                <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-[#F0C67D]">
+                  <div id="gm-poker-bar" class="h-full bg-gradient-to-r from-[#DF9A43] to-[#D9728C] transition-all duration-75" style="width: ${(g2State.timeLeft / 10) * 100}%"></div>
+                </div>
+              </div>
+            ` : g2State.phase === 'play' ? `
+              <div class="text-sm sm:text-base font-black text-[#6B273D] bg-white/90 px-3.5 py-2 rounded-xl border border-[#F5C6D6]">
+                🎯 撲克已蓋上！請點擊翻開【順序第 ${g2State.nextOrder + 1} 句】（目前進度：${g2State.nextOrder} / ${lv.cardCount} 張）
+              </div>
+            ` : `
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-[#E0F4EA] px-4 py-2.5 rounded-xl border border-[#8FD1B0]">
+                <span class="text-sm sm:text-base font-black text-[#1D543F]">🎉 恭喜全部依序翻對！成功記住本段討論技巧結構！</span>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="speakG2FullLevel(${g2State.levelIdx})" class="px-3.5 py-1.5 rounded-xl bg-white text-[#1D543F] border border-[#8FD1B0] text-xs font-black">
+                    🔊 朗讀整段示範
+                  </button>
+                  ${g2State.levelIdx < levels.length - 1 ? `
+                    <button onclick="startG2Stage(${g2State.levelIdx + 1}, false)" class="px-4 py-1.5 rounded-xl bg-[#1D543F] text-white text-xs font-black shadow-sm">
+                      挑戰下一關（${levels[g2State.levelIdx + 1].cardCount}張牌）→
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            `}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${g2State.cards.map((card, sIdx) => {
+              const isFaceUp = g2State.phase === 'memorize' || card.solved || g2State.peekCardIdx === sIdx || g2State.phase === 'won';
+              const isWrongPeek = g2State.peekCardIdx === sIdx;
+              return `
+                <div class="gm-poker-perspective" onclick="clickG2Card(${sIdx})">
+                  <div class="gm-poker-inner ${isFaceUp ? '' : 'is-facedown'} cursor-pointer" style="min-height: 215px;">
+                    <div class="gm-poker-face p-4 flex flex-col justify-between border-2 shadow-sm ${
+                      card.solved
+                        ? 'bg-[#F2FBF6] border-[#66BB94]'
+                        : isWrongPeek
+                          ? 'bg-[#FFF0F3] border-[#E57373] gm-shake'
+                          : 'bg-white border-[#E6DCE2]'
+                    }">
+                      <div class="flex items-center justify-between border-b border-[#F2ECEF] pb-1.5 shrink-0">
+                        <span class="font-black text-sm sm:text-base ${card.suit.color} flex items-center gap-1">
+                          <span>${card.suit.sym}</span><span>順序第 ${card.order + 1} 句</span>
+                        </span>
+                        <span class="px-2 py-0.5 rounded-md bg-[#FAF6F0] text-[11px] font-extrabold text-ink-muted border border-[#EAE0D2]">牌位 ${slotLabels[sIdx]}</span>
+                      </div>
+                      <div class="overflow-y-auto my-2 pr-0.5">
+                        <p class="speech-text text-xs sm:text-sm font-bold text-ink leading-relaxed">${escapeHtml(card.text)}</p>
+                      </div>
+                      <div class="flex justify-between items-center text-xs font-black ${card.suit.color} shrink-0">
+                        <span>${card.solved ? '✅ 已翻開' : isWrongPeek ? '❌ 順序不對' : '記憶牌面'}</span>
+                        <span>${card.suit.rank}${card.suit.sym}</span>
+                      </div>
+                    </div>
+
+                    <div class="gm-poker-back p-4 border-2 border-[#EAB96A] shadow-md flex flex-col items-center justify-center text-center hover:scale-[1.02] transition">
+                      <div class="w-12 h-12 rounded-2xl bg-white/90 border border-[#F5C6D6] flex items-center justify-center text-xl font-black text-[#7A2E46] shadow-sm mb-2">
+                        ${slotLabels[sIdx]}
+                      </div>
+                      <span class="px-3 py-1 rounded-full bg-white/90 text-xs font-black text-[#6E4314] border border-[#F6CF8E]">點擊翻開牌位 ${slotLabels[sIdx]}</span>
+                      <span class="text-[11px] font-bold text-[#5C4751] mt-1.5">♠ ♥ ♣ ♦</span>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${solvedInOrder.length > 0 ? `
+            <div class="rounded-2xl p-4 bg-[#F9FBF9] border border-[#B2E2C9] space-y-1.5">
+              <div class="text-xs font-black text-[#1D543F]">📝 已依序還原的討論內容：</div>
+              <p class="speech-text text-sm sm:text-base font-semibold text-ink leading-relaxed">
+                ${solvedInOrder.map(c => `<span class="mr-0.5">${escapeHtml(c.text)}</span>`).join('')}
+              </p>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       9. 【空間三遊戲】深入解釋「四隻河馬吃詞彙珠子」填充遊戲（支援手機點擊河馬選詞）
+       ========================================================================= */
+    const hippoStages = [
+      {
+        optIdx: 0, turnIdx: 0, label: '義務理髮 ① 剪髮互動',
+        blanks: [
+          { ans: '細心詢問', pool: ['細心詢問', '隨意決定', '匆忙跳過', '大聲催促'] },
+          { ans: '聊家常、說吉祥話', pool: ['聊家常、說吉祥話', '全程保持沉默', '推銷收費產品', '低頭看手機'] },
+          { ans: '精神抖擻的笑容', pool: ['精神抖擻的笑容', '疲憊無奈的神情', '焦急排隊的樣子', '失望離開的背影'] }
+        ]
+      },
+      {
+        optIdx: 0, turnIdx: 2, label: '義務理髮 ② 執行風險',
+        blanks: [
+          { ans: '吹風排隊', pool: ['吹風排隊', '網上預約', '電話抽籤', '在家等候'] },
+          { ans: '滿脖子都是碎髮', pool: ['滿脖子都是碎髮', '頭髮吹得乾爽', '換上全新衣服', '領取免費洗髮水'] },
+          { ans: '影響服務體驗', pool: ['影響服務體驗', '節省活動經費', '增加受惠名額', '縮短等候時間'] }
+        ]
+      },
+      {
+        optIdx: 0, turnIdx: 3, label: '義務理髮 ③ 化解方案',
+        blanks: [
+          { ans: '坐在室內避寒', pool: ['坐在室內避寒', '站在街頭熱身', '改到下週再來', '自備摺疊木椅'] },
+          { ans: '派發小春聯致意', pool: ['派發小春聯致意', '直接關上大門', '要求明天再排', '退回報名費用'] },
+          { ans: '掃清脖子上的碎髮', pool: ['掃清脖子上的碎髮', '提供免費染髮服務', '借出中心吹風機', '贈送塑膠雨衣'] }
+        ]
+      },
+      {
+        optIdx: 1, turnIdx: 0, label: '探訪復康 ① 製作掛飾',
+        blanks: [
+          { ans: '手把手地教', pool: ['手把手地教', '播放影片示範', '派發說明書', '站在台上遠看'] },
+          { ans: '穿繩打結', pool: ['穿繩打結', '搬運桌椅', '購買材料', '打掃走廊'] },
+          { ans: '成就感和喜悅', pool: ['成就感和喜悅', '緊張與壓力', '比賽勝負感', '經濟上的補助'] }
+        ]
+      },
+      {
+        optIdx: 1, turnIdx: 1, label: '探訪復康 ② 唱歌嚐糕點',
+        blanks: [
+          { ans: '拍手打拍子', pool: ['拍手打拍子', '安靜抄寫歌詞', '排隊領取籌號', '各自回房休息'] },
+          { ans: '幫忙倒茶、話家常', pool: ['幫忙倒茶、話家常', '計算活動開支', '核對出席名單', '匆忙收拾場地'] },
+          { ans: '大家庭般的團圓溫暖', pool: ['大家庭般的團圓溫暖', '熱鬧刺激的競賽氣氛', '正式嚴肅的會議體驗', '短暫匆忙的派禮過程'] }
+        ]
+      },
+      {
+        optIdx: 1, turnIdx: 3, label: '探訪復康 ③ 安全細節',
+        blanks: [
+          { ans: '安全手工包', pool: ['安全手工包', '鋒利美工刀', '大型裁紙機', '複雜針線包'] },
+          { ans: '鬆軟的馬蹄糕', pool: ['鬆軟的馬蹄糕', '堅硬的花生糖', '大塊糯米年糕', '冰凍的甜品'] },
+          { ans: '切成小丁塊的蘿蔔糕', pool: ['切成小丁塊的蘿蔔糕', '整底未切的年糕', '辛辣刺激的小吃', '需要剝殼的瓜子'] }
+        ]
+      },
+      {
+        optIdx: 2, turnIdx: 0, label: '家居探訪 ① 入戶分工',
+        blanks: [
+          { ans: '貼得端端正正', pool: ['貼得端端正正', '放在客廳桌上', '交給長者自貼', '掛在走廊欄杆'] },
+          { ans: '量血壓、記錄讀數', pool: ['量血壓、記錄讀數', '免費修剪頭髮', '合唱賀年歌曲', '派發手工材料'] },
+          { ans: '注意保暖', pool: ['注意保暖', '早日搬遷', '自行買米', '排隊登記'] }
+        ]
+      },
+      {
+        optIdx: 2, turnIdx: 1, label: '家居探訪 ② 贊助福米',
+        blanks: [
+          { ans: '豐衣足食', pool: ['豐衣足食', '煥然一新', '大排長龍', '先到先得'] },
+          { ans: '解決他們的生活所需', pool: ['解決他們的生活所需', '裝飾中心活動室', '訓練手部靈活度', '擴大宣傳知名度'] },
+          { ans: '花小錢、辦大事', pool: ['花小錢、辦大事', '名額多、速度快', '不限齡、全開放', '重娛樂、輕實用'] }
+        ]
+      },
+      {
+        optIdx: 2, turnIdx: 4, label: '家居探訪 ③ 長遠效益',
+        blanks: [
+          { ans: '互相照應', pool: ['互相照應', '各自單獨行動', '比賽誰跑得快', '減少停留時間'] },
+          { ans: '安全隱患', pool: ['安全隱患', '裝修風格', '電視節目', '鄰居姓名'] },
+          { ans: '健康安全檢查', pool: ['健康安全檢查', '免費理髮服務', '集體歌唱表演', '大型抽獎活動'] }
+        ]
+      }
+    ];
+
+    const hippoMeta = [
+      { idx: 0, name: '藍河馬', posClass: 'gm-hippo-tl top-1.5 left-1.5', rot: 'rotate-[135deg]', fill: '#00B4F0', dark: '#0077A8', pearlBorder: 'border-[#00B4F0]', badgeBg: 'bg-[#00B4F0]' },
+      { idx: 1, name: '綠河馬', posClass: 'gm-hippo-tr top-1.5 right-1.5', rot: '-rotate-[135deg]', fill: '#5EC42A', dark: '#3B8A14', pearlBorder: 'border-[#5EC42A]', badgeBg: 'bg-[#5EC42A]' },
+      { idx: 2, name: '黃河馬', posClass: 'gm-hippo-bl bottom-1.5 left-1.5', rot: 'rotate-[45deg]', fill: '#F6B626', dark: '#B87E08', pearlBorder: 'border-[#F6B626]', badgeBg: 'bg-[#F6B626]' },
+      { idx: 3, name: '紅河馬', posClass: 'gm-hippo-br bottom-1.5 right-1.5', rot: '-rotate-[45deg]', fill: '#EE5252', dark: '#AD2626', pearlBorder: 'border-[#EE5252]', badgeBg: 'bg-[#EE5252]' }
+    ];
+
+    const g3State = {
+      stageIdx: 0,
+      blankIdx: 0,
+      options: [],
+      hippoCounts: [0, 0, 0, 0],
+      chompingHippo: null,
+      feedback: '',
+      completedStages: {}
+    };
+
+    function shuffleG3Options() {
+      const st = hippoStages[g3State.stageIdx];
+      if (g3State.blankIdx >= st.blanks.length) {
+        g3State.options = [];
+        return;
+      }
+      const pool = [...st.blanks[g3State.blankIdx].pool];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      g3State.options = pool;
+    }
+
+    function initG3Stage(idx, resetStagePts = false) {
+      stopSpeech();
+      const stKey = `s3-${idx}`;
+      if (resetStagePts) refundStagePoints('space3', stKey);
+
+      g3State.stageIdx = idx;
+      g3State.blankIdx = 0;
+      g3State.chompingHippo = null;
+      g3State.feedback = '🦛 請點擊角落的河馬（或中央對應顏色的詞彙珠子），吃掉正確詞彙拼出深入解釋！';
+      shuffleG3Options();
+      renderG3();
+    }
+
+    function tapHippoChomp(hippoIdx) {
+      const st = hippoStages[g3State.stageIdx];
+      if (g3State.blankIdx >= st.blanks.length || g3State.chompingHippo !== null) return;
+
+      const chosenWord = g3State.options[hippoIdx];
+      const targetAns = st.blanks[g3State.blankIdx].ans;
+      const stKey = `s3-${g3State.stageIdx}`;
+
+      g3State.chompingHippo = hippoIdx;
+      playGameSfx('chomp');
+      renderG3();
+
+      setTimeout(() => {
+        g3State.chompingHippo = null;
+        if (chosenWord === targetAns) {
+          g3State.hippoCounts[hippoIdx]++;
+          g3State.blankIdx++;
+          applyGameScore('space3', stKey, 2, `${hippoMeta[hippoIdx].name}吃到正確詞彙`);
+          speakGameText(chosenWord, '正確填充詞彙');
+
+          if (g3State.blankIdx >= st.blanks.length) {
+            g3State.completedStages[g3State.stageIdx] = true;
+            g3State.feedback = '🎉 全部空格填充完成！成功拼湊出畫面感十足的「過程導向」深入解釋！';
+            setTimeout(() => playGameSfx('win'), 220);
+          } else {
+            g3State.feedback = `✅ 好極了！「${chosenWord}」非常生動具體！請繼續點擊河馬填下一個空格！`;
+            shuffleG3Options();
+          }
+        } else {
+          applyGameScore('space3', stKey, -1, '詞彙與具體過程不符');
+          g3State.feedback = `💦 噗！「${chosenWord}」不符合貼心照料的現場畫面喔，換另一隻河馬試試！（-1分）`;
+        }
+        renderG3();
+      }, 290);
+    }
+
+    function speakG3StageFull(stageIdx) {
+      const st = hippoStages[stageIdx];
+      if (!st) return;
+      const turn = space3Data[st.optIdx].turns[st.turnIdx];
+      speakText(turn.bluePhrase + turn.restText, null, null, `${turn.speaker}完整深入解釋`);
+    }
+
+    function resetAllG3() {
+      clearSpaceScore('space3');
+      g3State.hippoCounts = [0, 0, 0, 0];
+      g3State.completedStages = {};
+      initG3Stage(0, false);
+      showToast('🦛', '已重置「四隻河馬吃詞彙珠子」遊戲分數與進度');
+    }
+
+    function buildHippoSvg(h, isChomping) {
+      return `
+        <svg viewBox="0 0 90 120" class="w-14 h-[4.5rem] sm:w-16 sm:h-20 drop-shadow-md ${h.rot}">
+          <circle cx="45" cy="14" r="14" fill="${h.dark}" stroke="#141923" stroke-width="3.5"/>
+          <rect x="33" y="14" width="24" height="${isChomping ? '46' : '24'}" rx="8" fill="${h.fill}" stroke="#141923" stroke-width="3.5"/>
+          <g transform="translate(0, ${isChomping ? '20' : '0'})">
+            <circle cx="24" cy="40" r="8" fill="${h.fill}" stroke="#141923" stroke-width="3.5"/>
+            <circle cx="66" cy="40" r="8" fill="${h.fill}" stroke="#141923" stroke-width="3.5"/>
+            <rect x="20" y="36" width="50" height="36" rx="18" fill="${h.fill}" stroke="#141923" stroke-width="3.5"/>
+            ${isChomping ? `
+              <rect x="26" y="74" width="38" height="22" rx="10" fill="#7A1C24" stroke="#141923" stroke-width="3"/>
+              <rect x="31" y="86" width="10" height="9" rx="2" fill="#FFFFFF" stroke="#141923" stroke-width="2"/>
+              <rect x="49" y="86" width="10" height="9" rx="2" fill="#FFFFFF" stroke="#141923" stroke-width="2"/>
+            ` : ''}
+            <circle cx="36" cy="52" r="5.5" fill="#FFFFFF"/>
+            <circle cx="54" cy="52" r="5.5" fill="#FFFFFF"/>
+            <circle cx="36" cy="53" r="2.6" fill="#141923"/>
+            <circle cx="54" cy="53" r="2.6" fill="#141923"/>
+            <rect x="15" y="60" width="60" height="32" rx="16" fill="${h.fill}" stroke="#141923" stroke-width="3.5"/>
+            <ellipse cx="30" cy="78" rx="4.5" ry="3" fill="#141923"/>
+            <ellipse cx="60" cy="78" rx="4.5" ry="3" fill="#141923"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function buildG3ParagraphHtml(st) {
+      const turn = space3Data[st.optIdx].turns[st.turnIdx];
+      let restHtml = escapeHtml(turn.restText);
+
+      st.blanks.forEach((b, idx) => {
+        const escapedAns = escapeHtml(b.ans);
+        let replacement = '';
+        if (idx < g3State.blankIdx) {
+          replacement = `<span class="inline-block px-2.5 py-0.5 mx-0.5 rounded-lg bg-[#C8ECD9] text-[#1D543F] border border-[#66BB94] font-black">${escapedAns}</span>`;
+        } else if (idx === g3State.blankIdx) {
+          replacement = `<span class="inline-block px-3 py-0.5 mx-1 rounded-lg bg-[#FFF0D4] text-[#9A5B13] border-2 border-[#DF9A43] font-black animate-pulse">【 ？待選詞彙 ${idx + 1} 】</span>`;
+        } else {
+          replacement = `<span class="inline-block px-2.5 py-0.5 mx-0.5 rounded-lg bg-[#F2F4F8] text-ink-light border border-dashed border-[#BBC4D4] font-bold">（空格 ${idx + 1}）</span>`;
+        }
+        restHtml = restHtml.replace(escapedAns, replacement);
+      });
+
+      return `「<strong class="font-extrabold text-[#365399] bg-[#EAF0FE] px-1.5 py-0.5 rounded">${escapeHtml(turn.bluePhrase)}</strong>${restHtml}」`;
+    }
+
+    function renderG3() {
+      const box = document.getElementById('game-panel-space3');
+      if (!box) return;
+      const st = hippoStages[g3State.stageIdx];
+      const turn = space3Data[st.optIdx].turns[st.turnIdx];
+      const isStageDone = g3State.blankIdx >= st.blanks.length;
+
+      box.innerHTML = `
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-[#ADE0C5] shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E2F2EA]">
+            <div class="flex flex-wrap gap-1.5">
+              ${hippoStages.map((item, idx) => {
+                const active = idx === g3State.stageIdx;
+                const done = g3State.completedStages[idx];
+                return `
+                  <button onclick="initG3Stage(${idx}, false)" class="px-3 py-1.5 rounded-xl text-xs font-black transition ${
+                    active
+                      ? 'bg-[#C8ECD9] text-[#1D543F] border-2 border-[#4BA37B] shadow-sm'
+                      : 'bg-[#F5FAF7] text-ink border border-[#D8ECE1] hover:bg-[#E6F6EE]'
+                  }">
+                    ${done ? '✅ ' : ''}${escapeHtml(item.label)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button onclick="initG3Stage(${g3State.stageIdx}, true)" class="px-3 py-1.5 rounded-xl bg-[#F2FBF6] hover:bg-[#E0F4EA] text-[#1D543F] border border-[#9AD6B7] text-xs font-extrabold">
+                🔄 重玩本關
+              </button>
+              <button onclick="resetAllG3()" class="px-3 py-1.5 rounded-xl bg-[#F6F3FD] hover:bg-[#EAE2FC] text-[#43317A] border border-[#CBBBF7] text-xs font-extrabold">
+                🔁 重新挑戰整個遊戲
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-xl bg-[#E0F4EA] text-[#1D543F] border border-[#9AD6B7] text-xs sm:text-sm font-black">
+                  ${escapeHtml(turn.speaker)}｜${escapeHtml(turn.moveDesc)}
+                </span>
+                <span class="text-xs font-black text-ink-muted">填充進度：${g3State.blankIdx} / ${st.blanks.length}</span>
+              </div>
+
+              <div class="p-5 rounded-3xl bg-[#FAFDFB] border-2 border-[#B2E2C9] shadow-sm">
+                <p class="speech-text text-base sm:text-lg font-medium text-ink leading-loose">
+                  ${buildG3ParagraphHtml(st)}
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-[#FFF8EB] border border-[#F6D598] text-xs sm:text-sm font-extrabold text-[#6E4314] flex flex-wrap items-center justify-between gap-2">
+                <span>${escapeHtml(g3State.feedback)}</span>
+                ${isStageDone ? `
+                  <div class="flex flex-wrap gap-2">
+                    <button onclick="speakG3StageFull(${g3State.stageIdx})" class="px-3.5 py-1.5 rounded-xl bg-[#C8ECD9] text-[#1D543F] border border-[#66BB94] text-xs font-black">
+                      🔊 朗讀完整段落
+                    </button>
+                    ${g3State.stageIdx < hippoStages.length - 1 ? `
+                      <button onclick="initG3Stage(${g3State.stageIdx + 1}, false)" class="px-4 py-1.5 rounded-xl bg-[#1D543F] text-white text-xs font-black shadow-sm">
+                        下一關 →
+                      </button>
+                    ` : ''}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- 手機直式四隻河馬吃詞彙珠子水池 -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="w-full max-w-[380px] gm-hippo-cabinet rounded-3xl overflow-hidden">
+                <div class="px-3.5 py-2.5 flex items-center justify-between bg-[#F5D7A1] border-b-4 border-[#222B3D]">
+                  <button onclick="tapHippoChomp(0)" class="flex items-center gap-1.5 bg-[#1D2432] text-[#00B4F0] px-3 py-1 rounded-full font-black text-xs sm:text-sm border-2 border-[#00B4F0] shadow active:scale-95">
+                    <span>🔵 藍河馬</span><span class="bg-white/15 px-2 rounded-full">${g3State.hippoCounts[0]}</span>
+                  </button>
+                  <button onclick="tapHippoChomp(1)" class="flex items-center gap-1.5 bg-[#1D2432] text-[#5EC42A] px-3 py-1 rounded-full font-black text-xs sm:text-sm border-2 border-[#5EC42A] shadow active:scale-95">
+                    <span class="bg-white/15 px-2 rounded-full">${g3State.hippoCounts[1]}</span><span>綠河馬 🟢</span>
+                  </button>
+                </div>
+
+                <div class="gm-hippo-pond h-[360px] sm:h-[385px] flex items-center justify-center p-3">
+                  ${hippoMeta.map(h => `
+                    <div onclick="tapHippoChomp(${h.idx})" class="gm-hippo-actor ${h.posClass} ${g3State.chompingHippo === h.idx ? 'chomping' : ''} absolute z-10" title="點擊${h.name}吃珠子">
+                      ${buildHippoSvg(h, g3State.chompingHippo === h.idx)}
+                    </div>
+                  `).join('')}
+
+                  ${!isStageDone ? `
+                    <div class="relative z-20 grid grid-cols-2 gap-2.5 w-full max-w-[265px] sm:max-w-[285px] my-auto">
+                      ${g3State.options.map((word, hIdx) => {
+                        const hm = hippoMeta[hIdx];
+                        return `
+                          <button
+                            onclick="tapHippoChomp(${hIdx})"
+                            class="gm-word-pearl bg-white/95 hover:bg-white active:scale-95 text-ink rounded-full px-3 py-2.5 border-4 ${hm.pearlBorder} shadow-lg flex flex-col items-center justify-center text-center min-h-[76px] transition"
+                          >
+                            <span class="text-[10px] font-black text-white px-2 py-0.5 rounded-full ${hm.badgeBg} mb-0.5">${hm.name}</span>
+                            <span class="text-xs sm:text-sm font-black leading-tight text-[#1E2430]">${escapeHtml(word)}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  ` : `
+                    <div class="relative z-20 bg-white/95 rounded-2xl p-5 text-center border-4 border-[#5EC42A] shadow-xl mx-6">
+                      <div class="text-3xl mb-1">🦛✨</div>
+                      <p class="font-black text-[#1D543F] text-base">本關詞彙珠子已全部吃光！</p>
+                      <p class="text-xs font-bold text-ink-muted mt-1">可點擊「下一關」或「重玩本關」繼續挑戰</p>
+                    </div>
+                  `}
+                </div>
+
+                <div class="px-3.5 py-2.5 flex items-center justify-between bg-[#F5D7A1] border-t-4 border-[#222B3D]">
+                  <button onclick="tapHippoChomp(2)" class="flex items-center gap-1.5 bg-[#1D2432] text-[#F6B626] px-3 py-1 rounded-full font-black text-xs sm:text-sm border-2 border-[#F6B626] shadow active:scale-95">
+                    <span>🟡 黃河馬</span><span class="bg-white/15 px-2 rounded-full">${g3State.hippoCounts[2]}</span>
+                  </button>
+                  <button onclick="tapHippoChomp(3)" class="flex items-center gap-1.5 bg-[#1D2432] text-[#EE5252] px-3 py-1 rounded-full font-black text-xs sm:text-sm border-2 border-[#EE5252] shadow active:scale-95">
+                    <span class="bg-white/15 px-2 rounded-full">${g3State.hippoCounts[3]}</span><span>紅河馬 🔴</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       10. 【空間四遊戲】Cooking Mama 傳統料理遊戲：互動短語料理屋
+       ========================================================================= */
+    function getMamaPhraseObj(num) {
+      const res = findPhraseByNum(num);
+      if (!res) return { num: 1, zh: '', pinyin: '' };
+      const { item } = res;
+      if (item.isNumberCustomizable) {
+        const dyn = getDynamicPhrase19();
+        return {
+          num: 19,
+          zh: `剛才${appState.selectedStudentNum}號同學提到的……，我也很感興趣，你可以說得再詳細點兒嗎？`,
+          pinyin: dyn.pinyinDisplay
+        };
+      }
+      return { num: item.num, zh: item.zh, pinyin: item.pinyin };
+    }
+
+    const mamaDishes = [
+      {
+        course: 0,
+        courseName: '🔪 工序一：情境備料切菜',
+        questions: [
+          {
+            peerSay: '幹事甲：「長者家居探訪只需 1,500 元，又能上門幫獨居長者貼春聯和量血壓，我建議選這個！」',
+            orderBadge: '訂單要求：表示贊成與認同',
+            ansNum: 6,
+            choiceNums: [6, 9, 19]
+          },
+          {
+            peerSay: '幹事乙：「義務理髮可以服務 50 人，就算冬天早上 9 點半在門口排隊也沒關係吧！」',
+            orderBadge: '訂單要求：婉轉表達不同意或反對',
+            ansNum: 10,
+            choiceNums: [2, 10, 18]
+          },
+          {
+            peerSay: '幹事丙剛才簡單提到了「同屋邨路線規劃」，你想請他展開說明具體做法。',
+            orderBadge: '訂單要求：補充與深化（引導對方詳述）',
+            ansNum: 19,
+            choiceNums: [3, 15, 19]
+          },
+          {
+            peerSay: '幹事甲：「探訪復康人士總開支要 2,500 元，而且 6 位義工照顧 40 人好像有點吃力……」',
+            orderBadge: '訂單要求：先肯定問題重要，再婉轉提出看法',
+            ansNum: 11,
+            choiceNums: [8, 11, 17]
+          },
+          {
+            peerSay: '幹事乙已經把義務理髮的受惠人數與省錢優點分析得很清楚，你想再加一個「場地優勢」觀點。',
+            orderBadge: '訂單要求：認同並補充一點',
+            ansNum: 18,
+            choiceNums: [4, 16, 18]
+          }
+        ]
+      },
+      {
+        course: 1,
+        courseName: '🍳 工序二：大火翻炒顛鍋',
+        questions: [
+          {
+            hint: '翻炒目標：先讚賞想法一致，再表明支持該方案（#4）',
+            phraseNum: 4,
+            chunks: ['我們的想法真是不謀而合，', '我也覺得', '這個方案最合適。']
+          },
+          {
+            hint: '翻炒目標：先肯定方案優點，再從預算與執行角度提出擔心（#13）',
+            phraseNum: 13,
+            chunks: ['這個方案確實有它的優點，', '但如果從預算和實際執行的角度來考慮，', '我擔心……']
+          },
+          {
+            hint: '翻炒目標：先稱讚想法新鮮，再溫和建議評估預期效果（#14）',
+            phraseNum: 14,
+            chunks: ['你的想法挺新鮮的，', '不過我們可能也要評估一下，', '這樣會不會超出我們原本的預期效果？']
+          },
+          {
+            hint: '翻炒目標：綜合各方面條件，婉轉提出還有更穩妥方案（#16）',
+            phraseNum: 16,
+            chunks: ['雖然這個選擇有它的吸引力，', '但綜合各方面的條件來看，', '我認為還有更穩妥的方案。']
+          },
+          {
+            hint: '翻炒目標：認同組員意見，並自然引出補充重點（#18）',
+            phraseNum: 18,
+            chunks: ['我同意你的意見，', '不過我想補充一點，', '就是……']
+          }
+        ]
+      },
+      {
+        course: 2,
+        courseName: '🧂 工序三：精準調味擺盤',
+        questions: [
+          {
+            context: '你想表達：自己原本心裡選的活動，剛好跟剛才發言的組員「完全一模一樣」！',
+            ansNum: 4,
+            choiceNums: [4, 7, 12, 17]
+          },
+          {
+            context: '組員提出「提早開放室內大堂派籌＋買專用掃髮刷清碎髮」，既解決排隊寒冷又解決不包洗吹，你想稱讚這辦法兼顧雙方！',
+            ansNum: 8,
+            choiceNums: [5, 8, 13, 15]
+          },
+          {
+            context: '組員發言條理分明，把你原本想講的所有重點都完整歸納出來了，你想大力稱讚他的分析！',
+            ansNum: 7,
+            choiceNums: [2, 7, 9, 18]
+          },
+          {
+            context: '組員提出一個很有創意的點子，但你預見在現場實際操作時會遇到不少困難，該用哪句最得體？',
+            ansNum: 15,
+            choiceNums: [6, 8, 15, 19]
+          },
+          {
+            context: '你贊同對方的觀點，同時想提醒大家「另外還要考慮」其他因素（例如經費效益或長遠跟進）！',
+            ansNum: 17,
+            choiceNums: [1, 10, 16, 17]
+          }
+        ]
+      }
+    ];
+
+    const g4State = {
+      courseIdx: 0,
+      qIdx: 0,
+      mamaMood: 'happy',
+      mamaLine: '',
+      panPicked: [],
+      panShuffled: [],
+      panTossing: false,
+      completedCourses: {}
+    };
+
+    function buildMamaChefSvg(mood) {
+      const isFire = mood === 'fire';
+      const isStar = mood === 'star';
+      return `
+        <svg viewBox="0 0 110 110" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 drop-shadow">
+          <circle cx="55" cy="55" r="50" fill="${isFire ? '#FFE4E6' : isStar ? '#FFF8D6' : '#FFF0F5'}" stroke="${isFire ? '#F43F5E' : '#F48FB1'}" stroke-width="3"/>
+          <path d="M20 38 C22 14, 88 14, 90 38 Z" fill="#F06292" stroke="#5D3A43" stroke-width="2.5"/>
+          <circle cx="38" cy="24" r="3" fill="#FFF"/>
+          <circle cx="55" cy="20" r="3" fill="#FFF"/>
+          <circle cx="72" cy="24" r="3" fill="#FFF"/>
+          <path d="M22 38 Q16 58 26 70 Q28 48 35 42 Z" fill="#6D4C41"/>
+          <path d="M88 38 Q94 58 84 70 Q82 48 75 42 Z" fill="#6D4C41"/>
+          <circle cx="55" cy="56" r="26" fill="#FFE4C8" stroke="#5D3A43" stroke-width="2.5"/>
+          <ellipse cx="38" cy="63" rx="5.5" ry="3" fill="#F48FB1" opacity="0.65"/>
+          <ellipse cx="72" cy="63" rx="5.5" ry="3" fill="#F48FB1" opacity="0.65"/>
+          ${isStar ? `
+            <text x="41" y="58" text-anchor="middle" font-size="15">⭐</text>
+            <text x="69" y="58" text-anchor="middle" font-size="15">⭐</text>
+          ` : isFire ? `
+            <text x="41" y="58" text-anchor="middle" font-size="15">🔥</text>
+            <text x="69" y="58" text-anchor="middle" font-size="15">🔥</text>
+          ` : `
+            <circle cx="43" cy="54" r="3.5" fill="#4A2E35"/>
+            <circle cx="67" cy="54" r="3.5" fill="#4A2E35"/>
+            <circle cx="44.2" cy="52.8" r="1.2" fill="#FFF"/>
+            <circle cx="68.2" cy="52.8" r="1.2" fill="#FFF"/>
+          `}
+          ${isFire ? `
+            <path d="M47 70 Q55 64 63 70" fill="none" stroke="#5D3A43" stroke-width="2.8" stroke-linecap="round"/>
+          ` : `
+            <path d="M46 66 Q55 75 64 66" fill="#E57373" stroke="#5D3A43" stroke-width="2.5" stroke-linecap="round"/>
+          `}
+          <path d="M35 81 L75 81 L82 103 L28 103 Z" fill="#FFFFFF" stroke="#5D3A43" stroke-width="2.5"/>
+        </svg>
+      `;
+    }
+
+    function setupG4Question() {
+      const course = mamaDishes[g4State.courseIdx];
+      if (g4State.qIdx >= course.questions.length) return;
+      const q = course.questions[g4State.qIdx];
+      if (g4State.courseIdx === 1) {
+        g4State.panPicked = [];
+        const arr = q.chunks.map((txt, idx) => ({ idx, txt, used: false }));
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        if (arr.every((x, i) => x.idx === i)) [arr[0], arr[1]] = [arr[1], arr[0]];
+        g4State.panShuffled = arr;
+      }
+    }
+
+    function initG4Course(cIdx, resetStagePts = false) {
+      stopSpeech();
+      const stKey = `s4-c${cIdx}`;
+      if (resetStagePts) refundStagePoints('space4', stKey);
+
+      g4State.courseIdx = cIdx;
+      g4State.qIdx = 0;
+      g4State.mamaMood = 'happy';
+      g4State.mamaLine = cIdx === 0
+        ? '🔪 第一道工序：看清楚組員說了什麼，幫 Mama 切下最合適的短語食材吧！'
+        : cIdx === 1
+          ? '🍳 第二道工序：開大火囉！依正確語序點擊平底鍋裡的短語塊顛鍋翻炒吧！'
+          : '🧂 第三道工序：最後擺盤！選出最貼切細膩的短語調味料完成料理！';
+      setupG4Question();
+      renderG4();
+    }
+
+    function pickG4Choice(chosenNum) {
+      const course = mamaDishes[g4State.courseIdx];
+      const q = course.questions[g4State.qIdx];
+      if (!q) return;
+      const stKey = `s4-c${g4State.courseIdx}`;
+      const pObj = getMamaPhraseObj(chosenNum);
+
+      if (chosenNum === q.ansNum) {
+        g4State.mamaMood = 'star';
+        g4State.mamaLine = `🌟 Very Good！「${pObj.zh.slice(0, 16)}…」用得非常自然得體！（+2分）`;
+        applyGameScore('space4', stKey, 2, 'Mama 大讚選材精準');
+        speakGameText(pObj.zh, `互動短語 #${pObj.num}`);
+
+        g4State.qIdx++;
+        if (g4State.qIdx >= course.questions.length) {
+          g4State.completedCourses[g4State.courseIdx] = true;
+          g4State.mamaLine = '🏅 太棒了！比 Mama 還厲害！本道互動短語料理完美上菜！';
+          setTimeout(() => playGameSfx('win'), 260);
+        } else {
+          setupG4Question();
+        }
+      } else {
+        g4State.mamaMood = 'fire';
+        g4State.mamaLine = '🔥 哎呀！這句的語氣跟訂單情境不太搭喔，別灰心再試一次！（-1分）';
+        applyGameScore('space4', stKey, -1, '語氣食材放錯了');
+      }
+      renderG4();
+    }
+
+    function pickG4PanChunk(chunkOrderIdx) {
+      const course = mamaDishes[1];
+      const q = course.questions[g4State.qIdx];
+      if (!q) return;
+      const stKey = 's4-c1';
+      const item = g4State.panShuffled.find(c => c.idx === chunkOrderIdx);
+      if (!item || item.used) return;
+
+      if (chunkOrderIdx === g4State.panPicked.length) {
+        item.used = true;
+        g4State.panPicked.push(item.txt);
+        g4State.panTossing = true;
+        g4State.mamaMood = 'star';
+        applyGameScore('space4', stKey, 2, '顛鍋翻炒成功');
+
+        if (g4State.panPicked.length >= q.chunks.length) {
+          const pObj = getMamaPhraseObj(q.phraseNum);
+          g4State.mamaLine = `🍳 香噴噴出鍋！「${pObj.zh}」翻炒完成！`;
+          speakGameText(pObj.zh, `短語 #${pObj.num}`);
+          renderG4();
+          setTimeout(() => {
+            g4State.panTossing = false;
+            g4State.qIdx++;
+            if (g4State.qIdx >= course.questions.length) {
+              g4State.completedCourses[1] = true;
+              g4State.mamaLine = '🏅 火候滿分！全部長短語翻炒大成功，比 Mama 還厲害！';
+              playGameSfx('win');
+            } else {
+              setupG4Question();
+            }
+            renderG4();
+          }, 950);
+          return;
+        } else {
+          g4State.mamaLine = '✨ 火候剛剛好！繼續點擊下一塊短語食材顛鍋！';
+        }
+      } else {
+        g4State.mamaMood = 'fire';
+        g4State.mamaLine = '🔥 順序顛倒會炒焦喔！請先放前半句再放轉折句！（-1分）';
+        applyGameScore('space4', stKey, -1, '翻炒語序顛倒');
+      }
+      renderG4();
+      setTimeout(() => { g4State.panTossing = false; }, 380);
+    }
+
+    function resetAllG4() {
+      clearSpaceScore('space4');
+      g4State.completedCourses = {};
+      initG4Course(0, false);
+      showToast('👩‍🍳', '已重置「Cooking Mama 料理屋」並重新開始挑戰');
+    }
+
+    function renderG4() {
+      const box = document.getElementById('game-panel-space4');
+      if (!box) return;
+      const course = mamaDishes[g4State.courseIdx];
+      const totalQ = course.questions.length;
+      const isDone = g4State.qIdx >= totalQ;
+      const q = !isDone ? course.questions[g4State.qIdx] : null;
+
+      box.innerHTML = `
+        <div class="gm-mama-gingham rounded-3xl p-5 sm:p-7 border-2 border-[#F4BFCF] shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white/95 p-3.5 rounded-2xl border border-[#F5C6D6] shadow-sm">
+            <div class="flex flex-wrap gap-2">
+              ${mamaDishes.map((c, idx) => {
+                const active = idx === g4State.courseIdx;
+                const done = g4State.completedCourses[idx];
+                return `
+                  <button onclick="initG4Course(${idx}, false)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black transition ${
+                    active
+                      ? 'bg-[#FCE4EC] text-[#6B273D] border-2 border-[#D9728C] shadow-sm'
+                      : 'bg-[#FAF8FC] text-ink border border-[#E5DCE8] hover:bg-[#FFF5F8]'
+                  }">
+                    ${done ? '🏅 ' : ''}${escapeHtml(c.courseName)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button onclick="initG4Course(${g4State.courseIdx}, true)" class="px-3 py-1.5 rounded-xl bg-[#FFF5F8] hover:bg-[#FCE4EC] text-[#7A2E46] border border-[#F5B8CB] text-xs font-extrabold">
+                🔄 重做本道工序
+              </button>
+              <button onclick="resetAllG4()" class="px-3 py-1.5 rounded-xl bg-[#F6F3FD] hover:bg-[#EAE2FC] text-[#43317A] border border-[#CBBBF7] text-xs font-extrabold">
+                🔁 重新挑戰整個遊戲
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-[#F5B8CB] shadow-sm flex flex-col sm:flex-row items-center gap-4">
+            ${buildMamaChefSvg(g4State.mamaMood)}
+            <div class="flex-1 space-y-2 text-center sm:text-left w-full">
+              <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2">
+                <span class="px-3 py-0.5 rounded-full bg-[#FCE4EC] text-[#7A2E46] text-xs font-black border border-[#F5B8CB]">
+                  👩‍🍳 Cooking Mama 主廚指導
+                </span>
+                <span class="text-xs font-black text-[#6E4314] bg-[#FFF0D4] px-3 py-0.5 rounded-full border border-[#F6CF8E]">
+                  料理進度：${Math.min(g4State.qIdx, totalQ)} / ${totalQ} 道
+                </span>
+              </div>
+              <p class="text-sm sm:text-lg font-black text-ink">${escapeHtml(g4State.mamaLine)}</p>
+              <div class="w-full h-2.5 bg-[#F7EEF1] rounded-full overflow-hidden border border-[#F2D5DF]">
+                <div class="h-full bg-gradient-to-r from-[#F48FB1] via-[#FFB74D] to-[#66BB94] transition-all duration-300" style="width: ${(Math.min(g4State.qIdx, totalQ) / totalQ) * 100}%"></div>
+              </div>
+            </div>
+          </div>
+
+          ${isDone ? `
+            <div class="bg-white rounded-3xl p-8 border-2 border-[#F6CF8E] text-center space-y-4 shadow-sm">
+              <div class="text-5xl">🍲🏅✨</div>
+              <h3 class="text-xl sm:text-2xl font-black text-[#6E4314]">特級討論小廚神獎章！本道工序完美完成！</h3>
+              <p class="text-sm text-ink-muted font-semibold">你已能根據討論現場情境，靈活挑選與組裝普通話互動短語！</p>
+              <div class="flex flex-wrap justify-center gap-3 pt-2">
+                <button onclick="initG4Course(${g4State.courseIdx}, true)" class="px-5 py-2.5 rounded-2xl bg-[#FFF0D4] hover:bg-[#FDE3B2] text-[#6E4314] border border-[#EAB96A] font-black text-sm">
+                  🔄 再煮一次本工序
+                </button>
+                ${g4State.courseIdx < 2 ? `
+                  <button onclick="initG4Course(${g4State.courseIdx + 1}, false)" class="px-6 py-2.5 rounded-2xl bg-[#D9728C] hover:bg-[#C45D78] text-white font-black text-sm shadow-md">
+                    前往下一道工序 →
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          ` : g4State.courseIdx === 0 ? `
+            <div class="space-y-4">
+              <div class="bg-white rounded-2xl p-5 border-2 border-[#DCE5FA] shadow-sm space-y-2">
+                <span class="inline-block px-3 py-1 rounded-xl bg-[#FFF0D4] text-[#6E4314] border border-[#EAB96A] text-xs sm:text-sm font-black">
+                  📋 ${escapeHtml(q.orderBadge)}
+                </span>
+                <p class="speech-text text-base sm:text-lg font-bold text-ink leading-relaxed">${escapeHtml(q.peerSay)}</p>
+              </div>
+
+              <div class="gm-wood-board rounded-3xl p-5 space-y-3">
+                <div class="text-xs sm:text-sm font-black text-[#5C3A16] flex items-center gap-1.5">
+                  <span>🔪</span><span>點擊木砧板上最符合「訂單要求」的短語食材切菜下鍋：</span>
+                </div>
+                <div class="grid grid-cols-1 gap-3">
+                  ${q.choiceNums.map((num, idx) => {
+                    const p = getMamaPhraseObj(num);
+                    const icons = ['🥕', '🍅', '🥦'];
+                    return `
+                      <button onclick="pickG4Choice(${num})" class="text-left bg-white/95 hover:bg-white active:scale-[0.99] p-4 rounded-2xl border-2 border-[#D9A76A] hover:border-[#D9728C] shadow-sm transition flex items-start gap-3.5">
+                        <span class="w-11 h-11 rounded-2xl bg-[#FFF5EB] border border-[#F0C999] flex items-center justify-center text-2xl shrink-0">${icons[idx % 3]}</span>
+                        <div class="space-y-1">
+                          <p class="font-pinyin text-xs sm:text-sm font-semibold text-[#365399]">${escapeHtml(p.pinyin)}</p>
+                          <p class="speech-text text-base sm:text-lg font-black text-ink">${escapeHtml(p.zh)}</p>
+                        </div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          ` : g4State.courseIdx === 1 ? `
+            <div class="space-y-4">
+              <div class="bg-white rounded-2xl p-4 border-2 border-[#F6D598] flex flex-wrap items-center justify-between gap-2">
+                <span class="text-sm sm:text-base font-black text-[#6E4314]">🔥 ${escapeHtml(q.hint)}</span>
+                <span class="font-pinyin text-xs font-semibold text-[#365399]">${escapeHtml(getMamaPhraseObj(q.phraseNum).pinyin)}</span>
+              </div>
+
+              <div class="bg-white rounded-2xl p-4 border-2 border-dashed border-[#EDA4BA] min-h-[68px] flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-black text-[#7A2E46] mr-1">🍽️ 料理餐盤：</span>
+                ${g4State.panPicked.length === 0
+                  ? `<span class="text-xs sm:text-sm font-bold text-ink-light">請依序點擊下方平底鍋內的短語塊進行顛鍋翻炒……</span>`
+                  : g4State.panPicked.map(t => `<span class="px-3 py-1 rounded-xl bg-[#FFF0D4] text-[#6E4314] border border-[#EAB96A] font-black text-sm sm:text-base">${escapeHtml(t)}</span>`).join('')
+                }
+              </div>
+
+              <div class="flex flex-col items-center py-2">
+                <div class="w-full max-w-2xl gm-frying-pan ${g4State.panTossing ? 'gm-pan-tossing' : ''} rounded-[2.2rem] p-6 sm:p-8 space-y-3">
+                  <div class="text-xs font-bold text-amber-200 text-center">🍳 點擊鍋中食材塊，按正確語序顛鍋翻炒！</div>
+                  <div class="flex flex-wrap justify-center gap-3">
+                    ${g4State.panShuffled.map(ch => ch.used ? '' : `
+                      <button onclick="pickG4PanChunk(${ch.idx})" class="px-4 py-3 rounded-2xl bg-gradient-to-b from-[#FFFDF7] to-[#FFE8B8] hover:from-white hover:to-[#FFDFA0] text-[#4A2E14] border-2 border-[#E6A23C] font-black text-sm sm:text-base shadow-lg active:scale-95 transition">
+                        🍳 ${escapeHtml(ch.txt)}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+                <div class="flex items-center justify-center gap-3 -mt-1 text-2xl select-none" aria-hidden="true">
+                  <span class="gm-flame">🔥</span><span class="gm-flame" style="animation-delay:0.15s">🔥</span><span class="gm-flame" style="animation-delay:0.3s">🔥</span><span class="gm-flame" style="animation-delay:0.1s">🔥</span>
+                </div>
+              </div>
+            </div>
+          ` : `
+            <div class="space-y-4">
+              <div class="bg-white rounded-2xl p-5 border-2 border-[#CBBBF7] shadow-sm space-y-2">
+                <span class="inline-block px-3 py-1 rounded-xl bg-[#EAE2FC] text-[#43317A] border border-[#CBBBF7] text-xs sm:text-sm font-black">
+                  🍲 擺盤情境挑戰
+                </span>
+                <p class="speech-text text-base sm:text-lg font-bold text-ink leading-relaxed">${escapeHtml(q.context)}</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                ${q.choiceNums.map((num, idx) => {
+                  const p = getMamaPhraseObj(num);
+                  const jars = ['🧂', '🍯', '🫙', '🌿'];
+                  return `
+                    <button onclick="pickG4Choice(${num})" class="text-left bg-white hover:bg-[#FFFDF9] p-4 rounded-2xl border-2 border-[#DCE5FA] hover:border-[#8A70D6] shadow-sm transition flex items-start gap-3">
+                      <span class="w-10 h-10 rounded-xl bg-[#F6F3FD] border border-[#D5C8F8] flex items-center justify-center text-xl shrink-0">${jars[idx % 4]}</span>
+                      <div class="space-y-1">
+                        <div class="flex items-center gap-1.5">
+                          <span class="px-2 py-0.5 rounded bg-[#EEF3FE] text-[#2B3F70] text-[11px] font-black">#${p.num}</span>
+                          <span class="font-pinyin text-xs font-semibold text-[#365399]">${escapeHtml(p.pinyin)}</span>
+                        </div>
+                        <p class="speech-text text-sm sm:text-base font-black text-ink leading-snug">${escapeHtml(p.zh)}</p>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       11. 工具函式與啟動初始化
        ========================================================================= */
     function copyPhraseText(num) {
       const res = findPhraseByNum(num);
@@ -2633,11 +4631,7 @@
         .replace(/'/g, '&#39;');
     }
 
-    /* =========================================================================
-       11. 啟動初始化
-       ========================================================================= */
     window.addEventListener('DOMContentLoaded', () => {
-      // 檢查 P1.jpg / P2.jpg / P3.jpg 初始載入狀態
       ['p1', 'p2', 'p3'].forEach(key => {
         const img = document.getElementById('img-' + key);
         if (img && img.complete) {
@@ -2649,13 +4643,12 @@
         }
       });
 
-      // 渲染四大空間內容
       renderSpace1();
       renderSpace2();
       renderSpace3();
       renderSpace4();
+      updateAllScoreUI();
 
-      // 初始化普通話語音清單
       initVoices();
       if ('speechSynthesis' in window) {
         window.speechSynthesis.onvoiceschanged = initVoices;
