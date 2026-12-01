@@ -466,29 +466,36 @@
       transform: scale(0.985);
     }
 
-    /* ==================== 遊戲二：10 秒記憶撲克 3D 翻牌 ＋ 最後 3 秒紅色刺激倒數 ==================== */
-    .gm-poker-perspective {
-      perspective: 1000px;
-    }
-    .gm-poker-inner {
+    /* ==================== 遊戲二：10 秒記憶撲克穩定翻牌（防消失修正版）＋ 最後 3 秒紅色刺激倒數 ==================== */
+    .gm-poker-card {
       position: relative;
       width: 100%;
-      min-height: 186px;
-      transition: transform 0.52s cubic-bezier(0.4, 0.2, 0.2, 1);
-      transform-style: preserve-3d;
+      min-height: 215px;
+      height: 100%;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      touch-action: manipulation;
     }
-    .gm-poker-inner.is-facedown {
-      transform: rotateY(180deg);
+    .gm-poker-card.can-hover:hover {
+      transform: translateY(-4px);
     }
-    .gm-poker-face, .gm-poker-back {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
+    @keyframes gmPokerFlipIn {
+      0% { transform: perspective(900px) rotateY(72deg) scale(0.96); opacity: 0.72; }
+      100% { transform: none; opacity: 1; }
+    }
+    .gm-poker-flip-anim {
+      animation: gmPokerFlipIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gm-poker-face {
+      width: 100%;
+      min-height: 215px;
+      height: 100%;
       border-radius: 1.15rem;
     }
     .gm-poker-back {
-      transform: rotateY(180deg);
+      width: 100%;
+      min-height: 215px;
+      height: 100%;
+      border-radius: 1.15rem;
       background:
         radial-gradient(circle at 25% 25%, rgba(255,255,255,0.48) 2px, transparent 2.5px),
         radial-gradient(circle at 75% 75%, rgba(255,255,255,0.48) 2px, transparent 2.5px),
@@ -730,7 +737,7 @@
 
         <!-- 右側：即時累計總分 + 音效開關 + 課堂大字切換 -->
         <div class="flex items-center gap-1.5 shrink-0">
-          <div class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#FFF0D4] to-[#FCE4EC] border border-[#F2C39B] text-[#6B273D] text-xs sm:text-sm font-black flex items-center gap-1 shadow-sm" title="遊戲計分：答對 +2 分，答錯 -1 分">
+          <div class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#FFF0D4] to-[#FCE4EC] border border-[#F2C39B] text-[#6B273D] text-xs sm:text-sm font-black flex items-center gap-1 shadow-sm" title="遊戲計分：答對 +2 分，答錯 -1 分（俄羅斯方塊完成拼圖額外 +5 分）">
             <span>🏆</span><span class="hidden sm:inline">總分：</span><span id="gm-header-total">0 分</span>
           </div>
           <button id="gm-sfx-btn" onclick="toggleGameSfx()" class="px-2.5 py-1.5 rounded-xl border border-[#DCE5FA] bg-[#F2F6FE] hover:bg-[#E2ECFC] text-xs sm:text-sm font-bold text-[#2B3F70] transition" title="開關遊戲音效">
@@ -1240,7 +1247,7 @@
             <span class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#FCE4EC] to-[#FFF0D4] text-[#6B273D] border border-[#F5B8CB] font-black text-sm sm:text-base">
               🎮 遊戲學習累計總分：<span id="gm-home-total">0 分</span>
             </span>
-            <span class="text-xs sm:text-sm font-bold text-ink-muted">（答對 <strong class="text-[#1D543F]">+2 分</strong> ／ 答錯 <strong class="text-[#7A2E46]">-1 分</strong>，每個空間均可選擇「玩遊戲學習」或「閱讀示範學習」）</span>
+            <span class="text-xs sm:text-sm font-bold text-ink-muted">（答對 <strong class="text-[#1D543F]">+2 分</strong> ／ 答錯 <strong class="text-[#7A2E46]">-1 分</strong> ／ 拼好俄羅斯方塊額外 <strong class="text-[#1D543F]">+5 分</strong>）</span>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
             <span class="px-2.5 py-1 rounded-lg bg-[#FFF5F8] text-[#6B273D] border border-[#F5C6D6]">🧱 首輪發言：<span data-gm-score="space1">0 分</span></span>
@@ -1345,11 +1352,11 @@
             <div class="space-y-3">
               <div class="flex items-center justify-between">
                 <span class="w-16 h-16 rounded-2xl bg-white/90 shadow-sm border border-[#EDA4BA] flex items-center justify-center text-4xl">🧱</span>
-                <span class="px-3.5 py-1 rounded-full bg-white/90 text-xs sm:text-sm font-black border border-[#EDA4BA]">答對 +2 分｜答錯 -1 分</span>
+                <span class="px-3.5 py-1 rounded-full bg-white/90 text-xs sm:text-sm font-black border border-[#EDA4BA]">選對 +2｜拼好額外 +5｜答錯 -1</span>
               </div>
               <h3 class="text-2xl sm:text-3xl font-black tracking-tight pt-2">🎮 玩遊戲學習</h3>
               <p class="text-sm sm:text-base font-bold">首輪發言「搭積木拼圖遊戲」（5 ➔ 6 ➔ 7 塊遞進挑戰）</p>
-              <p class="text-xs sm:text-sm font-medium opacity-85 leading-relaxed">依序挑選句子（表明立場 ➔ 指出原因 ➔ 兩個觀點拓展 ➔ 總結歸納），三關擁有截然不同的俄羅斯方塊形狀、出場順序與拼湊難度！</p>
+              <p class="text-xs sm:text-sm font-medium opacity-85 leading-relaxed">依序挑選句子（表明立場 ➔ 指出原因 ➔ 兩個觀點拓展 ➔ 總結歸納），成功將俄羅斯方塊拼滿底部三橫線更可額外獲得 +5 分獎勵！</p>
             </div>
             <div class="mt-6">
               <span class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#D9728C] hover:bg-[#C45D78] text-white font-black text-sm sm:text-base shadow-md">
@@ -2336,7 +2343,7 @@
     };
 
     /* =========================================================================
-       3. 應用程式與遊戲計分狀態管理（答對 +2 分、答錯 -1 分、即時總分）
+       3. 應用程式與遊戲計分狀態管理（答對 +2 分、答錯 -1 分、拼好俄羅斯方塊額外 +5 分）
        ========================================================================= */
     const appState = {
       currentSpace: 'home',
@@ -2490,7 +2497,7 @@
           ? 'bg-[#E0F4EA] text-[#1D543F] border-[#66BB94]'
           : 'bg-[#FCE4EC] text-[#7A2E46] border-[#E88AA5]'
       }`;
-      pop.innerHTML = `<span>${isPlus ? '🌟 +2 分' : '💦 -1 分'}</span>${reason ? `<span class="text-xs font-bold opacity-90">｜${escapeHtml(reason)}</span>` : ''}`;
+      pop.innerHTML = `<span>${isPlus ? `🌟 +${delta} 分` : `💦 ${delta} 分`}</span>${reason ? `<span class="text-xs font-bold opacity-90">｜${escapeHtml(reason)}</span>` : ''}`;
       document.body.appendChild(pop);
       setTimeout(() => pop.remove(), 1200);
     }
@@ -3558,7 +3565,7 @@
     }
 
     /* =========================================================================
-       7. 【空間一遊戲】首輪發言「俄羅斯方塊搭積木拼圖遊戲」（三關差異化遞進版）
+       7. 【空間一遊戲】首輪發言「俄羅斯方塊搭積木拼圖遊戲」（三關差異化遞進版 ＋ 完成拼圖額外 +5 分）
           - 第一關（義務理髮）：5 句發言・5 塊拼圖（6×9 棋盤｜左至右階梯拼法｜預設顯示提示）
           - 第二關（探訪復康人士）：原因一拆成兩段・6 塊拼圖（8×9 棋盤｜雙翼築基＋中央鎖匙塊｜預設隱藏提示增難度）
           - 第三關（長者家居探訪）：原因一及二各拆成兩段・7 塊拼圖（9×9 棋盤｜中央金字塔雙翼咬合＋橫樑封頂｜最高難度）
@@ -3933,6 +3940,7 @@
       placedCount: 0,
       lastVaultPopIdx: -1,
       attemptPositivePts: 0,
+      assemblyBonusAwarded: false, // 記錄本關成功拼好俄羅斯方塊的額外 +5 分是否已發放
       pool: [],
       wrongPieceId: null,
       wrongReason: '',
@@ -4046,6 +4054,7 @@
       g1State.placedCount = 0;
       g1State.lastVaultPopIdx = -1;
       g1State.attemptPositivePts = 0;
+      g1State.assemblyBonusAwarded = false;
       g1State.wrongPieceId = null;
       g1State.wrongReason = '';
       g1State.board = createEmptyG1Board(cfg.cols);
@@ -4196,7 +4205,7 @@
         if (g1State.placedCount >= total) {
           g1State.attemptPositivePts = 0;
           startG1AssemblyPhase();
-          g1State.feedback = `🎉 方塊庫全部 ${total} 塊正確拼圖已集齊！現在請操作下方「遊戲桿」，將方塊拼滿底部三條直線！`;
+          g1State.feedback = `🎉 方塊庫全部 ${total} 塊正確拼圖已集齊！現在請操作下方「遊戲桿」拼滿底部三條直線，成功拼好可額外 +5 分！`;
         } else {
           g1State.feedback = `✅ 選擇正確！「方塊庫」彈出了第 ${g1State.placedCount}/${total} 塊【${poppedSpec.name}】！請接著選【${cfg.segments[g1State.placedCount].label}】！`;
         }
@@ -4250,8 +4259,13 @@
         if (isG1BottomThreeLinesFull(g1State.board)) {
           g1State.phase = 'won';
           g1State.completedSpeeches[g1State.speechIdx] = true;
-          g1State.feedback = `🎊 大獲全勝！${total} 塊拼圖在底部從左到右完美打成三條直線！恭喜成功搭建整篇首輪發言！`;
-          setTimeout(() => playGameSfx('lineclear'), 120);
+          const stKey = `s1-${g1State.speechIdx}`;
+          if (!g1State.assemblyBonusAwarded) {
+            g1State.assemblyBonusAwarded = true;
+            applyGameScore('space1', stKey, 5, '成功拼好方塊額外 +5 分');
+          }
+          g1State.feedback = `🎊 大獲全勝！${total} 塊拼圖在底部從左到右完美打成三條直線，額外獲得 +5 分獎勵！`;
+          setTimeout(() => playGameSfx('lineclear'), 140);
         } else {
           g1State.phase = 'misplaced';
           g1State.feedback = `⚠️ ${total} 塊方塊已放下，但底部還沒拼成完整的三條橫線喔！可開啟「💡 拼法提示」，並點擊「退回上一塊」或「重排方塊」再試一次！`;
@@ -4642,7 +4656,7 @@
                 <div class="flex items-center justify-between text-xs font-extrabold text-amber-200 pb-2 px-1">
                   <span>🧱 俄羅斯方塊框（${cfg.cols}×9）</span>
                   <div class="flex items-center gap-2">
-                    <span class="text-[11px] text-amber-100/90">目標：拼滿底部 3 橫線</span>
+                    <span class="text-[11px] text-amber-100/90">拼滿 3 橫線 +5 分</span>
                     <button
                       onclick="toggleG1Fullscreen()"
                       class="px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold border border-white/25 transition"
@@ -4670,7 +4684,7 @@
                       ${buildG1ConfettiHtml()}
                       <div class="absolute inset-x-3 top-6 bg-white/95 border-2 border-[#F4BE2A] rounded-2xl p-4 text-center shadow-2xl gm-drop-anim">
                         <div class="text-3xl">🎊🏆🎊</div>
-                        <p class="text-base sm:text-lg font-black text-[#6B273D] mt-1">LINE CLEAR × 3！大獲全勝！</p>
+                        <p class="text-base sm:text-lg font-black text-[#6B273D] mt-1">LINE CLEAR × 3！額外 +5 分！</p>
                         <p class="text-xs sm:text-sm font-extrabold text-[#1D543F] mt-0.5">成功用 ${total} 塊拼圖將底部打成三條直線！</p>
                       </div>
                     </div>
@@ -4695,7 +4709,7 @@
                       : isJoystickActive
                         ? `操控中：第 ${g1State.assemblyIdx + 1}/${total} 塊`
                         : g1State.phase === 'won'
-                          ? '🎉 三橫線已完成'
+                          ? '🎉 三橫線完成 (+5分)'
                           : `集齊方塊庫 ${total} 塊後解鎖`}
                   </span>
                 </div>
@@ -4835,7 +4849,7 @@
                       <li>請按首輪發言結構順序（<strong>表明立場 ➔ 指出原因 ➔ 兩個觀點拓展 ➔ 總結歸納</strong>）依序選出全部 <strong>${total} 段句子</strong>。</li>
                       <li>每選擇一句，上方「<strong>方塊庫</strong>」即時彈出一塊拼圖：選對（<strong class="text-[#1D543F]">+2 分</strong>）彈出<strong>正確方塊</strong>；選錯（<strong class="text-[#9F1239]">-1 分</strong>）彈出<strong>無法拼成橫線的異形障礙塊</strong>（須按「<strong>重新挑戰</strong>」）。</li>
                       <li>集齊 ${total} 塊拼圖後操作下方「<strong>遊戲桿</strong>」拼砌；每拼好一塊，「<strong>直接落下</strong>」旁會閃爍星星提示「<strong>點擊再拼一塊</strong>」。</li>
-                      <li>將全部 ${total} 塊方塊在底部從左到右打成<strong>三條完整直線</strong>，即可觸發消除閃光與勝利彩帶！</li>
+                      <li>每當成功將全部 ${total} 塊方塊在底部拼成<strong>三條完整直線</strong>，即可額外獲得 <strong class="text-[#1D543F]">+5 分</strong> 獎勵並觸發勝利彩帶！</li>
                     </ol>
                   </div>
 
@@ -4920,7 +4934,7 @@
                 ${(g1State.phase === 'playing' || g1State.phase === 'misplaced') ? `
                   <div class="rounded-3xl p-5 bg-gradient-to-r from-[#FFF8EB] to-[#FCE4EC]/50 border-2 border-[#EAB96A] space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                      <h4 class="text-base sm:text-lg font-black text-[#6E4314]">🕹️ 操作遊戲桿：用 ${total} 塊拼圖打成底部三橫線！</h4>
+                      <h4 class="text-base sm:text-lg font-black text-[#6E4314]">🕹️ 操作遊戲桿：拼成底部三橫線額外 +5 分！</h4>
                       <span class="px-3 py-0.5 rounded-full bg-white text-xs font-black text-[#7A2E46] border border-[#EDA4BA]">
                         已拼好：${g1State.placedHistory.length} / ${total} 塊
                       </span>
@@ -4947,7 +4961,7 @@
                   <div class="rounded-3xl p-6 bg-gradient-to-r from-[#E0F4EA] via-[#FFFDF2] to-[#FCE4EC] border-2 border-[#66BB94] shadow-md space-y-4 gm-drop-anim">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                       <div class="space-y-1">
-                        <h4 class="text-lg sm:text-xl font-black text-[#1D543F]">🎉 恭喜完成 ${total} 塊拼圖三橫線挑戰！</h4>
+                        <h4 class="text-lg sm:text-xl font-black text-[#1D543F]">🎉 恭喜完成 ${total} 塊拼圖三橫線挑戰！（已獲額外 +5 分）</h4>
                         <p class="text-xs sm:text-sm font-bold text-ink">你已成功掌握「${escapeHtml(ex.tabTitle)}」首輪發言的完整結構與論點拓展！</p>
                       </div>
                       <div class="flex flex-wrap gap-2">
@@ -4972,7 +4986,7 @@
 
     /* ==================== 【第三部分結束】請緊接在此行下方貼上「第四部分」程式碼 ==================== */
 /* =========================================================================
-       8. 【空間二遊戲】自由討論「10 秒記憶撲克挑戰」
+       8. 【空間二遊戲】自由討論「10 秒記憶撲克挑戰」（防卡牌消失穩定翻牌修正版）
           （含開始按鍵上方遊戲說明、點擊開始才啟動計時、同步大型倒數數字與最後 3 秒變紅刺激特效）
        ========================================================================= */
     function cleanMetaNotes(str) {
@@ -5082,6 +5096,8 @@
       cards: [],
       nextOrder: 0,
       peekCardIdx: null,
+      animAll: false,
+      animSlot: null,
       completedLevels: {},
       timerId: null,
       locked: false
@@ -5107,6 +5123,8 @@
       g2State.lastUrgentSec = null;
       g2State.nextOrder = 0;
       g2State.peekCardIdx = null;
+      g2State.animAll = false;
+      g2State.animSlot = null;
       g2State.locked = false;
 
       const deck = lv.segments.map((seg, idx) => ({
@@ -5139,6 +5157,8 @@
       g2State.phase = 'memorize';
       g2State.timeLeft = 10.0;
       g2State.lastUrgentSec = null;
+      g2State.animAll = true;
+      g2State.animSlot = null;
       playGameSfx('flip');
       renderG2();
 
@@ -5196,6 +5216,8 @@
       clearPokerTimer();
       if (g2State.phase !== 'memorize') return;
       g2State.phase = 'play';
+      g2State.animAll = true;
+      g2State.animSlot = null;
       playGameSfx('flip');
       renderG2();
     }
@@ -5209,6 +5231,9 @@
       const card = g2State.cards[slotIdx];
       if (!card || card.solved) return;
       const stKey = `s2-${g2State.levelIdx}`;
+
+      g2State.animAll = false;
+      g2State.animSlot = slotIdx;
 
       if (card.order === g2State.nextOrder) {
         card.solved = true;
@@ -5230,6 +5255,8 @@
         setTimeout(() => {
           g2State.peekCardIdx = null;
           g2State.locked = false;
+          g2State.animAll = false;
+          g2State.animSlot = slotIdx;
           renderG2();
         }, 1150);
       }
@@ -5394,14 +5421,20 @@
             `}
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- 穩定版撲克牌桌面區（獨立正反面渲染，徹底杜絕任何牌位在計時結束或懸停時消失） -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
             ${g2State.cards.map((card, sIdx) => {
               const isFaceUp = g2State.phase === 'memorize' || card.solved || g2State.peekCardIdx === sIdx || g2State.phase === 'won';
               const isWrongPeek = g2State.peekCardIdx === sIdx;
               const isReadyStandby = g2State.phase === 'ready';
+              const shouldFlipAnim = g2State.animAll || g2State.animSlot === sIdx;
+
               return `
-                <div class="gm-poker-perspective" onclick="clickG2Card(${sIdx})">
-                  <div class="gm-poker-inner ${isFaceUp ? '' : 'is-facedown'} ${isReadyStandby ? 'cursor-default opacity-90' : 'cursor-pointer'}" style="min-height: 215px;">
+                <div
+                  class="gm-poker-card ${isReadyStandby ? 'cursor-default opacity-95' : 'cursor-pointer can-hover'} ${shouldFlipAnim ? 'gm-poker-flip-anim' : ''}"
+                  onclick="clickG2Card(${sIdx})"
+                >
+                  ${isFaceUp ? `
                     <div class="gm-poker-face p-4 flex flex-col justify-between border-2 shadow-sm ${
                       card.solved
                         ? 'bg-[#F2FBF6] border-[#66BB94]'
@@ -5415,7 +5448,7 @@
                         </span>
                         <span class="px-2 py-0.5 rounded-md bg-[#FAF6F0] text-[11px] font-extrabold text-ink-muted border border-[#EAE0D2]">牌位 ${slotLabels[sIdx]}</span>
                       </div>
-                      <div class="overflow-y-auto my-2 pr-0.5">
+                      <div class="overflow-y-auto my-2 pr-0.5 flex-1 flex items-center">
                         <p class="speech-text text-xs sm:text-sm font-bold text-ink leading-relaxed">${escapeHtml(card.text)}</p>
                       </div>
                       <div class="flex justify-between items-center text-xs font-black ${card.suit.color} shrink-0">
@@ -5423,8 +5456,8 @@
                         <span>${card.suit.rank}${card.suit.sym}</span>
                       </div>
                     </div>
-
-                    <div class="gm-poker-back p-4 border-2 border-[#EAB96A] shadow-md flex flex-col items-center justify-center text-center ${isReadyStandby ? '' : 'hover:scale-[1.02]'} transition">
+                  ` : `
+                    <div class="gm-poker-back p-4 border-2 border-[#EAB96A] shadow-md flex flex-col items-center justify-center text-center">
                       <div class="w-12 h-12 rounded-2xl bg-white/90 border border-[#F5C6D6] flex items-center justify-center text-xl font-black text-[#7A2E46] shadow-sm mb-2">
                         ${slotLabels[sIdx]}
                       </div>
@@ -5433,7 +5466,7 @@
                       </span>
                       <span class="text-[11px] font-bold text-[#5C4751] mt-1.5">♠ ♥ ♣ ♦</span>
                     </div>
-                  </div>
+                  `}
                 </div>
               `;
             }).join('')}
@@ -5449,6 +5482,9 @@
           ` : ''}
         </div>
       `;
+
+      g2State.animAll = false;
+      g2State.animSlot = null;
     }
 
     /* =========================================================================
@@ -6295,7 +6331,6 @@
       };
     }
 
-    // 六款原創可愛屬性精靈（供捕捉場景與精靈庫圖鑑使用）
     const pogoSpirits = [
       { id: 0, name: '雷光鼠', cp: 320, typeBadge: '⚡ 電系', body: '#FACC15', ear: '#1E293B', cheek: '#F43F5E', belly: '#FEF9C3', cardBg: 'bg-[#FFFDF0] border-[#FACC15]' },
       { id: 1, name: '嫩芽寶', cp: 295, typeBadge: '🌿 草系', body: '#4ADE80', ear: '#15803D', cheek: '#FB7185', belly: '#DCFCE7', cardBg: 'bg-[#F2FBF6] border-[#4ADE80]' },
@@ -6344,7 +6379,6 @@
       `;
     }
 
-    // 維持共 15 題，分成兩關：第一關 10 題（拋精靈球捕捉回應句式）、第二關 5 題（拋精靈球排列回應句式）
     const pogoStages = [
       {
         course: 0,
@@ -6468,16 +6502,16 @@
     const g4State = {
       courseIdx: 0,
       qIdx: 0,
-      aimIdx: 1,               // 0: 左精靈 ｜ 1: 中精靈 ｜ 2: 右精靈
+      aimIdx: 1,
       stickDir: '',
-      slots: [],               // 當前草地上的 3 隻精靈資料
-      arrangedChunks: [],      // 第二關目前依序捕獲的句段（未完成整句前不顯示拼音）
-      throwingSlot: null,      // 正在飛向哪個槽位的精靈球動畫 (0 | 1 | 2)
-      escapedSlot: null,       // 選錯掙脫搖晃的槽位
+      slots: [],
+      arrangedChunks: [],
+      throwingSlot: null,
+      escapedSlot: null,
       isBusy: false,
-      justCaughtItem: null,    // 完成一句後彈出的「收服成功＋解鎖拼音」卡片資料
+      justCaughtItem: null,
       statusHint: '',
-      caughtDex: [],           // 精靈庫：儲存所有已捕捉精靈與標註拼音的回應句式
+      caughtDex: [],
       completedCourses: {},
       throwTimer: null,
       stickTimer: null
@@ -6620,6 +6654,17 @@
       return entry;
     }
 
+    function speakG4DexEntry(idx) {
+      const entry = g4State.caughtDex[idx];
+      if (!entry) return;
+      speakText(entry.zhSpeak, `gm-dex-card-${idx}`, null, `精靈庫短語 #${entry.phraseNum}`);
+    }
+
+    function speakG4JustCaught() {
+      if (!g4State.justCaughtItem) return;
+      speakText(g4State.justCaughtItem.zhSpeak, null, null, '收服短語發音');
+    }
+
     function g4ThrowBall() {
       const stage = pogoStages[g4State.courseIdx];
       if (!stage || g4State.qIdx >= stage.questions.length) return;
@@ -6642,7 +6687,6 @@
         g4State.isBusy = false;
 
         if (g4State.courseIdx === 0) {
-          // 第一關：捕捉背著正確回應句式的精靈
           if (targetSlot.isCorrect) {
             targetSlot.caught = true;
             playGameSfx('pokecatch');
@@ -6657,7 +6701,6 @@
             g4State.statusHint = '💨 哎呀！這隻精靈掙脫了精靈球！背上的句式不符合回應要求，請搖動左右遊戲桿重新選擇！（-1分）';
           }
         } else {
-          // 第二關：依序拋精靈球排列回應句式（完成整句前不加拼音）
           const neededOrder = g4State.arrangedChunks.length;
           if (targetSlot.orderIdx === neededOrder) {
             targetSlot.caught = true;
@@ -6665,7 +6708,6 @@
             applyGameScore('space4', stKey, 2, `收服第 ${neededOrder + 1} 段句式`);
 
             if (g4State.arrangedChunks.length >= q.chunks.length) {
-              // 整句 3 段排列完成！現在解鎖拼音並存入精靈庫
               playGameSfx('pokecatch');
               const dexEntry = recordG4CaughtDex(1, g4State.qIdx, q.phraseNum, targetSlot.spiritIdx);
               g4State.justCaughtItem = dexEntry;
@@ -6745,7 +6787,7 @@
                 return `
                   <div
                     id="${dexCardId}"
-                    onclick="speakText('${escapeHtml(entry.zhSpeak)}', '${dexCardId}', null, '精靈庫短語 #${entry.phraseNum}')"
+                    onclick="speakG4DexEntry(${idx})"
                     class="cursor-pointer rounded-2xl p-4 border-2 ${sp.cardBg} hover:shadow-md transition flex items-start gap-3.5"
                   >
                     <div class="shrink-0 flex flex-col items-center">
@@ -6787,7 +6829,6 @@
       const q = !isDone ? stage.questions[g4State.qIdx] : null;
       const controlsDisabled = isDone || g4State.isBusy || Boolean(g4State.justCaughtItem);
 
-      // 搖桿球頭對應左/中/右位置偏移
       const knobShift = g4State.stickDir === 'left'
         ? '-10px'
         : g4State.stickDir === 'right'
@@ -6799,7 +6840,6 @@
 
       box.innerHTML = `
         <div class="bg-gradient-to-b from-[#EEF4FF] via-[#F7FAFF] to-[#FFFDF9] rounded-3xl p-4 sm:p-7 border-2 border-[#ADC4F5] shadow-sm space-y-6">
-          <!-- 頂部兩關切換（第一關捕捉 10 題 ／ 第二關排列 5 題）與重置列 -->
           <div class="flex flex-wrap items-center justify-between gap-2.5 bg-white p-3.5 rounded-2xl border border-[#DCE5FA] shadow-sm">
             <div class="flex flex-wrap gap-2">
               ${pogoStages.map((c, idx) => {
@@ -6832,7 +6872,6 @@
           </div>
 
           ${isDone ? `
-            <!-- 本關完成慶祝卡 -->
             <div class="bg-white rounded-3xl p-7 sm:p-9 border-2 border-[#66BB94] text-center space-y-4 shadow-md view-animate">
               <div class="text-5xl">🔴🏆✨</div>
               <h3 class="text-xl sm:text-2xl font-black text-[#1D543F]">
@@ -6853,7 +6892,6 @@
               </div>
             </div>
           ` : `
-            <!-- 1. 任務說話框（Mission Speech Bubble）：呈現討論情境句式與回應／排列要求 -->
             <div class="flex flex-col sm:flex-row items-start gap-3.5">
               <div class="flex sm:flex-col items-center gap-2 shrink-0">
                 <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#DCE8FC] to-[#EAE2FC] border-2 border-[#6482D4] flex items-center justify-center text-3xl shadow-sm">
@@ -6876,7 +6914,6 @@
                   <span class="font-black text-[#31437D] mr-1">【${escapeHtml(q.speakerRole)}】</span>${escapeHtml(q.peerSay)}
                 </p>
 
-                <!-- 第二關專屬：目前已捕捉排列的句段進度列（完成整句前不顯示拼音） -->
                 ${g4State.courseIdx === 1 ? `
                   <div class="pt-2 border-t border-[#E6ECFC] flex flex-wrap items-center gap-2">
                     <span class="text-xs font-black text-[#43317A]">⚡ 已捕捉排列進度：</span>
@@ -6893,12 +6930,10 @@
               </div>
             </div>
 
-            <!-- 2. Pokémon GO 草原遭遇捕捉視窗（一次顯示 3 隻背著回應句式的精靈，遊玩過程不標拼音） -->
             <div class="gm-pogo-arena rounded-[2rem] p-4 sm:p-6 min-h-[430px] sm:min-h-[470px] flex flex-col justify-between">
               <div class="gm-pogo-hill-left"></div>
               <div class="gm-pogo-hill-right"></div>
 
-              <!-- 頂部野生精靈遭遇狀態列 -->
               <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 bg-slate-900/55 backdrop-blur-sm text-white px-4 py-2 rounded-2xl border border-white/25 text-xs sm:text-sm font-bold">
                 <span>🌿 ${escapeHtml(g4State.statusHint)}</span>
                 <span class="px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-900 font-black text-xs shrink-0">
@@ -6906,7 +6941,6 @@
                 </span>
               </div>
 
-              <!-- 中央草地：三隻背著回應句式的野生精靈並列 -->
               <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 my-4 items-end">
                 ${g4State.slots.map((slot, sIdx) => {
                   const sp = pogoSpirits[slot.spiritIdx % pogoSpirits.length];
@@ -6937,7 +6971,6 @@
                             : 'bg-white/80 hover:bg-white/92 border-2 border-white/80 shadow-md opacity-90 hover:opacity-100'
                       }"
                     >
-                      <!-- CP 與精靈名稱牌 -->
                       <div class="w-full flex items-center justify-between gap-1 text-[11px] font-black">
                         <span class="px-2 py-0.5 rounded-full ${isAimed ? 'bg-amber-400 text-slate-900' : 'bg-slate-800/80 text-white'}">
                           ${isAimed ? '🎯 已瞄準' : posLabel}
@@ -6947,7 +6980,6 @@
                         </span>
                       </div>
 
-                      <!-- 精靈身上背著的回應句式牌（遊玩過程中不加拼音！） -->
                       <div class="w-full my-2 p-3 rounded-2xl ${
                         isAimed ? 'bg-[#FFFBEB] border-2 border-[#F59E0B]' : 'bg-white border border-slate-200'
                       } shadow-sm text-center">
@@ -6956,7 +6988,6 @@
                         </p>
                       </div>
 
-                      <!-- 精靈本體 ＋ Pokémon GO 縮放瞄準光圈 -->
                       <div class="relative flex items-center justify-center pt-1">
                         <div class="${isAimed ? 'gm-spirit-bob' : ''}">
                           ${buildPogoSpiritSvg(slot.spiritIdx, 'w-20 h-20 sm:w-24 sm:h-24')}
@@ -6968,7 +6999,6 @@
                 }).join('')}
               </div>
 
-              <!-- 底部待拋出的 3D 精靈球發射台 -->
               <div class="relative z-10 flex flex-col items-center justify-center pt-1 pb-1">
                 <div
                   onclick="g4ThrowBall()"
@@ -6982,7 +7012,6 @@
                 </span>
               </div>
 
-              <!-- 每完成一句後彈出的【GOTCHA！收服成功＋解鎖標準拼音卡】 -->
               ${g4State.justCaughtItem ? `
                 <div class="absolute inset-0 z-30 bg-slate-900/72 backdrop-blur-sm flex items-center justify-center p-4">
                   <div class="bg-white rounded-3xl p-6 sm:p-7 max-w-xl w-full border-4 border-[#FACC15] shadow-2xl text-center space-y-4 gm-vault-pop">
@@ -7010,7 +7039,7 @@
 
                     <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
                       <button
-                        onclick="speakText('${escapeHtml(g4State.justCaughtItem.zhSpeak)}', null, null, '收服短語發音')"
+                        onclick="speakG4JustCaught()"
                         class="px-4 py-2.5 rounded-2xl bg-[#EEF3FE] hover:bg-[#DCE8FC] text-[#2B3F70] border border-[#ADC4F5] text-xs sm:text-sm font-black transition"
                       >
                         🔊 再聽一次普通話發音
@@ -7027,7 +7056,6 @@
               ` : ''}
             </div>
 
-            <!-- 3. 下方左右遊戲桿（選擇要捉的精靈）＋ 拋出精靈球動作按鍵 -->
             <div class="gm-joystick-deck rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div class="flex items-center gap-3">
                 <button
@@ -7039,7 +7067,6 @@
                   <span>◀</span><span>左移選擇</span>
                 </button>
 
-                <!-- 中央實體感搖桿球頭 -->
                 <div class="w-12 h-12 rounded-full bg-[#2B223C] flex items-center justify-center shadow-inner shrink-0">
                   <div
                     id="gm-g4-knob"
@@ -7072,7 +7099,6 @@
             </div>
           `}
 
-          <!-- 4. 常駐「精靈庫」：展示所有已收服精靈與標註拼音的回應句式 -->
           ${buildG4DexHtml()}
         </div>
       `;
